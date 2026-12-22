@@ -62,7 +62,7 @@ Production runs on Vercel (Bun runtime, functions in `sin1` Singapore) with a Ne
   on Vercel the auth base URL and trusted origins are derived from `VERCEL_PROJECT_PRODUCTION_URL` /
   `VERCEL_BRANCH_URL` / `VERCEL_URL`, so preview deployments work too.
 - **Build**: `vercel.json` installs with `bun install --frozen-lockfile` and runs `bun run vercel-build`
-  (= `db:migrate` over the unpooled connection, then `next build`). Every push to `master` deploys.
+  (= `db:migrate` over the unpooled connection, `db:seed` — demo data, only if the database is empty — then `next build`). Every push to `master` deploys.
 - **Demo mode** (default; `DEMO_MODE=off` disables it): the sign-in page shows **Try the demo**, which signs in
   as the seeded `admin` via a server action (the password never reaches the browser). The shared demo account
   can't have its password, role, ban status or profile changed.
