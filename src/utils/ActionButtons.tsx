@@ -23,7 +23,7 @@ export function ActionButtons<TData>({ table }: ActionButtonsProps<TData>) {
    return (
       <nav
          aria-label='pagination'
-         className='flex flex-wrap items-center justify-between gap-x-6 gap-y-2 text-sm'
+         className='flex flex-wrap items-center justify-between gap-x-6 gap-y-2 px-5 text-sm'
       >
          <p className='text-muted-foreground tabular-nums'>
             {table.getSelectedRowModel().rows.length} of {table.getPrePaginationRowModel().rows.length} row(s)

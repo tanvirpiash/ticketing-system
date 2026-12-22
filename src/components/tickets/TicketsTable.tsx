@@ -300,7 +300,7 @@ export function TicketsTable({
             <div className='overflow-x-auto'>
                <CustomTable table={table} />
             </div>
-            <div className='border-t px-4 py-3'>
+            <div className='border-t py-3'>
                <ActionButtons table={table} />
             </div>
          </>

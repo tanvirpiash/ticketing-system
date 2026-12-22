@@ -119,6 +119,10 @@ function ResourceForm<TValues extends FieldValues>({
    });
 
    const visible = fields.filter((f) => !f.only || f.only === mode);
+   // Compact fields (text/select/combobox) sit two per row; a field left alone on its row spans it.
+   const isWide = (f: (typeof visible)[number]) => f.kind === 'textarea' || f.kind === 'checkbox';
+   const compact = visible.filter((f) => !isWide(f));
+   const loneField = compact.length % 2 === 1 ? compact.at(-1) : undefined;
 
    return (
       <Form {...form}>
@@ -127,9 +131,7 @@ function ResourceForm<TValues extends FieldValues>({
                {visible.map((field) => (
                   <div
                      key={field.name}
-                     className={cn(
-                        (field.kind === 'textarea' || field.kind === 'checkbox') && 'sm:col-span-2',
-                     )}
+                     className={cn((isWide(field) || field === loneField) && 'sm:col-span-2')}
                   >
                      <FieldRenderer field={field} control={form.control} />
                   </div>

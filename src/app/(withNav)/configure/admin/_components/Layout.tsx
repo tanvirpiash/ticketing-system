@@ -11,11 +11,11 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       <div className='flex flex-col'>
          <div className='flex items-stretch justify-start xs:max-md:flex-col'>
             <ResizablePanelGroup orientation='horizontal'>
-               <ResizablePanel defaultSize='15%' minSize='5%' maxSize='20%'>
+               <ResizablePanel defaultSize='19%' minSize='14%' maxSize='28%'>
                   <MenuItems />
                </ResizablePanel>
                <ResizableHandle withHandle className='bg-transparent' />
-               <ResizablePanel defaultSize='85%'>
+               <ResizablePanel defaultSize='81%'>
                   <div className='ml-3 flex min-w-0 flex-col overflow-x-auto rounded-xl border bg-card text-card-foreground'>
                      {children}
                   </div>

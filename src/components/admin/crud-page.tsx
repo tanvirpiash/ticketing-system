@@ -208,7 +208,7 @@ export function CrudPage<TRow, TValues extends FieldValues>({
                if (!open) setSheet(null);
             }}
             mode={current.mode}
-            title={current.mode === 'create' ? `Add ${entityName}` : `Update ${entityName}`}
+            title={`${current.mode === 'create' ? 'Add' : 'Edit'} ${entityName.toLowerCase()}`}
             description={
                current.mode === 'create'
                   ? `Fill in the details for the new ${entityName.toLowerCase()}.`

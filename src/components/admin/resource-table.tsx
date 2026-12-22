@@ -11,7 +11,7 @@ import {
    useReactTable,
    type VisibilityState,
 } from '@tanstack/react-table';
-import { Loader2Icon, SearchIcon, TriangleAlertIcon } from 'lucide-react';
+import { Loader2Icon, TriangleAlertIcon } from 'lucide-react';
 import * as React from 'react';
 
 import { Checkbox } from '@/components/ui/checkbox';
@@ -101,15 +101,11 @@ export function ResourceTable<TRow>({
       <>
          <div className='flex flex-wrap items-center justify-between gap-2 px-5 py-3'>
             <div className='flex flex-wrap items-center gap-2'>
-               <div className='relative w-full sm:w-64'>
-                  <SearchIcon className='pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground' />
-                  <DebouncedInput
-                     value={globalFilter}
-                     onChange={(value) => setGlobalFilter(String(value))}
-                     className='max-w-none pl-9'
-                     aria-label='Search'
-                  />
-               </div>
+               <DebouncedInput
+                  value={globalFilter}
+                  onChange={(value) => setGlobalFilter(String(value))}
+                  aria-label='Search'
+               />
                {toolbar}
             </div>
             <ColumnFilter table={table} />
