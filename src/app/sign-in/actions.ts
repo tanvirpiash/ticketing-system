@@ -3,6 +3,7 @@
 import { APIError } from 'better-auth/api';
 import { headers } from 'next/headers';
 import { auth } from '@/lib/auth';
+import { seed } from '@/server/db/seed';
 import { demoAccount, demoEnabled } from '@/server/demo';
 
 /**
@@ -13,6 +14,12 @@ export async function signInAsDemo(): Promise<{ ok: true } | { ok: false; error:
    if (!demoEnabled()) return { ok: false, error: 'The demo is not available.' };
    const { username, password } = demoAccount();
    try {
+      // Fresh / never-reset database: load the demo data first. `seed` only runs on an EMPTY
+      // database (it is a no-op as soon as any user exists), so it can never overwrite real data.
+      await seed({ quiet: true }).catch((err: unknown) => {
+         // A concurrent click may have seeded at the same time (unique violation) — fine.
+         console.warn('[demo] seed skipped:', err instanceof Error ? err.message : err);
+      });
       await auth.api.signInUsername({ body: { username, password }, headers: await headers() });
       return { ok: true };
    } catch (err) {
