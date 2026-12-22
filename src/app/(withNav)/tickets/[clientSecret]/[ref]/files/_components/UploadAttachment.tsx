@@ -1,7 +1,7 @@
 'use client';
 
 import { useMutation } from '@tanstack/react-query';
-import { Upload } from 'lucide-react';
+import { FileText, Upload, CloudUpload } from 'lucide-react';
 import { useState } from 'react';
 import { toast } from 'sonner';
 import { useModalParam } from '@/components/ticket/use-modal-param';
@@ -17,10 +17,10 @@ import {
    DialogTitle,
    DialogTrigger,
 } from '@/components/ui/dialog';
-import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { formatBytes } from '@/lib/format';
+import { cn } from '@/lib/utils';
 import { useTRPC } from '@/trpc/react';
 
 const MAX_BYTES = 5 * 1024 * 1024;
@@ -71,15 +71,8 @@ export default function UploadAttachment({ ticketId }: { ticketId: number }) {
             if (!next) reset();
          }}
       >
-         <DialogTrigger
-            render={
-               <Button
-                  variant='outline'
-                  className='h-auto text-xs font-medium py-1 px-2 border-2 border-blue-700 text-blue-700 rounded-md bg-white hover:bg-slate-100 hover:text-slate-900 hover:border-slate-900'
-               />
-            }
-         >
-            <Upload className='size-3.5' /> Add Attachment
+         <DialogTrigger render={<Button size='sm' />}>
+            <Upload className='size-3.5' aria-hidden /> Add Attachment
          </DialogTrigger>
          <DialogContent className='sm:max-w-md'>
             <DialogHeader>
@@ -90,7 +83,7 @@ export default function UploadAttachment({ ticketId }: { ticketId: number }) {
             </DialogHeader>
             <form
                id='fileUploadForm'
-               className='flex flex-col gap-3'
+               className='flex flex-col gap-4'
                onSubmit={(e) => {
                   e.preventDefault();
                   if (!file) {
@@ -110,31 +103,61 @@ export default function UploadAttachment({ ticketId }: { ticketId: number }) {
                }}
             >
                <div className='flex flex-col gap-2'>
-                  <Label htmlFor='fileDetails' className='font-normal text-xs leading-4 text-slate-500'>
-                     Upload File
-                  </Label>
-                  <Input
-                     id='fileDetails'
-                     type='file'
-                     accept={ACCEPT}
-                     aria-invalid={!!fileError}
-                     onChange={(e) => {
-                        const picked = e.target.files?.[0] ?? null;
-                        setFile(picked);
-                        setFileError(picked ? validate(picked) : null);
-                     }}
-                  />
-                  {file && !fileError ? (
-                     <p className='text-xs text-slate-500'>
-                        {file.name} · {formatBytes(file.size)}
+                  <Label htmlFor='fileDetails'>Upload File</Label>
+                  <div
+                     className={cn(
+                        'relative flex flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-border bg-muted/40 px-4 py-8 text-center transition-colors focus-within:border-ring focus-within:ring-2 focus-within:ring-ring/20 hover:border-primary/50 hover:bg-primary/5',
+                        file && !fileError && 'border-primary/40 bg-primary/5',
+                        fileError && 'border-destructive/50 bg-destructive/5',
+                     )}
+                  >
+                     <span className='flex size-10 items-center justify-center rounded-full bg-card text-muted-foreground shadow-sm'>
+                        {file ? (
+                           <FileText className='size-5' aria-hidden />
+                        ) : (
+                           <CloudUpload className='size-5' aria-hidden />
+                        )}
+                     </span>
+                     {file ? (
+                        <p className='max-w-full truncate text-sm font-medium text-foreground'>
+                           {file.name}
+                           <span className='font-normal text-muted-foreground'>
+                              {' '}
+                              · {formatBytes(file.size)}
+                           </span>
+                        </p>
+                     ) : (
+                        <p className='text-sm text-foreground'>
+                           <span className='font-medium text-primary'>Click to choose a file</span> or drag it
+                           here
+                        </p>
+                     )}
+                     <p id='fileDetailsHint' className='text-xs text-muted-foreground'>
+                        Images, PDF, DOC/DOCX or TXT · up to 5 MB
+                     </p>
+                     {/* Transparent native input covering the zone: native click + drag-and-drop. */}
+                     <input
+                        id='fileDetails'
+                        type='file'
+                        accept={ACCEPT}
+                        aria-invalid={!!fileError}
+                        aria-describedby='fileDetailsHint'
+                        className='absolute inset-0 cursor-pointer opacity-0'
+                        onChange={(e) => {
+                           const picked = e.target.files?.[0] ?? null;
+                           setFile(picked);
+                           setFileError(picked ? validate(picked) : null);
+                        }}
+                     />
+                  </div>
+                  {fileError ? (
+                     <p role='alert' className='text-xs text-destructive'>
+                        {fileError}
                      </p>
                   ) : null}
-                  {fileError ? <p className='text-xs text-red-600'>{fileError}</p> : null}
                </div>
                <div className='flex flex-col gap-2'>
-                  <Label htmlFor='fileNotes' className='font-normal text-xs leading-4 text-slate-500'>
-                     File Description
-                  </Label>
+                  <Label htmlFor='fileNotes'>File Description</Label>
                   <Textarea
                      id='fileNotes'
                      maxLength={1000}

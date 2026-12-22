@@ -1,9 +1,12 @@
 'use client';
 
 import { useQuery } from '@tanstack/react-query';
+import { UserPlus } from 'lucide-react';
 import Link from 'next/link';
+import { SectionHeader } from '@/components/ticket/section';
 import { useTicket } from '@/components/ticket/use-ticket';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+import { Button } from '@/components/ui/button';
 import { initials } from '@/lib/format';
 import { ticketUrl } from '@/lib/ticket-url';
 import { useTRPC } from '@/trpc/react';
@@ -24,36 +27,42 @@ export default function AssignTicket() {
    const taskTab = ticketUrl(ticket, 'task');
 
    return (
-      <section className='@container pl-3 pr-4 bg-white border-y border-slate-50'>
-         <h2 className='flex items-center justify-between py-4 text-xs font-medium leading-[18px] text-slate-400'>
-            Assignees
-            {ticket.status === 'open' ? (
-               <Link
-                  href={`${taskTab}?isModalOpen=true`}
-                  className='text-blue-600 border border-blue-600 rounded px-2 py-1'
-               >
-                  Assign More
-               </Link>
-            ) : null}
-         </h2>
-         <div className='pb-5 flex flex-col gap-2 max-h-[120px] overflow-y-auto'>
+      <section aria-labelledby='assignees-title'>
+         <SectionHeader
+            title={<span id='assignees-title'>Assignees</span>}
+            actions={
+               ticket.status === 'open' ? (
+                  <Button
+                     variant='outline'
+                     size='sm'
+                     render={<Link href={`${taskTab}?isModalOpen=true`} />}
+                     nativeButton={false}
+                  >
+                     <UserPlus className='size-3.5' /> Assign More
+                  </Button>
+               ) : null
+            }
+         />
+         <div className='flex max-h-40 flex-col gap-3 overflow-y-auto px-5 py-4'>
             {isPending ? (
-               <p className='text-xs text-slate-400'>Loading…</p>
+               <p className='text-sm text-muted-foreground'>Loading…</p>
             ) : assignees.size === 0 ? (
-               <p className='text-xs text-slate-400'>No one is working on this ticket.</p>
+               <p className='text-sm text-muted-foreground'>No one is working on this ticket.</p>
             ) : (
                [...assignees].map(([id, a]) => (
-                  <div
-                     key={id}
-                     className='text-xs font-normal leading-[18px] flex items-center justify-between'
-                  >
-                     <span className='flex items-center justify-start gap-3'>
-                        <Avatar className='size-6 text-[10px]'>
-                           <AvatarFallback>{initials(a.name)}</AvatarFallback>
+                  <div key={id} className='flex items-center justify-between gap-3'>
+                     <span className='flex min-w-0 items-center gap-2.5'>
+                        <Avatar className='size-7'>
+                           <AvatarFallback className='bg-primary/10 text-xs font-medium text-primary'>
+                              {initials(a.name)}
+                           </AvatarFallback>
                         </Avatar>
-                        <span className='w-[180px] font-medium truncate'>{a.name}</span>
+                        <span className='truncate text-sm font-medium text-foreground'>{a.name}</span>
                      </span>
-                     <Link href={taskTab} className='text-blue-600'>
+                     <Link
+                        href={taskTab}
+                        className='shrink-0 text-xs text-primary underline-offset-4 hover:text-primary/80 hover:underline'
+                     >
                         {a.count} open task{a.count === 1 ? '' : 's'}
                      </Link>
                   </div>

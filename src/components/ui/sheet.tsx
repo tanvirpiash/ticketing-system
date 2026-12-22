@@ -25,7 +25,7 @@ function SheetOverlay({ className, ...props }: WithStringClassName<SheetPrimitiv
       <SheetPrimitive.Backdrop
          data-slot='sheet-overlay'
          className={cn(
-            'fixed inset-0 z-50 bg-black/80 transition-opacity duration-300 data-ending-style:opacity-0 data-starting-style:opacity-0',
+            'fixed inset-0 z-50 bg-black/40 backdrop-blur-[2px] transition-opacity duration-300 data-ending-style:opacity-0 data-starting-style:opacity-0',
             className,
          )}
          {...props}
@@ -34,7 +34,7 @@ function SheetOverlay({ className, ...props }: WithStringClassName<SheetPrimitiv
 }
 
 const sheetVariants = cva(
-   'fixed z-50 gap-4 bg-white shadow-lg outline-hidden transition-transform duration-300 ease-in-out data-ending-style:duration-200 dark:bg-slate-950',
+   'fixed z-50 gap-4 bg-card text-card-foreground shadow-xl outline-hidden transition-transform duration-300 ease-in-out data-ending-style:duration-200',
    {
       variants: {
          side: {
@@ -78,7 +78,7 @@ function SheetContent({
          >
             {children}
             {showCloseButton && (
-               <SheetPrimitive.Close className='absolute top-4 right-4 rounded-xs opacity-70 ring-offset-white transition-opacity hover:opacity-100 focus:outline-hidden focus:ring-2 focus:ring-slate-950 focus:ring-offset-2 disabled:pointer-events-none dark:ring-offset-slate-950 dark:focus:ring-slate-300'>
+               <SheetPrimitive.Close className='absolute top-4 right-4 rounded-xs opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-hidden focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none'>
                   <XIcon className='h-4 w-4' />
                   <span className='sr-only'>Close</span>
                </SheetPrimitive.Close>
@@ -112,7 +112,7 @@ function SheetTitle({ className, ...props }: WithStringClassName<SheetPrimitive.
    return (
       <SheetPrimitive.Title
          data-slot='sheet-title'
-         className={cn('text-lg font-semibold text-slate-950 dark:text-slate-50', className)}
+         className={cn('text-lg font-semibold text-foreground', className)}
          {...props}
       />
    );
@@ -122,7 +122,7 @@ function SheetDescription({ className, ...props }: WithStringClassName<SheetPrim
    return (
       <SheetPrimitive.Description
          data-slot='sheet-description'
-         className={cn('text-sm text-slate-500 dark:text-slate-400', className)}
+         className={cn('text-sm text-muted-foreground', className)}
          {...props}
       />
    );

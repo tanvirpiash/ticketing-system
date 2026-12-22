@@ -45,7 +45,7 @@ export default function QuickEdit({ ticket, field, label, options, children }: Q
 
    return (
       <div className='flex items-center justify-between gap-2'>
-         <div className='font-medium text-xs leading-6'>{children}</div>
+         <div className='min-w-0'>{children}</div>
          {editable ? (
             <Popover
                open={open}
@@ -56,13 +56,19 @@ export default function QuickEdit({ ticket, field, label, options, children }: Q
             >
                <PopoverTrigger
                   aria-label={`Edit ${label}`}
-                  className='rounded p-1 text-blue-600 hover:bg-slate-100'
+                  render={
+                     <Button
+                        variant='ghost'
+                        size='icon'
+                        className='size-7 text-muted-foreground hover:text-foreground'
+                     />
+                  }
                >
-                  <SquarePen size={14} />
+                  <SquarePen className='size-3.5' />
                </PopoverTrigger>
-               <PopoverContent align='end'>
+               <PopoverContent align='end' className='w-72'>
                   <form
-                     className='bg-white flex flex-col gap-4'
+                     className='flex flex-col gap-4'
                      onSubmit={(e) => {
                         e.preventDefault();
                         const patch: Partial<Record<Field, string | null>> = {
@@ -84,12 +90,7 @@ export default function QuickEdit({ ticket, field, label, options, children }: Q
                      </div>
                      <div className='flex items-center justify-end gap-2'>
                         <PopoverClose render={<Button variant='outline' size='sm' />}>Cancel</PopoverClose>
-                        <Button
-                           type='submit'
-                           size='sm'
-                           className='bg-blue-600 text-[13px] text-white hover:bg-blue-600/90'
-                           disabled={update.isPending || value === current}
-                        >
+                        <Button type='submit' size='sm' disabled={update.isPending || value === current}>
                            {update.isPending ? 'Saving…' : 'Update'}
                         </Button>
                      </div>

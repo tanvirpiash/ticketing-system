@@ -1,5 +1,6 @@
-import { StatCard } from './StatCard';
+import { Archive } from 'lucide-react';
+import { Figure, StatCard } from './StatCard';
 
 export default function TotalTicketResolved({ total }: { total: number }) {
-   return <StatCard title='Total Ticket Resolved' value={total} />;
+   return <StatCard icon={Archive} title='Tickets resolved' value={<Figure>{total}</Figure>} />;
 }

@@ -9,9 +9,9 @@ export default async function ProfileLayout({ children }: LayoutProps<'/profile'
       <HydrateClient>
          <div className='flex flex-col gap-4'>
             <ProfileInfo />
-            <div className='flex items-stretch justify-start max-md:flex-col'>
+            <div className='flex items-start gap-4 max-md:flex-col max-md:items-stretch'>
                <MenuItems />
-               <div className='ml-4 flex min-w-0 flex-1 flex-col overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-sm max-md:ml-0 max-md:mt-2'>
+               <div className='flex min-w-0 flex-1 flex-col overflow-x-auto rounded-xl border bg-card text-card-foreground'>
                   {children}
                </div>
             </div>

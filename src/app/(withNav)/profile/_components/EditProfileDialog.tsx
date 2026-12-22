@@ -76,7 +76,7 @@ export default function EditProfileDialog({ me }: { me: Me }) {
             setOpen(next);
          }}
       >
-         <DialogTrigger render={<Button variant='outline' size='sm' className='place-self-start' />}>
+         <DialogTrigger render={<Button variant='outline' size='sm' />}>
             <Pencil className='h-4 w-4' />
             Edit profile
          </DialogTrigger>
@@ -90,7 +90,7 @@ export default function EditProfileDialog({ me }: { me: Me }) {
             <Form {...form}>
                <form
                   id='edit-profile-form'
-                  className='grid gap-4'
+                  className='grid gap-4 sm:grid-cols-2'
                   onSubmit={form.handleSubmit((values) => update.mutate(values))}
                >
                   {FIELDS.map((f) => (
@@ -113,12 +113,7 @@ export default function EditProfileDialog({ me }: { me: Me }) {
             </Form>
             <DialogFooter>
                <DialogClose render={<Button variant='outline' />}>Cancel</DialogClose>
-               <Button
-                  type='submit'
-                  form='edit-profile-form'
-                  disabled={update.isPending}
-                  className='bg-primary hover:bg-primary/90'
-               >
+               <Button type='submit' form='edit-profile-form' disabled={update.isPending}>
                   <Save className='h-4 w-4' />
                   {update.isPending ? 'Saving…' : 'Save'}
                </Button>

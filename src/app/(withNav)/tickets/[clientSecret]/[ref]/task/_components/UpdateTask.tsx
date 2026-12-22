@@ -24,8 +24,6 @@ import { useTRPC } from '@/trpc/react';
 
 type Task = RouterOutputs['task']['listByTicket'][number];
 
-const rowButton = 'h-7 px-2 text-xs';
-
 /** Hand the task to another member of the same team (assignee or admin only). */
 export function ReassignTask({ task }: { task: Task }) {
    const trpc = useTRPC();
@@ -62,8 +60,8 @@ export function ReassignTask({ task }: { task: Task }) {
             }
          }}
       >
-         <DialogTrigger render={<Button variant='outline' size='sm' className={rowButton} />}>
-            <UserRoundCog className='size-3.5' /> Reassign
+         <DialogTrigger render={<Button variant='outline' size='sm' />}>
+            <UserRoundCog className='size-3.5' aria-hidden /> Reassign
          </DialogTrigger>
          <DialogContent className='sm:max-w-md'>
             <DialogHeader>
@@ -142,16 +140,8 @@ export function CompleteTask({ task }: { task: Task }) {
             if (next) setNote('');
          }}
       >
-         <DialogTrigger
-            render={
-               <Button
-                  variant='outline'
-                  size='sm'
-                  className={`${rowButton} border-emerald-300 text-emerald-700 hover:bg-emerald-50`}
-               />
-            }
-         >
-            <CircleCheck className='size-3.5' /> Complete
+         <DialogTrigger render={<Button variant='outline' size='sm' />}>
+            <CircleCheck className='size-3.5 text-success' aria-hidden /> Complete
          </DialogTrigger>
          <DialogContent className='sm:max-w-md'>
             <DialogHeader>

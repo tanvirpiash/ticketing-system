@@ -18,32 +18,34 @@ const MENU_ITEMS = [
 export default function MenuItems() {
    const pathname = usePathname();
    return (
-      <div className='z-10 self-start overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm max-md:sticky max-md:top-0 max-md:overflow-auto'>
-         <ul className='sticky top-0 flex w-auto flex-col p-0 max-md:w-full max-md:flex-row max-md:flex-nowrap'>
+      <nav
+         aria-label='Profile'
+         className='z-10 shrink-0 rounded-xl border bg-card p-2 text-card-foreground md:w-56 md:max-lg:w-auto max-md:sticky max-md:top-0 max-md:overflow-x-auto'
+      >
+         <ul className='flex flex-col gap-0.5 max-md:flex-row'>
             {MENU_ITEMS.map((item) => {
                const active = item.exact ? pathname === item.href : pathname.startsWith(item.href);
                const Icon = item.icon;
                return (
-                  <li
-                     key={item.href}
-                     className={cn(
-                        active &&
-                           'border-primary bg-menu-item-bg text-menu-item-color max-md:border-b-2 md:border-l-2',
-                     )}
-                  >
+                  <li key={item.href}>
                      <Link
                         href={item.href}
                         aria-current={active ? 'page' : undefined}
                         title={item.label}
-                        className='flex items-center justify-start gap-2 whitespace-nowrap px-4 py-3 text-sm'
+                        className={cn(
+                           'flex items-center justify-start gap-2.5 rounded-lg px-3 py-2 text-sm whitespace-nowrap transition-colors',
+                           active
+                              ? 'bg-accent font-medium text-accent-foreground'
+                              : 'text-muted-foreground hover:bg-muted hover:text-foreground',
+                        )}
                      >
-                        <Icon className='h-4 w-4' />
-                        <span className='text-xs font-medium md:max-lg:hidden'>{item.label}</span>
+                        <Icon className='size-4 shrink-0' />
+                        <span className='md:max-lg:hidden'>{item.label}</span>
                      </Link>
                   </li>
                );
             })}
          </ul>
-      </div>
+      </nav>
    );
 }

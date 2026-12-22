@@ -23,7 +23,7 @@ export function textColumn<TRow>(
          if (options.cell) return options.cell(row.original);
          const value = row.original[key];
          return value === null || value === undefined || value === '' ? (
-            <span className='text-slate-400'>—</span>
+            <span className='text-muted-foreground'>—</span>
          ) : (
             <span className={options.className}>{String(value)}</span>
          );
@@ -58,7 +58,7 @@ function nameColumn<TRow extends AuditFields>(
       id: key,
       accessorFn: (row) => row[key] ?? '',
       header: () => <span>{label}</span>,
-      cell: ({ row }) => row.original[key] ?? <span className='text-slate-400'>—</span>,
+      cell: ({ row }) => row.original[key] ?? <span className='text-muted-foreground'>—</span>,
       meta: { label, isFilterable: true },
    };
 }

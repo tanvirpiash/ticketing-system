@@ -4,6 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 import { CalendarIcon, X } from 'lucide-react';
 import type { UseFormReturn } from 'react-hook-form';
 import { type LookupOption, LookupSelect } from '@/components/ticket/lookup-select';
+import { SectionHeader } from '@/components/ticket/section';
 import type { TicketDetail } from '@/components/ticket/use-ticket';
 import { Button } from '@/components/ui/button';
 import { CalendarWithTime } from '@/components/ui/calendar-with-time';
@@ -37,7 +38,7 @@ function LookupField({
          control={form.control}
          name={name}
          render={({ field }) => (
-            <FormItem className='w-[45%]'>
+            <FormItem>
                <FormLabel>{label}</FormLabel>
                <FormControl>
                   <LookupSelect
@@ -73,19 +74,20 @@ export default function ComplaintInformation({ form, ticket, disabled }: Props) 
    ) => <LookupField form={form} name={name} label={label} options={options} disabled={disabled} />;
 
    return (
-      <fieldset className='border border-slate-200 flex flex-col w-full'>
-         <h2 className='text-sm font-bold leading-5 border-b border-slate-200 bg-slate-50 py-3 px-5 flex items-center justify-between'>
-            Complaint Information
-         </h2>
-         <div className='pt-5 px-5 pb-9 bg-white border-b border-border-color flex flex-col gap-4'>
-            <div className='flex items-start justify-start gap-5 flex-wrap'>
+      <section aria-labelledby='complaint-info-title'>
+         <SectionHeader
+            title={<span id='complaint-info-title'>Complaint Information</span>}
+            description='Source, timing and classification of the complaint.'
+         />
+         <div className='flex flex-col gap-6 p-5'>
+            <div className='grid gap-4 sm:grid-cols-2'>
                {lookup('receiveSourceId', 'Source of Complaint', sources.data)}
                <FormField
                   control={form.control}
                   name='receiveSourceInfo'
                   rules={{ maxLength: { value: 500, message: 'Max 500 characters' } }}
                   render={({ field }) => (
-                     <FormItem className='w-[45%]'>
+                     <FormItem>
                         <FormLabel>Complaint Source Info</FormLabel>
                         <FormControl>
                            <Input placeholder='Phone number, email, person…' disabled={disabled} {...field} />
@@ -98,7 +100,7 @@ export default function ComplaintInformation({ form, ticket, disabled }: Props) 
                   control={form.control}
                   name='incidentAt'
                   render={({ field }) => (
-                     <FormItem className='w-[45%]'>
+                     <FormItem>
                         <FormLabel>Complain Incident Time</FormLabel>
                         <div className='flex items-center gap-1'>
                            <Popover>
@@ -109,13 +111,13 @@ export default function ComplaintInformation({ form, ticket, disabled }: Props) 
                                        <Button
                                           variant='outline'
                                           className={cn(
-                                             'h-10 flex-1 justify-start gap-2 bg-slate-50 text-xs font-medium',
-                                             !field.value && 'text-slate-500',
+                                             'min-w-0 flex-1 justify-start gap-2 font-normal',
+                                             !field.value && 'text-muted-foreground',
                                           )}
                                        />
                                     }
                                  >
-                                    <CalendarIcon className='size-4' />
+                                    <CalendarIcon className='size-4 text-muted-foreground' aria-hidden />
                                     {field.value ? formatDateTime(field.value) : 'Select Date & Time'}
                                  </PopoverTrigger>
                               </FormControl>
@@ -143,7 +145,7 @@ export default function ComplaintInformation({ form, ticket, disabled }: Props) 
                      </FormItem>
                   )}
                />
-               <div className='w-[45%] flex flex-col gap-2'>
+               <div className='flex flex-col gap-2'>
                   <Label htmlFor='receivedAt'>Complain Receive Time</Label>
                   <Input id='receivedAt' disabled value={formatDateTime(ticket.receivedAt)} />
                </div>
@@ -154,13 +156,11 @@ export default function ComplaintInformation({ form, ticket, disabled }: Props) 
                {lookup('typeId', 'Incident Type', types.data)}
                {lookup('severityId', 'Incident Severity', severities.data)}
             </div>
-         </div>
-         <div className='px-5 pt-5 pb-9 bg-white flex flex-col gap-4'>
             <FormField
                control={form.control}
                name='preliminaryFindings'
                render={({ field }) => (
-                  <FormItem className='w-[calc(90%+20px)]'>
+                  <FormItem>
                      <FormLabel>Preliminary Findings</FormLabel>
                      <FormControl>
                         <Textarea
@@ -174,6 +174,6 @@ export default function ComplaintInformation({ form, ticket, disabled }: Props) 
                )}
             />
          </div>
-      </fieldset>
+      </section>
    );
 }

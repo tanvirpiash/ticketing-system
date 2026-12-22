@@ -63,7 +63,7 @@ function SelectValue({ className, ...props }: SelectValueProps) {
    return (
       <SelectPrimitive.Value
          data-slot='select-value'
-         className={cn('line-clamp-1 text-left data-placeholder:text-slate-500', className)}
+         className={cn('line-clamp-1 text-left data-placeholder:text-muted-foreground', className)}
          {...props}
       />
    );
@@ -78,14 +78,14 @@ function SelectTrigger({
       <SelectPrimitive.Trigger
          data-slot='select-trigger'
          className={cn(
-            'flex h-10 w-full items-center justify-between gap-2 rounded-md border border-slate-200 bg-slate-50 px-3 py-2 text-xs leading-6 font-medium ring-offset-white transition-all duration-200 ease-in-out hover:bg-slate-100 hover:text-slate-900 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-slate-950 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 data-disabled:cursor-not-allowed data-disabled:opacity-50 aria-[invalid=true]:ring-2 aria-[invalid=true]:ring-red-500 aria-[invalid=true]:ring-offset-2',
+            'flex h-9 items-center justify-between gap-2 px-3 py-1 whitespace-nowrap w-full min-w-0 rounded-lg border border-input bg-card text-sm text-foreground shadow-xs transition-[color,box-shadow] placeholder:text-muted-foreground outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/20 disabled:cursor-not-allowed disabled:opacity-50 aria-[invalid=true]:border-destructive aria-[invalid=true]:ring-3 aria-[invalid=true]:ring-destructive/20 data-disabled:cursor-not-allowed data-disabled:opacity-50 data-placeholder:text-muted-foreground data-popup-open:border-ring [&>span]:truncate',
             className,
          )}
          {...props}
       >
          {children}
          <SelectPrimitive.Icon className='flex shrink-0'>
-            <ChevronDownIcon className='h-4 w-4 opacity-50' />
+            <ChevronDownIcon className='size-4 text-muted-foreground' />
          </SelectPrimitive.Icon>
       </SelectPrimitive.Trigger>
    );
@@ -124,18 +124,18 @@ function SelectContent({
             <SelectPrimitive.Popup
                data-slot='select-content'
                className={cn(
-                  'relative max-h-96 min-w-[max(8rem,var(--anchor-width))] origin-(--transform-origin) overflow-hidden rounded-md border border-slate-200 bg-white text-slate-950 shadow-md outline-hidden transition-[scale,opacity] duration-100 data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-50',
+                  'relative max-h-96 min-w-[max(8rem,var(--anchor-width))] origin-(--transform-origin) overflow-hidden rounded-lg border bg-popover text-popover-foreground shadow-lg outline-hidden transition-[scale,opacity] duration-100 data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0',
                   className,
                )}
                {...props}
             >
-               <SelectPrimitive.ScrollUpArrow className='top-0 z-10 flex h-6 w-full cursor-default items-center justify-center bg-white dark:bg-slate-950'>
+               <SelectPrimitive.ScrollUpArrow className='top-0 z-10 flex h-6 w-full cursor-default items-center justify-center bg-popover'>
                   <ChevronUpIcon className='h-4 w-4' />
                </SelectPrimitive.ScrollUpArrow>
                <SelectPrimitive.List className='relative max-h-[min(24rem,var(--available-height))] scroll-py-6 overflow-y-auto p-1'>
                   {children}
                </SelectPrimitive.List>
-               <SelectPrimitive.ScrollDownArrow className='bottom-0 z-10 flex h-6 w-full cursor-default items-center justify-center bg-white dark:bg-slate-950'>
+               <SelectPrimitive.ScrollDownArrow className='bottom-0 z-10 flex h-6 w-full cursor-default items-center justify-center bg-popover'>
                   <ChevronDownIcon className='h-4 w-4' />
                </SelectPrimitive.ScrollDownArrow>
             </SelectPrimitive.Popup>
@@ -175,7 +175,7 @@ function SelectItem({ className, children, ...props }: SelectItemProps) {
       <SelectPrimitive.Item
          data-slot='select-item'
          className={cn(
-            'relative flex w-full cursor-default items-center justify-start rounded-xs py-1.5 pr-2 pl-8 text-xs leading-6 outline-hidden select-none data-disabled:pointer-events-none data-disabled:opacity-50 data-highlighted:bg-slate-100 data-highlighted:text-slate-900 dark:data-highlighted:bg-slate-800 dark:data-highlighted:text-slate-50',
+            'relative flex w-full cursor-default items-center justify-start rounded-md py-1.5 pr-2 pl-8 text-sm outline-hidden select-none data-disabled:pointer-events-none data-disabled:opacity-50 data-highlighted:bg-accent data-highlighted:text-accent-foreground',
             className,
          )}
          {...props}
@@ -194,7 +194,7 @@ function SelectSeparator({ className, ...props }: WithStringClassName<SelectPrim
    return (
       <SelectPrimitive.Separator
          data-slot='select-separator'
-         className={cn('-mx-1 my-1 h-px bg-slate-100 dark:bg-slate-800', className)}
+         className={cn('-mx-1 my-1 h-px bg-border', className)}
          {...props}
       />
    );

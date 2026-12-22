@@ -1,11 +1,12 @@
 'use client';
 
 import { useQuery } from '@tanstack/react-query';
-import { ArrowLeftIcon } from 'lucide-react';
+import { ArrowLeftIcon, RefreshCwIcon } from 'lucide-react';
 import Link from 'next/link';
 import { parseAsString, useQueryStates } from 'nuqs';
 import type * as React from 'react';
 
+import { PageHeader } from '@/components/page-header';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useTRPC } from '@/trpc/react';
@@ -35,13 +36,13 @@ export function CreateTicketView() {
    let content: React.ReactNode;
    if (!hasCustomer) {
       content = (
-         <div className='p-8'>
+         <div className='py-6 sm:py-10'>
             <CustomerPicker onPick={(c) => void setCustomer(c)} />
          </div>
       );
    } else if (customer.error) {
       content = (
-         <div className='mx-auto my-8 flex max-w-xl flex-col items-center gap-3 border border-red-200 bg-red-50 p-6 text-center text-sm text-red-700'>
+         <div className='mx-auto my-8 flex max-w-xl flex-col items-center gap-3 rounded-xl border border-destructive/20 bg-destructive/10 p-6 text-center text-sm text-destructive'>
             {customer.error.message}
             <Button variant='outline' onClick={clearCustomer}>
                Pick another customer
@@ -51,8 +52,8 @@ export function CreateTicketView() {
    } else {
       const ready = customer.data && !myTeam.isPending;
       content = (
-         <section className='flex items-start gap-4'>
-            <div className='flex min-w-0 flex-1 flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm'>
+         <section className='flex flex-col-reverse gap-6 lg:flex-row lg:items-start'>
+            <div className='flex min-w-0 flex-1 flex-col'>
                {ready ? (
                   <CreateTicketForm
                      key={customer.data.id}
@@ -60,14 +61,14 @@ export function CreateTicketView() {
                      defaultTeamId={myTeam.data?.id ?? null}
                   />
                ) : (
-                  <div className='flex flex-col gap-4 p-8'>
-                     <Skeleton className='h-32 w-full' />
-                     <Skeleton className='h-64 w-full' />
-                     <Skeleton className='h-32 w-full' />
+                  <div className='flex flex-col gap-6'>
+                     <Skeleton className='h-32 w-full rounded-xl' />
+                     <Skeleton className='h-64 w-full rounded-xl' />
+                     <Skeleton className='h-32 w-full rounded-xl' />
                   </div>
                )}
             </div>
-            <div className='w-[300px] shrink-0 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm'>
+            <div className='w-full shrink-0 overflow-hidden rounded-xl border bg-card text-card-foreground lg:sticky lg:top-0 lg:w-80'>
                <CustomerInformation customer={customer.data} isLoading={customer.isPending} />
             </div>
          </section>
@@ -75,32 +76,38 @@ export function CreateTicketView() {
    }
 
    return (
-      <>
-         <section className='sticky -top-4 z-50 mb-4 flex-1 rounded-xl border border-slate-200 bg-white shadow-sm px-4 py-2.5'>
-            <p className='flex items-center justify-start text-xs leading-5 font-normal'>
-               <Link href='/tickets' className='flex items-center gap-2 text-blue-600'>
-                  <ArrowLeftIcon className='size-3.5' />
-                  All Tickets
-               </Link>
-               <span className='px-2 text-slate-300'>/</span>
-               {hasCustomer && (
-                  <span className='mr-2 font-medium text-slate-700'>
-                     {clientCode}:{branchCode}
-                  </span>
-               )}
-               <span className='text-slate-500'>(Creating...)</span>
-               {hasCustomer && (
-                  <button
-                     type='button'
-                     onClick={clearCustomer}
-                     className='ml-3 text-blue-600 hover:underline'
-                  >
-                     Change customer
-                  </button>
-               )}
-            </p>
-         </section>
+      <div className='flex flex-col gap-6'>
+         <PageHeader
+            eyebrow='New ticket'
+            title='Create ticket'
+            description={
+               hasCustomer ? (
+                  <>
+                     New ticket for{' '}
+                     <span className='font-mono text-xs text-foreground'>
+                        {clientCode}:{branchCode}
+                     </span>
+                  </>
+               ) : (
+                  'Pick the customer this ticket is for.'
+               )
+            }
+            actions={
+               <>
+                  <Button variant='ghost' nativeButton={false} render={<Link href='/tickets' />}>
+                     <ArrowLeftIcon className='size-4' />
+                     All Tickets
+                  </Button>
+                  {hasCustomer && (
+                     <Button variant='outline' onClick={clearCustomer}>
+                        <RefreshCwIcon className='size-4' />
+                        Change customer
+                     </Button>
+                  )}
+               </>
+            }
+         />
          {content}
-      </>
+      </div>
    );
 }

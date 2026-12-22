@@ -1,5 +1,6 @@
 import { TRPCError } from '@trpc/server';
 import { notFound } from 'next/navigation';
+import { SectionHeader } from '@/components/ticket/section';
 import { getQueryClient, HydrateClient, caller, trpc } from '@/trpc/server';
 import Header from './_components/Header';
 import Nav from './_components/Nav';
@@ -33,19 +34,17 @@ export default async function TicketDetailsLayout({
 
    return (
       <HydrateClient>
-         <div className='overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm'>
+         <div className='overflow-hidden rounded-xl border bg-card text-card-foreground'>
             <Header />
             <Nav />
          </div>
          <div className='flex w-full items-start gap-4 pt-4'>
-            <div className='min-w-0 flex-1 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm'>
+            <div className='min-w-0 flex-1 overflow-hidden rounded-xl border bg-card text-card-foreground'>
                {children}
             </div>
-            <aside className='w-[340px] shrink-0 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm'>
-               <div className='KeyDetails'>
-                  <h2 className='text-sm font-bold leading-5 border-b border-slate-200 bg-slate-50 py-3 px-5 flex items-center justify-between z-50'>
-                     Key Details
-                  </h2>
+            <aside className='w-[340px] shrink-0 divide-y divide-border overflow-hidden rounded-xl border bg-card text-card-foreground'>
+               <div>
+                  <SectionHeader title='Key Details' />
                   <CustomerInfo />
                   <KeyDetails />
                </div>

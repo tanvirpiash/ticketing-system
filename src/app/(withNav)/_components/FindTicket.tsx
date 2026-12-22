@@ -40,9 +40,9 @@ export default function FindTicket() {
    }
 
    return (
-      <div className='flex flex-col gap-4'>
-         <form onSubmit={(e) => void handleSubmit(e)} className='flex flex-col gap-1' noValidate>
-            <label htmlFor='find-ticket-ref' className='text-xs font-medium text-slate-500'>
+      <div className='flex flex-col gap-5'>
+         <form onSubmit={(e) => void handleSubmit(e)} className='flex flex-col gap-1.5' noValidate>
+            <label htmlFor='find-ticket-ref' className='text-sm font-medium text-foreground'>
                Ticket reference
             </label>
             <div className='flex gap-2'>
@@ -53,20 +53,22 @@ export default function FindTicket() {
                   placeholder='e.g. TKT-001000'
                   aria-invalid={error ? true : undefined}
                   autoComplete='off'
+                  className='font-mono uppercase placeholder:font-sans placeholder:normal-case'
                />
-               <Button type='submit' className='bg-primary hover:bg-primary/90' disabled={loading}>
-                  {loading ? (
-                     <Loader2 className='h-4 w-4 animate-spin' />
-                  ) : (
-                     <ArrowRight className='h-4 w-4' />
-                  )}
+               <Button type='submit' disabled={loading}>
+                  {loading ? <Loader2 className='size-4 animate-spin' /> : <ArrowRight className='size-4' />}
                   Open
                </Button>
             </div>
-            {error && <p className='text-xs text-red-500'>{error}</p>}
+            {error && <p className='text-xs font-medium text-destructive'>{error}</p>}
          </form>
-         <div className='flex flex-col gap-1'>
-            <span className='text-xs font-medium text-slate-500'>Or view a customer&apos;s tickets</span>
+         <div className='flex items-center gap-3 text-xs text-muted-foreground'>
+            <span className='h-px flex-1 bg-border' />
+            or
+            <span className='h-px flex-1 bg-border' />
+         </div>
+         <div className='flex flex-col gap-1.5'>
+            <span className='text-sm font-medium text-foreground'>View a customer&apos;s tickets</span>
             <CustomerSearch ariaLabel='Find customer tickets' onSelect={(c) => router.push(customerUrl(c))} />
          </div>
       </div>

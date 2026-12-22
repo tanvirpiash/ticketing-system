@@ -11,6 +11,7 @@ import {
    useReactTable,
    type VisibilityState,
 } from '@tanstack/react-table';
+import { Loader2Icon, SearchIcon, TriangleAlertIcon } from 'lucide-react';
 import * as React from 'react';
 
 import { Checkbox } from '@/components/ui/checkbox';
@@ -98,26 +99,44 @@ export function ResourceTable<TRow>({
 
    return (
       <>
-         <div className='flex items-center justify-between gap-2 p-2'>
-            <div className='flex items-center gap-2'>
-               <DebouncedInput value={globalFilter} onChange={(value) => setGlobalFilter(String(value))} />
+         <div className='flex flex-wrap items-center justify-between gap-2 px-5 py-3'>
+            <div className='flex flex-wrap items-center gap-2'>
+               <div className='relative w-full sm:w-64'>
+                  <SearchIcon className='pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground' />
+                  <DebouncedInput
+                     value={globalFilter}
+                     onChange={(value) => setGlobalFilter(String(value))}
+                     className='max-w-none pl-9'
+                     aria-label='Search'
+                  />
+               </div>
                {toolbar}
             </div>
             <ColumnFilter table={table} />
          </div>
-         <div className='flex flex-col'>
+         <div className='flex flex-col border-t border-border'>
             {error ? (
-               <p className='px-2 py-6 text-sm text-red-600'>Failed to load: {error.message}</p>
+               <div className='flex flex-col items-center gap-2 px-5 py-12 text-center'>
+                  <span className='flex size-10 items-center justify-center rounded-full bg-destructive/10 text-destructive'>
+                     <TriangleAlertIcon className='size-5' />
+                  </span>
+                  <p className='text-sm font-medium text-foreground'>Failed to load</p>
+                  <p className='text-sm text-muted-foreground'>{error.message}</p>
+               </div>
             ) : isLoading ? (
-               <p className='px-2 py-6 text-sm text-slate-500'>Loading…</p>
+               <div className='flex items-center justify-center gap-2 px-5 py-12 text-sm text-muted-foreground'>
+                  <Loader2Icon className='size-4 animate-spin' />
+                  Loading…
+               </div>
             ) : (
-               <div className='flex overflow-x-auto'>
+               // CustomTable draws its own rounded border; the surrounding card provides it here.
+               <div className='flex overflow-x-auto [&>div]:flex-1'>
                   <CustomTable table={table} />
                </div>
             )}
-            <div className='p-2' />
-            <ActionButtons table={table} />
-            <div className='p-2' />
+            <div className='border-t border-border py-3'>
+               <ActionButtons table={table} />
+            </div>
          </div>
       </>
    );

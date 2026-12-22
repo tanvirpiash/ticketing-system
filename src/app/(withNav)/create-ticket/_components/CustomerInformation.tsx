@@ -3,7 +3,6 @@ import Link from 'next/link';
 import type * as React from 'react';
 
 import { Skeleton } from '@/components/ui/skeleton';
-import { Table, TableBody, TableCell, TableRow } from '@/components/ui/table';
 import { initials } from '@/lib/format';
 import { customerUrl } from '@/lib/ticket-url';
 
@@ -11,12 +10,13 @@ import type { CustomerDetails } from './types';
 
 const orNA = (value: string | null | undefined) => value || 'N/A';
 
-function InfoLine({ icon, children }: { icon: React.ReactNode; children: React.ReactNode }) {
+function InfoLine({ icon, label, children }: { icon: React.ReactNode; label: string; children: string }) {
    return (
-      <p className='flex items-center justify-start gap-2 self-start px-6 text-[13px] leading-5 font-medium [&>svg]:size-[18px] [&>svg]:shrink-0 [&>svg]:text-blue-500'>
+      <li className='flex items-start gap-2.5 text-sm text-foreground [&>svg]:mt-0.5 [&>svg]:size-4 [&>svg]:shrink-0 [&>svg]:text-muted-foreground'>
          {icon}
-         <span className='break-all'>{children}</span>
-      </p>
+         <span className='sr-only'>{label}: </span>
+         <span className='min-w-0 break-words'>{children}</span>
+      </li>
    );
 }
 
@@ -25,16 +25,21 @@ type CustomerInformationProps = {
    isLoading?: boolean;
 };
 
-/** Right-hand customer summary of the create-ticket page. */
+/** Right-hand customer summary card of the create-ticket page. */
 export function CustomerInformation({ customer, isLoading }: CustomerInformationProps) {
    if (isLoading || !customer) {
       return (
-         <aside className='sticky top-8 right-0 flex w-full flex-col gap-3 bg-white p-6'>
-            <Skeleton className='mx-auto size-16 rounded-full' />
-            <Skeleton className='h-5 w-full' />
+         <aside className='flex w-full flex-col gap-4 p-5'>
+            <div className='flex items-center gap-3'>
+               <Skeleton className='size-11 shrink-0 rounded-full' />
+               <div className='flex flex-1 flex-col gap-2'>
+                  <Skeleton className='h-4 w-3/4' />
+                  <Skeleton className='h-3 w-1/2' />
+               </div>
+            </div>
+            <Skeleton className='h-4 w-full' />
+            <Skeleton className='h-4 w-full' />
             <Skeleton className='h-4 w-2/3' />
-            <Skeleton className='h-4 w-full' />
-            <Skeleton className='h-4 w-full' />
          </aside>
       );
    }
@@ -49,52 +54,54 @@ export function CustomerInformation({ customer, isLoading }: CustomerInformation
    ];
 
    return (
-      <aside className='sticky top-8 right-0 w-full bg-white'>
-         <div className='border-b border-border-color py-5'>
-            <div className='relative mb-2 flex w-full flex-col items-center'>
-               <div className='absolute -top-1/2 h-20 w-full bg-slate-400' />
-               <div className='z-10 flex aspect-square w-16 items-center justify-center overflow-clip rounded-full border-8 border-slate-400 bg-slate-500 outline-4 outline-white'>
-                  <span className='text-2xl font-extrabold text-white'>{initials(customer.name)}</span>
-               </div>
+      <aside className='w-full'>
+         <div className='flex items-center gap-3 border-b p-5'>
+            <div className='flex size-11 shrink-0 items-center justify-center rounded-full bg-primary/10 text-sm font-semibold text-primary'>
+               {initials(customer.name)}
             </div>
-            <div className='mb-2 flex flex-col items-center gap-1 px-6'>
+            <div className='min-w-0'>
                <Link
                   href={customerUrl(customer)}
-                  className='w-40 overflow-hidden text-center text-lg leading-5 font-semibold text-ellipsis whitespace-nowrap hover:underline'
+                  className='block truncate text-sm font-semibold text-foreground hover:text-primary hover:underline underline-offset-4'
                   title={customer.name}
                >
                   {customer.name}
                </Link>
-               <p className='text-xs leading-6 font-medium text-slate-400'>
-                  ID - {customer.clientCode}:{customer.branchCode}
+               <p className='font-mono text-xs text-muted-foreground'>
+                  {customer.clientCode}:{customer.branchCode}
                </p>
             </div>
-            <div className='flex flex-col gap-1'>
-               <InfoLine icon={<TagIcon />}>{orNA(customer.categoryName)}</InfoLine>
-               <InfoLine icon={<BriefcaseBusinessIcon />}>{orNA(customer.businessType)}</InfoLine>
-               <InfoLine icon={<Building2Icon />}>{orNA(customer.headOfficeName)}</InfoLine>
-               <InfoLine icon={<PhoneIcon />}>{orNA(customer.phone)}</InfoLine>
-               <InfoLine icon={<MailIcon />}>{orNA(customer.email)}</InfoLine>
-               <InfoLine icon={<MapPinIcon />}>{orNA(customer.address)}</InfoLine>
-            </div>
          </div>
-         <div className='flex flex-col gap-2 p-6'>
-            <h2 className='mb-4 text-[13px] leading-[18px] font-semibold'>Branch Info</h2>
-            <Table className='border-collapse p-0'>
-               <TableBody>
-                  {branchInfo.map(([label, value]) => (
-                     <TableRow key={label} className='border-b-8 border-transparent'>
-                        <TableCell className='p-0 text-xs leading-5 font-medium text-slate-400'>
-                           {label}
-                        </TableCell>
-                        <TableCell className='p-0 px-1'>:</TableCell>
-                        <TableCell className='p-0 text-[13px] leading-5 font-medium whitespace-normal'>
-                           {orNA(value)}
-                        </TableCell>
-                     </TableRow>
-                  ))}
-               </TableBody>
-            </Table>
+         <ul className='flex flex-col gap-2.5 border-b p-5'>
+            <InfoLine icon={<TagIcon />} label='Category'>
+               {orNA(customer.categoryName)}
+            </InfoLine>
+            <InfoLine icon={<BriefcaseBusinessIcon />} label='Business type'>
+               {orNA(customer.businessType)}
+            </InfoLine>
+            <InfoLine icon={<Building2Icon />} label='Head office'>
+               {orNA(customer.headOfficeName)}
+            </InfoLine>
+            <InfoLine icon={<PhoneIcon />} label='Phone'>
+               {orNA(customer.phone)}
+            </InfoLine>
+            <InfoLine icon={<MailIcon />} label='Email'>
+               {orNA(customer.email)}
+            </InfoLine>
+            <InfoLine icon={<MapPinIcon />} label='Address'>
+               {orNA(customer.address)}
+            </InfoLine>
+         </ul>
+         <div className='px-5 pt-4 pb-2'>
+            <h2 className='text-sm font-semibold text-foreground'>Branch Info</h2>
+            <dl className='divide-y'>
+               {branchInfo.map(([label, value]) => (
+                  <div key={label} className='flex items-start justify-between gap-4 py-2.5'>
+                     <dt className='shrink-0 text-xs font-medium text-muted-foreground'>{label}</dt>
+                     <dd className='min-w-0 text-right text-sm break-words text-foreground'>{orNA(value)}</dd>
+                  </div>
+               ))}
+            </dl>
          </div>
       </aside>
    );

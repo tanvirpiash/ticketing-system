@@ -16,7 +16,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                </ResizablePanel>
                <ResizableHandle withHandle className='bg-transparent' />
                <ResizablePanel defaultSize='85%'>
-                  <div className='ml-3 flex min-w-0 flex-col overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-sm p-4'>
+                  <div className='ml-3 flex min-w-0 flex-col overflow-x-auto rounded-xl border bg-card text-card-foreground'>
                      {children}
                   </div>
                </ResizablePanel>

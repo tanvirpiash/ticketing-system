@@ -1,15 +1,15 @@
 'use client';
 
 import { useQuery } from '@tanstack/react-query';
-import { ArrowLeft, ChevronLeft, ChevronRight, List } from 'lucide-react';
+import { ArrowLeft, ChevronLeft, ChevronRight } from 'lucide-react';
 import Link from 'next/link';
 import { useTicket } from '@/components/ticket/use-ticket';
 import { StatusBadge } from '@/components/tickets/badges';
+import { Button } from '@/components/ui/button';
 import { customerUrl, ticketUrl } from '@/lib/ticket-url';
 import { useTRPC } from '@/trpc/react';
 
-const navLink =
-   'font-semibold text-xs leading-[18px] text-blue-700 p-1 border border-blue-700 flex items-center justify-center bg-slate-50';
+const crumbLink = 'text-muted-foreground transition-colors hover:text-foreground';
 
 export default function Header() {
    const trpc = useTRPC();
@@ -21,43 +21,61 @@ export default function Header() {
    const next = index >= 0 ? queue[index + 1] : undefined;
 
    return (
-      <div className='flex items-center justify-between px-5 py-2 border-b border-slate-100 bg-white'>
-         <p className='flex items-center justify-start gap-[5px] text-xs font-normal leading-[18px] text-slate-500'>
-            <Link href='/tickets' className='flex items-center justify-start gap-1 text-blue-600'>
-               <ArrowLeft className='size-3.5' /> All Tickets
-            </Link>
-            /
-            <Link href={customerUrl(ticket)} className='text-blue-600'>
-               {ticket.customerName}
-            </Link>
-            /<span className='font-semibold text-black'>{ticket.refNo}</span>
-            <StatusBadge status={ticket.status} className='ml-1' />
-         </p>
+      <div className='flex flex-wrap items-center justify-between gap-3 border-b border-border px-5 py-3'>
+         <nav aria-label='Breadcrumb' className='min-w-0'>
+            <ol className='flex min-w-0 items-center gap-2 text-sm'>
+               <li>
+                  <Link href='/tickets' className={`flex items-center gap-1.5 ${crumbLink}`}>
+                     <ArrowLeft className='size-4' /> All Tickets
+                  </Link>
+               </li>
+               <li aria-hidden className='text-muted-foreground/50'>
+                  /
+               </li>
+               <li className='min-w-0'>
+                  <Link href={customerUrl(ticket)} className={`block truncate ${crumbLink}`}>
+                     {ticket.customerName}
+                  </Link>
+               </li>
+               <li aria-hidden className='text-muted-foreground/50'>
+                  /
+               </li>
+               <li className='flex items-center gap-2'>
+                  <span aria-current='page' className='font-mono text-sm font-medium text-foreground'>
+                     {ticket.refNo}
+                  </span>
+                  <StatusBadge status={ticket.status} />
+               </li>
+            </ol>
+         </nav>
          {index >= 0 ? (
-            <p className='flex items-center justify-start gap-3'>
-               <List size={20} color='#1241BA' />
-               <span className='font-normal text-xs leading-[18px] text-slate-500'>
+            <div className='flex items-center gap-3'>
+               <span className='text-xs text-muted-foreground tabular-nums'>
                   Ticket {index + 1} of {queue.length}
                </span>
-               <span className='flex items-center justify-center border-collapse'>
+               <div className='flex items-center gap-1'>
                   {prev ? (
-                     <Link
-                        href={ticketUrl(prev)}
-                        className={`${navLink} rounded-tl-[4px] rounded-bl-[4px] ${next ? 'border-r-0' : 'rounded-r-[4px]'}`}
+                     <Button
+                        variant='outline'
+                        size='sm'
+                        render={<Link href={ticketUrl(prev)} />}
+                        nativeButton={false}
                      >
-                        <ChevronLeft size={16} /> Prev
-                     </Link>
+                        <ChevronLeft className='size-4' /> Prev
+                     </Button>
                   ) : null}
                   {next ? (
-                     <Link
-                        href={ticketUrl(next)}
-                        className={`${navLink} rounded-tr-[4px] rounded-br-[4px] ${prev ? '' : 'rounded-l-[4px]'}`}
+                     <Button
+                        variant='outline'
+                        size='sm'
+                        render={<Link href={ticketUrl(next)} />}
+                        nativeButton={false}
                      >
-                        Next <ChevronRight size={16} />
-                     </Link>
+                        Next <ChevronRight className='size-4' />
+                     </Button>
                   ) : null}
-               </span>
-            </p>
+               </div>
+            </div>
          ) : null}
       </div>
    );

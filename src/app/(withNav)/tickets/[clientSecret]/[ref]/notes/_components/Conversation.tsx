@@ -1,7 +1,9 @@
 'use client';
 
 import { useQuery } from '@tanstack/react-query';
-import { Calendar, Clock, Lock } from 'lucide-react';
+import { format } from 'date-fns';
+import { Lock, MessageSquare } from 'lucide-react';
+import { EmptyState } from '@/components/ticket/section';
 import { useTicket } from '@/components/ticket/use-ticket';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
@@ -9,7 +11,6 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { formatDate, initials } from '@/lib/format';
 import { cn } from '@/lib/utils';
 import { useTRPC } from '@/trpc/react';
-import { format } from 'date-fns';
 
 export default function Conversation() {
    const trpc = useTRPC();
@@ -18,65 +19,77 @@ export default function Conversation() {
       trpc.activity.listByTicket.queryOptions({ ticketId: ticket.id, types: ['note'] }),
    );
 
+   if (isPending) {
+      return (
+         <div className='flex gap-3'>
+            <Skeleton className='size-8 rounded-full' />
+            <Skeleton className='h-28 flex-1 rounded-xl' />
+         </div>
+      );
+   }
+   if (error) return <p className='text-sm text-destructive'>{error.message}</p>;
+   if (data.length === 0) {
+      return (
+         <EmptyState
+            icon={MessageSquare}
+            title='No notes yet'
+            hint='Start the conversation below.'
+            className='py-6'
+         />
+      );
+   }
+
    return (
-      <section className='@container bg-white flex flex-col gap-4 pb-6'>
-         {isPending ? (
-            <Skeleton className='h-28 w-full' />
-         ) : error ? (
-            <p className='text-sm text-red-600'>{error.message}</p>
-         ) : data.length === 0 ? (
-            <p className='text-sm text-slate-400'>No notes yet. Start the conversation below.</p>
-         ) : (
-            // Oldest first so the conversation reads top-down towards the composer.
-            data.toReversed().map((note) => (
-               <article
-                  key={note.id}
-                  className={cn('border border-slate-200', note.isPrivate && 'border-amber-200')}
-               >
-                  <header
+      <ol aria-label='Conversation' className='flex flex-col gap-4'>
+         {/* Oldest first so the conversation reads top-down towards the composer. */}
+         {data.toReversed().map((note) => (
+            <li key={note.id}>
+               <article className='flex items-start gap-3'>
+                  <Avatar className='size-8'>
+                     {note.actorImage ? <AvatarImage src={note.actorImage} alt='' /> : null}
+                     <AvatarFallback className='bg-primary/10 text-xs font-medium text-primary'>
+                        {initials(note.actorName)}
+                     </AvatarFallback>
+                  </Avatar>
+                  <div
                      className={cn(
-                        'py-3 pl-4 pr-5 flex items-center justify-between bg-slate-50 border-b border-slate-200',
-                        note.isPrivate && 'bg-amber-50 border-amber-200',
+                        'min-w-0 flex-1 rounded-xl border bg-card',
+                        note.isPrivate && 'border-warning/30 bg-warning/5',
                      )}
                   >
-                     <div className='flex items-center justify-start gap-2'>
-                        <Avatar>
-                           {note.actorImage ? <AvatarImage src={note.actorImage} alt='' /> : null}
-                           <AvatarFallback>{initials(note.actorName)}</AvatarFallback>
-                        </Avatar>
-                        <h2 className='text-sm font-bold leading-[22px]'>{note.actorName ?? 'Unknown'}</h2>
-                        {note.isPrivate ? (
-                           <Badge
-                              variant='outline'
-                              className='gap-1 border-amber-300 bg-amber-100 text-amber-800'
-                           >
-                              <Lock className='size-3' /> Private
-                           </Badge>
-                        ) : null}
-                     </div>
-                     <div className='flex items-center justify-start gap-4'>
+                     <header
+                        className={cn(
+                           'flex flex-wrap items-center justify-between gap-2 border-b px-4 py-2.5',
+                           note.isPrivate && 'border-warning/20',
+                        )}
+                     >
+                        <div className='flex min-w-0 items-center gap-2'>
+                           <h3 className='truncate text-sm font-medium text-foreground'>
+                              {note.actorName ?? 'Unknown'}
+                           </h3>
+                           {note.isPrivate ? (
+                              <Badge
+                                 variant='outline'
+                                 className='gap-1 border-transparent bg-warning/10 text-warning ring-1 ring-warning/20 ring-inset'
+                              >
+                                 <Lock className='size-3' aria-hidden /> Private
+                              </Badge>
+                           ) : null}
+                        </div>
                         <time
                            dateTime={note.createdAt.toISOString()}
-                           className='text-slate-400 flex items-center justify-start gap-2'
+                           className='text-xs text-muted-foreground tabular-nums'
                         >
-                           <Calendar size={16} />
-                           <span className='text-xs font-normal'>{formatDate(note.createdAt)}</span>
+                           {formatDate(note.createdAt)} · {format(note.createdAt, 'p')}
                         </time>
-                        <time
-                           dateTime={note.createdAt.toISOString()}
-                           className='text-slate-400 flex items-center justify-start gap-2'
-                        >
-                           <Clock size={16} />
-                           <span className='text-xs font-normal'>{format(note.createdAt, 'p')}</span>
-                        </time>
-                     </div>
-                  </header>
-                  <p className='pl-[13px] pt-4 pr-4 pb-6 text-sm whitespace-pre-line wrap-break-word'>
-                     {note.body}
-                  </p>
+                     </header>
+                     <p className='px-4 py-3 text-sm whitespace-pre-line wrap-break-word text-foreground'>
+                        {note.body}
+                     </p>
+                  </div>
                </article>
-            ))
-         )}
-      </section>
+            </li>
+         ))}
+      </ol>
    );
 }

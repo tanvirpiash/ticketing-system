@@ -5,7 +5,7 @@ import { parseAsStringLiteral, useQueryStates } from 'nuqs';
 
 import { OPEN_TICKET_COLUMNS, type TicketColumnId } from '@/components/tickets/ticket-columns';
 import { TicketsTable } from '@/components/tickets/TicketsTable';
-import { Button } from '@/components/ui/button';
+import { PageHeader } from '@/components/page-header';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { cn } from '@/lib/utils';
 import type { RouterInputs } from '@/server/api/root';
@@ -102,19 +102,26 @@ export function TicketListView({
 
    const toolbar = (
       <>
-         <fieldset className='inline-flex rounded-md border bg-slate-50 p-0.5' aria-label='Date range'>
-            {RANGES.map((range) => (
-               <Button
-                  key={range}
-                  size='sm'
-                  variant={params.range === range ? 'default' : 'ghost'}
-                  aria-pressed={params.range === range}
-                  className={cn('h-8 px-3', params.range !== range && 'text-slate-600')}
-                  onClick={() => void setParams({ range: range === 'all' ? null : range })}
-               >
-                  {range === 'today' ? 'Today' : 'All'}
-               </Button>
-            ))}
+         <fieldset className='inline-flex h-9 items-center rounded-lg bg-muted p-1' aria-label='Date range'>
+            {RANGES.map((range) => {
+               const active = params.range === range;
+               return (
+                  <button
+                     key={range}
+                     type='button'
+                     aria-pressed={active}
+                     className={cn(
+                        'inline-flex h-7 items-center rounded-md px-3 text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-hidden',
+                        active
+                           ? 'bg-card text-foreground shadow-sm'
+                           : 'text-muted-foreground hover:text-foreground',
+                     )}
+                     onClick={() => void setParams({ range: range === 'all' ? null : range })}
+                  >
+                     {range === 'today' ? 'Today' : 'All'}
+                  </button>
+               );
+            })}
          </fieldset>
          <Select
             items={severityItems}
@@ -172,24 +179,28 @@ export function TicketListView({
    );
 
    return (
-      <div className='w-full'>
-         <div className='flex flex-col gap-1'>
-            <h1 className='flex flex-wrap items-center gap-2 text-lg font-semibold'>
-               {heading}
-               {scope === 'team' && myTeam.data && (
-                  <span className='rounded-md bg-slate-100 px-2 py-0.5 text-sm font-medium text-slate-600'>
-                     {myTeam.data.name}
-                  </span>
-               )}
-            </h1>
-            {description && <p className='text-sm text-slate-500'>{description}</p>}
+      <div className='flex w-full flex-col gap-6'>
+         <PageHeader
+            eyebrow='Tickets'
+            title={
+               <span className='flex flex-wrap items-center gap-2'>
+                  {heading}
+                  {scope === 'team' && myTeam.data && (
+                     <span className='rounded-md bg-muted px-2 py-0.5 text-xs font-medium text-muted-foreground'>
+                        {myTeam.data.name}
+                     </span>
+                  )}
+               </span>
+            }
+            description={description}
+         >
             {noTeam && (
-               <p className='text-sm text-amber-700'>
+               <p className='rounded-lg border border-warning/20 bg-warning/10 px-3 py-2 text-sm text-warning'>
                   You are not in a team yet. Ask an admin to add you to a team, or switch the scope to see
                   other tickets.
                </p>
             )}
-         </div>
+         </PageHeader>
          <TicketsTable
             rows={list.data}
             isLoading={list.isPending}

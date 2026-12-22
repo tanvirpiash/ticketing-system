@@ -3,6 +3,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { Ticket } from 'lucide-react';
 import Link from 'next/link';
+import { SectionHeader } from '@/components/ticket/section';
 import { useTicket } from '@/components/ticket/use-ticket';
 import { StatusBadge } from '@/components/tickets/badges';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
@@ -20,46 +21,49 @@ export default function RecentTickets() {
    const others = (data ?? []).filter((t) => t.id !== ticket.id).slice(0, 5);
 
    return (
-      <section className='@container bg-white border-y border-slate-50'>
-         <h2 className='flex items-center justify-between pl-3 pr-4 py-4 text-xs font-medium leading-[18px] text-slate-400'>
-            Recent Tickets
-            <Link href={customerUrl(ticket)} className='font-normal text-blue-600'>
-               View All
-            </Link>
-         </h2>
-         <div className='px-3 pb-5 flex flex-col gap-2 max-h-[160px] overflow-y-auto'>
+      <section aria-labelledby='recent-tickets-title'>
+         <SectionHeader
+            title={<span id='recent-tickets-title'>Recent Tickets</span>}
+            actions={
+               <Link
+                  href={customerUrl(ticket)}
+                  className='text-xs text-primary underline-offset-4 hover:text-primary/80 hover:underline'
+               >
+                  View All
+               </Link>
+            }
+         />
+         <ul className='flex max-h-52 flex-col gap-3 overflow-y-auto px-5 py-4'>
             {isPending ? (
-               <p className='text-xs text-slate-400'>Loading…</p>
+               <li className='text-sm text-muted-foreground'>Loading…</li>
             ) : others.length === 0 ? (
-               <p className='text-xs text-slate-400'>No other tickets from this customer.</p>
+               <li className='text-sm text-muted-foreground'>No other tickets from this customer.</li>
             ) : (
                others.map((t) => (
-                  <div key={t.id} className='flex flex-col gap-1'>
-                     <h3 className='text-xs font-normal leading-[18px] flex items-center justify-start'>
-                        <Ticket size={18} color='#7F7F80' className='mr-2 shrink-0' />
-                        <Tooltip>
-                           <TooltipTrigger
-                              render={<Link href={ticketUrl(t)} />}
-                              className='text-blue-600 w-[150px] truncate'
-                           >
-                              {t.refNo} · {t.description}
-                           </TooltipTrigger>
-                           <TooltipContent>
-                              <p className='text-xs font-normal leading-[18px] max-w-xs'>{t.description}</p>
-                           </TooltipContent>
-                        </Tooltip>
-                        <span className='ml-auto text-slate-900 font-medium whitespace-nowrap'>
-                           {formatDateTime(t.createdAt)}
-                        </span>
-                     </h3>
-                     <p className='text-xs font-normal leading-[18px] flex items-center justify-start px-[26px] gap-3'>
-                        <span className='text-slate-400'>Status:</span>
-                        <StatusBadge status={t.status} className='rounded-full py-0' />
-                     </p>
-                  </div>
+                  <li key={t.id} className='flex items-start gap-2.5'>
+                     <Ticket className='mt-0.5 size-4 shrink-0 text-muted-foreground' aria-hidden />
+                     <div className='flex min-w-0 flex-1 flex-col gap-1'>
+                        <div className='flex items-center justify-between gap-2'>
+                           <Tooltip>
+                              <TooltipTrigger
+                                 render={<Link href={ticketUrl(t)} />}
+                                 className='min-w-0 truncate text-sm text-foreground hover:text-primary'
+                              >
+                                 <span className='font-mono text-xs font-medium'>{t.refNo}</span> ·{' '}
+                                 {t.description}
+                              </TooltipTrigger>
+                              <TooltipContent>
+                                 <p className='max-w-xs text-xs'>{t.description}</p>
+                              </TooltipContent>
+                           </Tooltip>
+                           <StatusBadge status={t.status} className='shrink-0' />
+                        </div>
+                        <p className='text-xs text-muted-foreground'>{formatDateTime(t.createdAt)}</p>
+                     </div>
+                  </li>
                ))
             )}
-         </div>
+         </ul>
       </section>
    );
 }

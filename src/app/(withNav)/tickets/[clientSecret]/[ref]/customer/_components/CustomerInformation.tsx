@@ -1,30 +1,38 @@
 'use client';
 
 import { useQuery } from '@tanstack/react-query';
+import { Server } from 'lucide-react';
+import { EmptyState, SectionHeader } from '@/components/ticket/section';
 import { useTicket } from '@/components/ticket/use-ticket';
 import { ActiveBadge } from '@/components/tickets/badges';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { cn } from '@/lib/utils';
 import { useTRPC } from '@/trpc/react';
 
-const headClass = 'relative text-black whitespace-nowrap';
-const cellClass = 'border border-border-color';
-
-function Field({ id, label, value }: { id: string; label: string; value: string | null | undefined }) {
+function Field({
+   label,
+   value,
+   mono,
+   className,
+}: {
+   label: string;
+   value: string | null | undefined;
+   mono?: boolean;
+   className?: string;
+}) {
    return (
-      <div className='w-[45%] flex flex-col gap-1'>
-         <Label htmlFor={id} className='text-xs font-normal text-slate-500'>
-            {label}
-         </Label>
-         <Input
-            id={id}
-            readOnly
-            className='text-xs font-medium leading-6 text-slate-800 bg-slate-50'
-            value={value ?? ''}
-            placeholder='—'
-         />
+      <div className={cn('flex min-w-0 flex-col gap-1', className)}>
+         <dt className='text-xs font-medium text-muted-foreground'>{label}</dt>
+         <dd
+            className={cn(
+               'text-sm wrap-break-word',
+               value ? 'text-foreground' : 'text-muted-foreground',
+               mono && value && 'font-mono',
+            )}
+         >
+            {value || '—'}
+         </dd>
       </div>
    );
 }
@@ -38,88 +46,90 @@ export default function CustomerInformation() {
 
    if (isPending) {
       return (
-         <div className='flex flex-col gap-3'>
+         <div className='flex flex-col gap-3 p-5'>
             <Skeleton className='h-10 w-full' />
             <Skeleton className='h-40 w-full' />
          </div>
       );
    }
-   if (error) return <p className='text-sm text-red-600'>{error.message}</p>;
+   if (error) return <p className='p-5 text-sm text-destructive'>{error.message}</p>;
 
    return (
       <>
-         <fieldset className='@container border border-slate-200 flex flex-col w-full'>
-            <h2 className='text-sm font-bold leading-5 border-b border-slate-200 bg-slate-50 py-3 px-5 flex items-center justify-between'>
-               Customer Information
-               <ActiveBadge active={data.isActive} />
-            </h2>
-            <div className='pt-5 px-5 pb-9 bg-white border-b border-border-color flex flex-col gap-4'>
-               <div className='flex items-center justify-start gap-5 flex-wrap'>
-                  <Field id='customerName' label='Customer Name' value={data.name} />
-                  <Field
-                     id='customerID'
-                     label='Customer ID'
-                     value={`${data.clientCode}:${data.branchCode}`}
-                  />
-                  <Field id='headOffice' label='Head Office' value={data.headOfficeName} />
-                  <Field id='branchCode' label='Branch Code' value={data.branchCode} />
-                  <Field id='branchGroup' label='Branch Group' value={data.branchGroup} />
-                  <Field id='customerCategory' label='Customer Category' value={data.categoryName} />
-                  <Field id='businessType' label='Business Type' value={data.businessType} />
-                  <Field id='phoneNo' label='Phone No' value={data.phone} />
-                  <Field id='email' label='Email' value={data.email} />
-                  <Field id='contactPerson' label='Contact Person' value={data.contactPersonName} />
-                  <Field id='customerAddress' label='Customer Address' value={data.address} />
-                  <Field id='addressCode' label='Address Code' value={data.addressCode} />
-                  <Field id='p2pAddress' label='P2P Address' value={data.p2pAddress} />
-               </div>
+         <section aria-labelledby='customer-info-title'>
+            <SectionHeader
+               title={<span id='customer-info-title'>Customer Information</span>}
+               actions={<ActiveBadge active={data.isActive} />}
+            />
+            <div className='flex flex-col gap-6 p-5'>
+               <dl className='grid gap-x-6 gap-y-5 sm:grid-cols-2 xl:grid-cols-3'>
+                  <Field label='Customer Name' value={data.name} />
+                  <Field label='Customer ID' value={`${data.clientCode}:${data.branchCode}`} mono />
+                  <Field label='Head Office' value={data.headOfficeName} />
+                  <Field label='Branch Code' value={data.branchCode} mono />
+                  <Field label='Branch Group' value={data.branchGroup} />
+                  <Field label='Customer Category' value={data.categoryName} />
+                  <Field label='Business Type' value={data.businessType} />
+                  <Field label='Phone No' value={data.phone} />
+                  <Field label='Email' value={data.email} />
+                  <Field label='Contact Person' value={data.contactPersonName} />
+                  <Field label='Customer Address' value={data.address} />
+                  <Field label='Address Code' value={data.addressCode} mono />
+                  <Field label='P2P Address' value={data.p2pAddress} />
+               </dl>
                {data.notes ? (
-                  <p className='text-xs text-slate-500 whitespace-pre-line'>{data.notes}</p>
+                  <div className='rounded-lg bg-muted p-4'>
+                     <p className='text-xs font-medium text-muted-foreground'>Notes</p>
+                     <p className='mt-1 text-sm whitespace-pre-line text-foreground'>{data.notes}</p>
+                  </div>
                ) : null}
             </div>
-         </fieldset>
+         </section>
 
-         <fieldset className='@container border border-slate-200 flex flex-col w-full'>
-            <h2 className='text-sm font-bold leading-5 border-b border-slate-200 bg-slate-50 py-3 px-5'>
-               Services ({data.services.length})
-            </h2>
-            <div className='overflow-x-auto p-5 bg-white'>
-               <Table className='border-collapse'>
-                  <TableHeader>
-                     <TableRow className='bg-slate-50 border border-slate-50 font-medium text-sm leading-[22px]'>
-                        <TableHead className={headClass}>SL #</TableHead>
-                        <TableHead className={headClass}>Service</TableHead>
-                        <TableHead className={headClass}>Media</TableHead>
-                        <TableHead className={headClass}>BTS</TableHead>
-                        <TableHead className={headClass}>IP Address</TableHead>
-                        <TableHead className={headClass}>Subnet Mask</TableHead>
-                        <TableHead className={headClass}>Gateway</TableHead>
-                     </TableRow>
-                  </TableHeader>
-                  <TableBody>
-                     {data.services.length === 0 ? (
+         <section aria-labelledby='customer-services-title' className='border-t'>
+            <SectionHeader
+               title={<span id='customer-services-title'>Services</span>}
+               description={`${data.services.length} registered`}
+            />
+            {data.services.length === 0 ? (
+               <EmptyState
+                  icon={Server}
+                  title='No services'
+                  hint='No services registered for this customer.'
+               />
+            ) : (
+               <div className='overflow-x-auto'>
+                  <Table>
+                     <TableHeader>
                         <TableRow>
-                           <TableCell className={`${cellClass} text-center text-slate-500`} colSpan={7}>
-                              No services registered for this customer.
-                           </TableCell>
+                           <TableHead className='w-12 pl-5'>SL #</TableHead>
+                           <TableHead>Service</TableHead>
+                           <TableHead>Media</TableHead>
+                           <TableHead>BTS</TableHead>
+                           <TableHead>IP Address</TableHead>
+                           <TableHead>Subnet Mask</TableHead>
+                           <TableHead className='pr-5'>Gateway</TableHead>
                         </TableRow>
-                     ) : (
-                        data.services.map((s, index) => (
-                           <TableRow key={s.id} className='font-normal text-[13px] leading-5'>
-                              <TableCell className={cellClass}>{index + 1}</TableCell>
-                              <TableCell className={cellClass}>{s.serviceName}</TableCell>
-                              <TableCell className={cellClass}>{s.mediaName ?? '—'}</TableCell>
-                              <TableCell className={cellClass}>{s.bts ?? '—'}</TableCell>
-                              <TableCell className={cellClass}>{s.ipAddress ?? '—'}</TableCell>
-                              <TableCell className={cellClass}>{s.subnetMask ?? '—'}</TableCell>
-                              <TableCell className={cellClass}>{s.gateway ?? '—'}</TableCell>
+                     </TableHeader>
+                     <TableBody>
+                        {data.services.map((s, index) => (
+                           <TableRow key={s.id}>
+                              <TableCell className='pl-5 text-muted-foreground tabular-nums'>
+                                 {index + 1}
+                              </TableCell>
+                              <TableCell className='font-medium'>{s.serviceName}</TableCell>
+                              <TableCell>{s.mediaName ?? '—'}</TableCell>
+                              <TableCell>{s.bts ?? '—'}</TableCell>
+                              <TableCell className='font-mono text-xs'>{s.ipAddress ?? '—'}</TableCell>
+                              <TableCell className='font-mono text-xs'>{s.subnetMask ?? '—'}</TableCell>
+                              <TableCell className='pr-5 font-mono text-xs'>{s.gateway ?? '—'}</TableCell>
                            </TableRow>
-                        ))
-                     )}
-                  </TableBody>
-               </Table>
-            </div>
-         </fieldset>
+                        ))}
+                     </TableBody>
+                  </Table>
+               </div>
+            )}
+         </section>
       </>
    );
 }

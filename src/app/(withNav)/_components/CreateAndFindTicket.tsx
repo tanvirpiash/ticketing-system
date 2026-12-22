@@ -1,7 +1,6 @@
 'use client';
 
 import { parseAsStringLiteral, useQueryState } from 'nuqs';
-import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import CreateTicket from './CreateTicket';
 import FindTicket from './FindTicket';
@@ -19,27 +18,30 @@ export default function CreateAndFindTicket() {
       parseAsStringLiteral(SEARCH_TYPES).withDefault('create-ticket'),
    );
    return (
-      <div className='z-[2] w-full rounded-xl border border-slate-200 bg-white shadow-sm lg:col-span-2'>
-         <div className='flex items-center gap-6 px-5 py-3' role='tablist'>
-            {TABS.map((tab) => (
-               <Button
-                  key={tab.value}
-                  variant='ghost'
-                  role='tab'
-                  aria-selected={searchType === tab.value}
-                  className={cn(
-                     'h-auto rounded-none border-b-2 p-0 py-2 text-sm font-semibold',
-                     searchType === tab.value
-                        ? 'border-blue-600 text-blue-600 hover:text-blue-600'
-                        : 'border-transparent text-slate-500',
-                  )}
-                  onClick={() => void setSearchType(tab.value)}
-               >
-                  {tab.label}
-               </Button>
-            ))}
+      <div className='z-2 w-full rounded-xl border bg-card text-card-foreground lg:col-span-2'>
+         <div className='flex items-center gap-6 border-b border-border px-5' role='tablist'>
+            {TABS.map((tab) => {
+               const active = searchType === tab.value;
+               return (
+                  <button
+                     key={tab.value}
+                     type='button'
+                     role='tab'
+                     aria-selected={active}
+                     className={cn(
+                        '-mb-px border-b-2 py-3 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
+                        active
+                           ? 'border-primary text-foreground'
+                           : 'border-transparent text-muted-foreground hover:text-foreground',
+                     )}
+                     onClick={() => void setSearchType(tab.value)}
+                  >
+                     {tab.label}
+                  </button>
+               );
+            })}
          </div>
-         <div className='pt-4 pr-10 pb-10 pl-5' role='tabpanel'>
+         <div className='p-5' role='tabpanel'>
             {searchType === 'find-ticket' ? <FindTicket /> : <CreateTicket />}
          </div>
       </div>

@@ -11,7 +11,7 @@ import { Section } from './Section';
 export function PublicNote() {
    const form = useFormContext<CreateTicketValues>();
    return (
-      <Section title='Public Note' bodyClassName='w-[calc(90%+20px)]'>
+      <Section title='Public Note'>
          <FormField
             control={form.control}
             name='publicNote'
@@ -31,7 +31,7 @@ export function PublicNote() {
 export function PrivateNote() {
    const form = useFormContext<CreateTicketValues>();
    return (
-      <Section title='Private Note' bodyClassName='w-[calc(90%+20px)]'>
+      <Section title='Private Note'>
          <FormField
             control={form.control}
             name='privateNote'

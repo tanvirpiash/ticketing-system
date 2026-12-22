@@ -6,8 +6,8 @@ import { Section } from './Section';
 export function Attachments() {
    return (
       <Section title='Attachments'>
-         <p className='flex items-center gap-2 text-sm text-slate-500'>
-            <PaperclipIcon className='size-4' />
+         <p className='flex items-center gap-2 text-sm text-muted-foreground'>
+            <PaperclipIcon className='size-4 shrink-0' />
             You can attach files after the ticket is created.
          </p>
       </Section>

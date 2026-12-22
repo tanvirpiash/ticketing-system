@@ -14,12 +14,9 @@ function Progress({ className, value = 0, children, ...props }: ProgressProps) {
       <ProgressPrimitive.Root data-slot='progress' value={value} {...props}>
          {children}
          <ProgressPrimitive.Track
-            className={cn(
-               'relative h-4 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800',
-               className,
-            )}
+            className={cn('relative h-4 w-full overflow-hidden rounded-full bg-muted', className)}
          >
-            <ProgressPrimitive.Indicator className='h-full bg-slate-900 transition-all dark:bg-slate-50' />
+            <ProgressPrimitive.Indicator className='h-full bg-primary transition-all' />
          </ProgressPrimitive.Track>
       </ProgressPrimitive.Root>
    );

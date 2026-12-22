@@ -60,7 +60,6 @@ export function ConfirmDialog({
                </Button>
                <Button
                   variant={destructive ? 'destructive' : 'default'}
-                  className={destructive ? undefined : 'bg-primary'}
                   disabled={pending}
                   onClick={onConfirm}
                >

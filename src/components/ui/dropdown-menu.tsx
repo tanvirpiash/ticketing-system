@@ -38,7 +38,7 @@ type PositionerProps = Pick<
 type DropdownMenuContentProps = WithStringClassName<MenuPrimitive.Popup.Props> & PositionerProps;
 
 const popupClassName =
-   'z-50 min-w-32 origin-(--transform-origin) overflow-x-hidden overflow-y-auto rounded-md border border-slate-200 bg-white p-1 text-slate-950 shadow-md outline-hidden transition-[scale,opacity] duration-100 data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0 max-h-(--available-height) dark:border-slate-800 dark:bg-slate-950 dark:text-slate-50';
+   'z-50 min-w-32 origin-(--transform-origin) overflow-x-hidden overflow-y-auto rounded-lg border bg-popover p-1 text-popover-foreground shadow-lg outline-hidden transition-[scale,opacity] duration-100 data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0 max-h-(--available-height)';
 
 function DropdownMenuContent({
    className,
@@ -79,7 +79,7 @@ type DropdownMenuItemProps = WithStringClassName<MenuPrimitive.Item.Props> & {
 };
 
 const itemClassName =
-   'relative flex cursor-default items-center gap-2 rounded-xs px-2 py-1.5 text-sm outline-hidden transition-colors select-none data-disabled:pointer-events-none data-disabled:opacity-50 data-highlighted:bg-slate-100 data-highlighted:text-slate-900 dark:data-highlighted:bg-slate-800 dark:data-highlighted:text-slate-50 [&_svg]:pointer-events-none [&_svg]:shrink-0';
+   'relative flex cursor-default items-center gap-2 rounded-md px-2 py-1.5 text-sm outline-hidden transition-colors select-none data-disabled:pointer-events-none data-disabled:opacity-50 data-highlighted:bg-accent data-highlighted:text-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0';
 
 function DropdownMenuItem({ className, inset, variant = 'default', ...props }: DropdownMenuItemProps) {
    return (
@@ -90,7 +90,7 @@ function DropdownMenuItem({ className, inset, variant = 'default', ...props }: D
             itemClassName,
             inset && 'pl-8',
             variant === 'destructive' &&
-               'text-red-600 data-highlighted:bg-red-50 data-highlighted:text-red-700',
+               'text-destructive data-highlighted:bg-destructive/10 data-highlighted:text-destructive',
             className,
          )}
          {...props}
@@ -174,7 +174,7 @@ function DropdownMenuSeparator({ className, ...props }: WithStringClassName<Menu
    return (
       <MenuPrimitive.Separator
          data-slot='dropdown-menu-separator'
-         className={cn('-mx-1 my-1 h-px bg-slate-100 dark:bg-slate-800', className)}
+         className={cn('-mx-1 my-1 h-px bg-border', className)}
          {...props}
       />
    );
@@ -199,7 +199,7 @@ function DropdownMenuSubTrigger({
    return (
       <MenuPrimitive.SubmenuTrigger
          data-slot='dropdown-menu-sub-trigger'
-         className={cn(itemClassName, 'data-popup-open:bg-slate-100', inset && 'pl-8', className)}
+         className={cn(itemClassName, 'data-popup-open:bg-muted', inset && 'pl-8', className)}
          {...props}
       >
          {children}

@@ -1,21 +1,29 @@
 'use client';
 
 import { Toaster as Sonner, type ToasterProps } from 'sonner';
+import { useTheme } from '@/components/theme/theme-provider';
 
-/** Sonner toaster with the app's styling. `next-themes` is not used; pass `theme` if needed. */
+/** Sonner toaster themed with the app's design tokens (follows light/dark mode). */
 function Toaster({ ...props }: ToasterProps) {
+   const { resolvedTheme } = useTheme();
    return (
       <Sonner
-         theme='light'
+         theme={resolvedTheme}
          className='toaster group'
+         style={
+            {
+               '--normal-bg': 'var(--popover)',
+               '--normal-text': 'var(--popover-foreground)',
+               '--normal-border': 'var(--border)',
+               '--border-radius': 'var(--radius)',
+            } as React.CSSProperties
+         }
          toastOptions={{
             classNames: {
-               toast: 'group toast group-[.toaster]:bg-white group-[.toaster]:text-slate-950 group-[.toaster]:border-slate-200 group-[.toaster]:shadow-lg dark:group-[.toaster]:bg-slate-950 dark:group-[.toaster]:text-slate-50 dark:group-[.toaster]:border-slate-800',
-               description: 'group-[.toast]:text-slate-500 dark:group-[.toast]:text-slate-400',
-               actionButton:
-                  'group-[.toast]:bg-slate-900 group-[.toast]:text-slate-50 dark:group-[.toast]:bg-slate-50 dark:group-[.toast]:text-slate-900',
-               cancelButton:
-                  'group-[.toast]:bg-slate-100 group-[.toast]:text-slate-500 dark:group-[.toast]:bg-slate-800 dark:group-[.toast]:text-slate-400',
+               toast: 'font-sans shadow-lg',
+               description: 'text-muted-foreground',
+               actionButton: 'bg-primary text-primary-foreground',
+               cancelButton: 'bg-muted text-muted-foreground',
             },
          }}
          {...props}

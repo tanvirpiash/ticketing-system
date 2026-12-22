@@ -3,17 +3,17 @@
 import type { ColumnDef } from '@tanstack/react-table';
 import * as React from 'react';
 import type { FieldValues } from 'react-hook-form';
-import { FaRegEdit } from 'react-icons/fa';
-import { IoMdAddCircleOutline } from 'react-icons/io';
-import { RiDeleteBinLine } from 'react-icons/ri';
+import { PencilIcon, PlusIcon, Trash2Icon } from 'lucide-react';
 import { toast } from 'sonner';
 import type { z } from 'zod';
 
+import { PageHeader } from '@/components/page-header';
 import { Button } from '@/components/ui/button';
 
 import { ConfirmDialog } from './confirm-dialog';
 import { type FieldDef, ResourceFormSheet } from './resource-form-sheet';
 import { ResourceTable } from './resource-table';
+import { RowActionButton } from './row-action-button';
 
 /** Human-readable message from a thrown tRPC / Better Auth / unknown error. */
 export function errorMessage(error: unknown): string {
@@ -82,25 +82,15 @@ export function actionColumn<TRow>({
       id: 'action',
       header: ActionHeader,
       cell: ({ row }) => (
-         <span className='flex items-center justify-start gap-2'>
+         <span className='flex items-center justify-start gap-0.5'>
             {rowActions?.(row.original)}
-            <button
-               type='button'
-               className='rounded border border-border-color p-1'
-               aria-label='Edit'
-               onClick={() => onEdit(row.original)}
-            >
-               <FaRegEdit size={18} color='#000AFFD9' />
-            </button>
+            <RowActionButton label='Edit' onClick={() => onEdit(row.original)}>
+               <PencilIcon />
+            </RowActionButton>
             {onDelete ? (
-               <button
-                  type='button'
-                  className='rounded border border-border-color p-1'
-                  aria-label='Delete'
-                  onClick={() => onDelete(row.original)}
-               >
-                  <RiDeleteBinLine size={18} color='red' />
-               </button>
+               <RowActionButton label='Delete' tone='danger' onClick={() => onDelete(row.original)}>
+                  <Trash2Icon />
+               </RowActionButton>
             ) : null}
          </span>
       ),
@@ -191,16 +181,18 @@ export function CrudPage<TRow, TValues extends FieldValues>({
 
    return (
       <>
-         <div className='flex items-center justify-between border-b border-border-color p-4'>
-            <div>
-               <h2 className='font-semibold'>{title}</h2>
-               {description ? <p className='text-sm text-slate-500'>{description}</p> : null}
-            </div>
-            <Button className='bg-primary' onClick={() => openSheet({ mode: 'create' })}>
-               <IoMdAddCircleOutline size={18} />
-               Add
-            </Button>
-         </div>
+         <PageHeader
+            eyebrow='Configure'
+            title={title}
+            description={description}
+            className='border-b border-border px-5 py-4'
+            actions={
+               <Button onClick={() => openSheet({ mode: 'create' })}>
+                  <PlusIcon className='size-4' />
+                  Add {entityName.toLowerCase()}
+               </Button>
+            }
+         />
          <ResourceTable
             data={rows}
             columns={allColumns}
@@ -217,6 +209,11 @@ export function CrudPage<TRow, TValues extends FieldValues>({
             }}
             mode={current.mode}
             title={current.mode === 'create' ? `Add ${entityName}` : `Update ${entityName}`}
+            description={
+               current.mode === 'create'
+                  ? `Fill in the details for the new ${entityName.toLowerCase()}.`
+                  : `Edit the details of this ${entityName.toLowerCase()}.`
+            }
             schema={form.schema}
             fields={form.fields}
             values={current.mode === 'create' ? form.emptyValues : form.toValues(current.row)}

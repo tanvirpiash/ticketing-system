@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import { format } from 'date-fns';
+import { PageHeader } from '@/components/page-header';
 import { caller } from '@/trpc/server';
 import AssignedToMyTeam from './_components/AssignedToMyTeam';
 import AssignToMe from './_components/AssignToMe';
@@ -16,12 +18,15 @@ export const metadata: Metadata = { title: 'Dashboard' };
 
 export default async function Home() {
    const data = await caller.dashboard.overview();
+   const today = format(new Date(), 'EEEE, d MMMM yyyy');
    return (
-      <div className='flex flex-col gap-4'>
-         <div>
-            <h1 className='text-xl font-semibold tracking-tight text-slate-900'>Dashboard</h1>
-            <p className='text-sm text-slate-500'>Your tickets and your team&apos;s workload at a glance.</p>
-         </div>
+      <div className='flex flex-col gap-6'>
+         <PageHeader
+            eyebrow='Overview'
+            title='Dashboard'
+            description='Your tickets and your team’s workload at a glance.'
+            actions={<p className='font-mono text-xs text-muted-foreground'>{today}</p>}
+         />
          <div className='grid grid-cols-1 items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-4'>
             <CreateAndFindTicket />
             <AssignToMe data={data.assignedToMe} />

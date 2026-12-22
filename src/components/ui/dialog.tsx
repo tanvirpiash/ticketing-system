@@ -35,7 +35,7 @@ function DialogOverlay({ className, ...props }: WithStringClassName<DialogPrimit
       <DialogPrimitive.Backdrop
          data-slot='dialog-overlay'
          className={cn(
-            'fixed inset-0 z-50 bg-black/80 transition-opacity duration-200 data-ending-style:opacity-0 data-starting-style:opacity-0',
+            'fixed inset-0 z-50 bg-black/40 backdrop-blur-[2px] transition-opacity duration-200 data-ending-style:opacity-0 data-starting-style:opacity-0',
             className,
          )}
          {...props}
@@ -55,14 +55,14 @@ function DialogContent({ className, children, showCloseButton = true, ...props }
          <DialogPrimitive.Popup
             data-slot='dialog-content'
             className={cn(
-               'fixed top-1/2 left-1/2 z-50 grid w-full max-w-lg -translate-x-1/2 -translate-y-1/2 gap-4 border border-slate-200 bg-white p-6 shadow-lg outline-hidden transition-[scale,opacity] duration-200 data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0 sm:rounded-lg dark:border-slate-800 dark:bg-slate-950',
+               'fixed top-1/2 left-1/2 z-50 grid w-full max-w-lg -translate-x-1/2 -translate-y-1/2 gap-4 rounded-xl border bg-card p-6 text-card-foreground shadow-xl outline-hidden transition-[scale,opacity] duration-200 data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0 sm:rounded-lg',
                className,
             )}
             {...props}
          >
             {children}
             {showCloseButton && (
-               <DialogPrimitive.Close className='absolute top-4 right-4 rounded-xs opacity-70 ring-offset-white transition-opacity hover:opacity-100 focus:outline-hidden focus:ring-2 focus:ring-slate-950 focus:ring-offset-2 disabled:pointer-events-none dark:ring-offset-slate-950 dark:focus:ring-slate-300'>
+               <DialogPrimitive.Close className='absolute top-4 right-4 rounded-xs opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-hidden focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none'>
                   <XIcon className='h-4 w-4' />
                   <span className='sr-only'>Close</span>
                </DialogPrimitive.Close>
@@ -106,7 +106,7 @@ function DialogDescription({ className, ...props }: WithStringClassName<DialogPr
    return (
       <DialogPrimitive.Description
          data-slot='dialog-description'
-         className={cn('text-sm text-slate-500 dark:text-slate-400', className)}
+         className={cn('text-sm text-muted-foreground', className)}
          {...props}
       />
    );

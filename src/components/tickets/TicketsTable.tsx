@@ -11,6 +11,7 @@ import {
    useReactTable,
    type VisibilityState,
 } from '@tanstack/react-table';
+import { InboxIcon } from 'lucide-react';
 import Link from 'next/link';
 import * as React from 'react';
 
@@ -38,7 +39,7 @@ const severityRank: Record<NonNullable<TicketRow['severityLevel']>, number> = {
 const text = (value: string | null | undefined) => value ?? '';
 
 const dash = (value: string | null | undefined) =>
-   value ? value : <span className='text-slate-400'>—</span>;
+   value ? value : <span className='text-muted-foreground'>—</span>;
 
 const columns: ColumnDef<TicketRow>[] = [
    {
@@ -70,7 +71,7 @@ const columns: ColumnDef<TicketRow>[] = [
       cell: ({ row }) => (
          <Link
             href={ticketUrl(row.original)}
-            className='font-medium whitespace-nowrap text-blue-600 hover:underline'
+            className='font-mono text-xs font-medium whitespace-nowrap text-primary underline-offset-4 hover:underline'
          >
             {row.original.refNo}
          </Link>
@@ -82,9 +83,11 @@ const columns: ColumnDef<TicketRow>[] = [
       header: 'Customer',
       meta: { label: 'Customer', isFilterable: true },
       cell: ({ row }) => (
-         <Link href={customerUrl(row.original)} className='flex flex-col hover:underline'>
-            <span className='font-medium whitespace-nowrap'>{row.original.customerName}</span>
-            <span className='text-xs whitespace-nowrap text-slate-500'>
+         <Link href={customerUrl(row.original)} className='group flex flex-col'>
+            <span className='font-medium whitespace-nowrap text-foreground underline-offset-4 group-hover:text-primary group-hover:underline'>
+               {row.original.customerName}
+            </span>
+            <span className='font-mono text-xs whitespace-nowrap text-muted-foreground'>
                {row.original.clientCode}:{row.original.branchCode}
             </span>
          </Link>
@@ -97,7 +100,7 @@ const columns: ColumnDef<TicketRow>[] = [
       meta: { label: 'Description' },
       enableSorting: false,
       cell: ({ row }) => (
-         <div className='max-w-[240px] truncate' title={row.original.description}>
+         <div className='max-w-60 truncate text-muted-foreground' title={row.original.description}>
             {row.original.description}
          </div>
       ),
@@ -169,7 +172,11 @@ const columns: ColumnDef<TicketRow>[] = [
       header: 'Created',
       meta: { label: 'Created', isFilterable: true },
       enableGlobalFilter: false,
-      cell: ({ row }) => <span className='whitespace-nowrap'>{formatDateTime(row.original.createdAt)}</span>,
+      cell: ({ row }) => (
+         <span className='whitespace-nowrap text-muted-foreground tabular-nums'>
+            {formatDateTime(row.original.createdAt)}
+         </span>
+      ),
    },
    {
       id: 'waitingTime',
@@ -178,7 +185,7 @@ const columns: ColumnDef<TicketRow>[] = [
       meta: { label: 'Waiting time', isFilterable: true },
       enableGlobalFilter: false,
       cell: ({ row }) => (
-         <span className='whitespace-nowrap'>
+         <span className='whitespace-nowrap tabular-nums'>
             <WaitingTime createdAt={row.original.createdAt} closedAt={row.original.closedAt} />
          </span>
       ),
@@ -197,7 +204,7 @@ const columns: ColumnDef<TicketRow>[] = [
       meta: { label: 'Closed at', isFilterable: true },
       enableGlobalFilter: false,
       cell: ({ row }) => (
-         <span className='whitespace-nowrap'>
+         <span className='whitespace-nowrap text-muted-foreground tabular-nums'>
             {row.original.closedAt ? formatDateTime(row.original.closedAt) : dash(null)}
          </span>
       ),
@@ -264,27 +271,36 @@ export function TicketsTable({
    let body: React.ReactNode;
    if (isLoading) {
       body = (
-         <div className='flex flex-col gap-2 rounded-md border p-4'>
+         <div className='flex flex-col gap-2 p-4'>
             {Array.from({ length: 6 }, (_, i) => (
-               <Skeleton key={`ticket-skeleton-${i}`} className='h-10 w-full' />
+               <Skeleton key={`ticket-skeleton-${i}`} className='h-10 w-full rounded-lg' />
             ))}
          </div>
       );
    } else if (error) {
       body = (
-         <div className='rounded-md border border-red-200 bg-red-50 p-6 text-center text-sm text-red-700'>
-            {error}
+         <div className='p-4'>
+            <div className='rounded-lg border border-destructive/20 bg-destructive/10 p-6 text-center text-sm text-destructive'>
+               {error}
+            </div>
          </div>
       );
    } else if (data.length === 0) {
-      body = <div className='rounded-md border p-10 text-center text-sm text-slate-500'>{emptyMessage}</div>;
+      body = (
+         <div className='flex flex-col items-center gap-3 px-4 py-16 text-center'>
+            <div className='flex size-10 items-center justify-center rounded-full bg-muted text-muted-foreground'>
+               <InboxIcon className='size-5' />
+            </div>
+            <p className='text-sm font-medium text-foreground'>{emptyMessage}</p>
+         </div>
+      );
    } else {
       body = (
          <>
             <div className='overflow-x-auto'>
                <CustomTable table={table} />
             </div>
-            <div className='py-4'>
+            <div className='border-t px-4 py-3'>
                <ActionButtons table={table} />
             </div>
          </>
@@ -292,8 +308,8 @@ export function TicketsTable({
    }
 
    return (
-      <div className='w-full'>
-         <div className='flex flex-wrap items-center gap-3 py-4'>
+      <div className='w-full overflow-hidden rounded-xl border bg-card text-card-foreground'>
+         <div className='flex flex-wrap items-center gap-2 border-b p-4'>
             <DebouncedInput
                value={globalFilter}
                onChange={(value) => setGlobalFilter(String(value))}
@@ -302,7 +318,7 @@ export function TicketsTable({
             />
             {toolbar}
             <div className='ml-auto'>
-               <ColumnFilter table={table} className='py-0' />
+               <ColumnFilter table={table} />
             </div>
          </div>
          {body}

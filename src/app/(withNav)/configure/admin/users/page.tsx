@@ -2,10 +2,8 @@
 
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import type { ColumnDef } from '@tanstack/react-table';
-import { BanIcon, CircleCheckIcon } from 'lucide-react';
+import { BanIcon, CircleCheckIcon, PencilIcon, PlusIcon } from 'lucide-react';
 import * as React from 'react';
-import { FaRegEdit } from 'react-icons/fa';
-import { IoMdAddCircleOutline } from 'react-icons/io';
 import { toast } from 'sonner';
 import { z } from 'zod';
 
@@ -13,6 +11,8 @@ import { ConfirmDialog } from '@/components/admin/confirm-dialog';
 import { errorMessage } from '@/components/admin/crud-page';
 import { type FieldDef, ResourceFormSheet } from '@/components/admin/resource-form-sheet';
 import { ResourceTable } from '@/components/admin/resource-table';
+import { RowActionButton } from '@/components/admin/row-action-button';
+import { PageHeader } from '@/components/page-header';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { authClient } from '@/lib/auth-client';
@@ -119,7 +119,7 @@ function buildColumns({ onEdit, onToggleBan }: UserRowHandlers): ColumnDef<UserR
          id: 'username',
          accessorFn: (u) => u.username ?? '',
          header: () => <span>Username</span>,
-         cell: ({ row }) => row.original.username ?? <span className='text-slate-400'>—</span>,
+         cell: ({ row }) => row.original.username ?? <span className='text-muted-foreground'>—</span>,
          meta: { label: 'Username', isFilterable: true },
       },
       {
@@ -144,8 +144,8 @@ function buildColumns({ onEdit, onToggleBan }: UserRowHandlers): ColumnDef<UserR
                variant='outline'
                className={
                   row.original.role === 'admin'
-                     ? 'border-transparent bg-blue-100 text-blue-700 capitalize'
-                     : 'border-transparent bg-slate-100 text-slate-700 capitalize'
+                     ? 'border-transparent bg-primary/10 text-primary capitalize'
+                     : 'border-transparent bg-muted text-muted-foreground capitalize'
                }
             >
                {row.original.role}
@@ -159,11 +159,17 @@ function buildColumns({ onEdit, onToggleBan }: UserRowHandlers): ColumnDef<UserR
          header: () => <span>Status</span>,
          cell: ({ row }) =>
             row.original.banned ? (
-               <Badge variant='outline' className='border-transparent bg-red-100 text-red-700'>
+               <Badge
+                  variant='outline'
+                  className='border-transparent bg-destructive/10 text-destructive ring-1 ring-destructive/20 ring-inset'
+               >
                   Banned
                </Badge>
             ) : (
-               <Badge variant='outline' className='border-transparent bg-emerald-100 text-emerald-700'>
+               <Badge
+                  variant='outline'
+                  className='border-transparent bg-success/10 text-success ring-1 ring-success/20 ring-inset'
+               >
                   Active
                </Badge>
             ),
@@ -182,29 +188,17 @@ function buildColumns({ onEdit, onToggleBan }: UserRowHandlers): ColumnDef<UserR
          id: 'action',
          header: () => <span>Action</span>,
          cell: ({ row }) => (
-            <span className='flex items-center justify-start gap-2'>
-               <button
-                  type='button'
-                  className='rounded border border-border-color p-1'
-                  aria-label='Edit'
-                  title='Change role / password'
-                  onClick={() => onEdit(row.original)}
-               >
-                  <FaRegEdit size={18} color='#000AFFD9' />
-               </button>
-               <button
-                  type='button'
-                  className='rounded border border-border-color p-1'
-                  aria-label={row.original.banned ? 'Unban' : 'Ban'}
-                  title={row.original.banned ? 'Unban' : 'Ban'}
+            <span className='flex items-center justify-start gap-0.5'>
+               <RowActionButton label='Change role / password' onClick={() => onEdit(row.original)}>
+                  <PencilIcon />
+               </RowActionButton>
+               <RowActionButton
+                  label={row.original.banned ? 'Unban' : 'Ban'}
+                  tone={row.original.banned ? 'default' : 'danger'}
                   onClick={() => onToggleBan(row.original)}
                >
-                  {row.original.banned ? (
-                     <CircleCheckIcon size={18} className='text-emerald-600' />
-                  ) : (
-                     <BanIcon size={18} className='text-red-600' />
-                  )}
-               </button>
+                  {row.original.banned ? <CircleCheckIcon /> : <BanIcon />}
+               </RowActionButton>
             </span>
          ),
          enableHiding: false,
@@ -281,16 +275,18 @@ export default function UsersPage() {
 
    return (
       <>
-         <div className='flex items-center justify-between border-b border-border-color p-4'>
-            <div>
-               <h2 className='font-semibold'>Users</h2>
-               <p className='text-sm text-slate-500'>Accounts are created here; self sign-up is disabled.</p>
-            </div>
-            <Button className='bg-primary' onClick={() => setCreateOpen(true)}>
-               <IoMdAddCircleOutline size={18} />
-               Add
-            </Button>
-         </div>
+         <PageHeader
+            eyebrow='Configure'
+            title='Users'
+            description='Accounts are created here; self sign-up is disabled.'
+            className='border-b border-border px-5 py-4'
+            actions={
+               <Button onClick={() => setCreateOpen(true)}>
+                  <PlusIcon className='size-4' />
+                  Add user
+               </Button>
+            }
+         />
          <ResourceTable
             data={users.data}
             columns={columns}
@@ -304,6 +300,7 @@ export default function UsersPage() {
             onOpenChange={setCreateOpen}
             mode='create'
             title='Add user'
+            description='Create a new account. The user signs in with the username and password.'
             schema={createSchema}
             fields={createFields}
             values={{ name: '', username: '', email: '', password: '', role: 'user' }}
@@ -325,6 +322,7 @@ export default function UsersPage() {
             }}
             mode='edit'
             title={editTarget ? `Update ${editTarget.name}` : 'Update user'}
+            description='Change the role or set a new password.'
             schema={editSchema}
             fields={editFields}
             values={{ role: editTarget?.role ?? 'user', newPassword: '' }}

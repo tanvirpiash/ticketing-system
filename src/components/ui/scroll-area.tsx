@@ -11,7 +11,7 @@ function ScrollArea({ className, children, ...props }: WithStringClassName<Scrol
          className={cn('relative overflow-hidden', className)}
          {...props}
       >
-         <ScrollAreaPrimitive.Viewport className='h-full w-full rounded-[inherit] outline-hidden focus-visible:ring-2 focus-visible:ring-slate-950'>
+         <ScrollAreaPrimitive.Viewport className='h-full w-full rounded-[inherit] outline-hidden focus-visible:ring-2 focus-visible:ring-ring'>
             {children}
          </ScrollAreaPrimitive.Viewport>
          <ScrollBar />
@@ -37,7 +37,7 @@ function ScrollBar({
          )}
          {...props}
       >
-         <ScrollAreaPrimitive.Thumb className='relative flex-1 rounded-full bg-slate-200 dark:bg-slate-800' />
+         <ScrollAreaPrimitive.Thumb className='relative flex-1 rounded-full bg-muted' />
       </ScrollAreaPrimitive.Scrollbar>
    );
 }

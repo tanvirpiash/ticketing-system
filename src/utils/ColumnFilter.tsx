@@ -2,7 +2,7 @@
 import { cn } from '@/lib/utils';
 
 import type { Column, Table } from '@tanstack/react-table';
-import { ChevronDownIcon } from 'lucide-react';
+import { Settings2Icon } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
 import {
@@ -30,16 +30,16 @@ export default function ColumnFilter<TData>({ table, className }: ColumnFilterPr
    const columns = table.getAllColumns().filter((column) => column.getCanHide());
 
    return (
-      <div className={cn('flex items-center py-4', className)}>
+      <div className={cn('flex items-center', className)}>
          <DropdownMenu>
             <DropdownMenuTrigger render={<Button variant='outline' className='ml-auto' />}>
-               Columns <ChevronDownIcon className='ml-2 h-4 w-4' />
+               <Settings2Icon className='size-4 text-muted-foreground' />
+               Columns
             </DropdownMenuTrigger>
-            <DropdownMenuContent align='end'>
+            <DropdownMenuContent align='end' className='min-w-44'>
                {columns.map((column) => (
                   <DropdownMenuCheckboxItem
                      key={column.id}
-                     className='capitalize'
                      checked={column.getIsVisible()}
                      onCheckedChange={(checked) => column.toggleVisibility(checked)}
                   >

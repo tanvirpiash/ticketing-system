@@ -100,7 +100,7 @@ export function CreateTicketForm({ customer, defaultTeamId }: CreateTicketFormPr
          <form
             onSubmit={form.handleSubmit(onSubmit, () => toast.error('Please fix the highlighted fields.'))}
             id='createTicketForm'
-            className='flex flex-col gap-4 bg-white p-8'
+            className='flex flex-col gap-6'
             noValidate
          >
             <ServiceInformation services={customer.services} />
@@ -110,22 +110,17 @@ export function CreateTicketForm({ customer, defaultTeamId }: CreateTicketFormPr
             <PrivateNote />
             <Details />
             <Attachments />
-            <div className='sticky bottom-[-10px] flex items-center justify-end gap-5 border-t border-border-color bg-white p-5'>
-               <Button
-                  type='submit'
-                  disabled={create.isPending}
-                  className='flex h-auto items-center justify-center gap-2 rounded-md bg-blue-600 px-4 py-3 text-sm leading-6 font-semibold text-white'
-               >
-                  {create.isPending ? <Loader2Icon className='animate-spin' /> : <FilePlusIcon />}
-                  Create
-               </Button>
-               <Button
-                  variant='secondary'
-                  nativeButton={false}
-                  render={<Link href='/' />}
-                  className='h-auto rounded-md bg-slate-200 px-4 py-3 text-black'
-               >
+            <div className='sticky bottom-0 z-10 flex items-center justify-end gap-2 rounded-xl border bg-card/95 px-5 py-3 backdrop-blur-sm'>
+               <Button variant='outline' nativeButton={false} render={<Link href='/' />}>
                   Cancel
+               </Button>
+               <Button type='submit' disabled={create.isPending}>
+                  {create.isPending ? (
+                     <Loader2Icon className='size-4 animate-spin' />
+                  ) : (
+                     <FilePlusIcon className='size-4' />
+                  )}
+                  Create
                </Button>
             </div>
          </form>

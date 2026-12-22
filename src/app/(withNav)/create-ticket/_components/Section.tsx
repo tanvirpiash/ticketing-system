@@ -10,15 +10,15 @@ type SectionProps = {
    children: React.ReactNode;
 };
 
-/** Bordered form section with a grey header bar (create-ticket layout). */
+/** Form section card with a header bar (create-ticket layout). */
 export function Section({ title, action, bodyClassName, children }: SectionProps) {
    return (
-      <fieldset className='flex w-full flex-col border border-slate-200'>
-         <h2 className='flex items-center justify-between border-b border-slate-200 bg-slate-50 px-5 py-3 text-sm leading-5 font-bold'>
-            {title}
+      <fieldset className='flex w-full min-w-0 flex-col overflow-hidden rounded-xl border bg-card text-card-foreground'>
+         <div className='flex items-center justify-between gap-3 border-b px-5 py-3.5'>
+            <h2 className='text-sm font-semibold text-foreground'>{title}</h2>
             {action}
-         </h2>
-         <div className={cn('bg-white p-5', bodyClassName)}>{children}</div>
+         </div>
+         <div className={cn('p-5', bodyClassName)}>{children}</div>
       </fieldset>
    );
 }

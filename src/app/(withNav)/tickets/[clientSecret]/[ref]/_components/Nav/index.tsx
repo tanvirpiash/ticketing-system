@@ -26,24 +26,27 @@ export default function Nav() {
    const active = tabs.find((t) => t.tab === last)?.tab;
 
    return (
-      <aside className='flex items-center justify-between px-5 py-2 bg-white'>
-         <menu className='flex items-center justify-start gap-2'>
-            {tabs.map(({ tab, label }) => (
-               <li key={label}>
-                  <Link
-                     className={cn(
-                        'p-2 border-2 border-transparent text-sm font-medium leading-[22px]',
-                        active === tab && 'border-b-blue-700 text-blue-700',
-                     )}
-                     href={ticketUrl(ticket, tab)}
-                     aria-current={active === tab ? 'page' : undefined}
-                  >
-                     {label}
-                  </Link>
-               </li>
-            ))}
-         </menu>
-         <div className='flex items-stretch justify-start gap-2'>
+      <div className='flex flex-wrap items-center justify-between gap-3 px-5'>
+         <nav aria-label='Ticket sections'>
+            <ul className='flex items-center gap-6'>
+               {tabs.map(({ tab, label }) => (
+                  <li key={label}>
+                     <Link
+                        className={cn(
+                           'inline-flex h-11 items-center border-b-2 border-transparent text-sm font-medium text-muted-foreground transition-colors hover:border-muted-foreground/40 hover:text-foreground',
+                           active === tab &&
+                              'border-primary text-primary hover:border-primary hover:text-primary',
+                        )}
+                        href={ticketUrl(ticket, tab)}
+                        aria-current={active === tab ? 'page' : undefined}
+                     >
+                        {label}
+                     </Link>
+                  </li>
+               ))}
+            </ul>
+         </nav>
+         <div className='flex items-center gap-2 py-2'>
             {ticket.status === 'open' ? (
                <>
                   <ForwardTicket ticket={ticket} />
@@ -53,6 +56,6 @@ export default function Nav() {
                <ReopenTicket ticket={ticket} />
             )}
          </div>
-      </aside>
+      </div>
    );
 }

@@ -4,7 +4,6 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { Loader2Icon } from 'lucide-react';
 import * as React from 'react';
 import { type DefaultValues, type FieldPathByValue, type FieldValues, useForm } from 'react-hook-form';
-import { FiSave } from 'react-icons/fi';
 import type { z } from 'zod';
 
 import { Button } from '@/components/ui/button';
@@ -21,8 +20,9 @@ import {
 } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Sheet, SheetContent, SheetDescription, SheetTitle } from '@/components/ui/sheet';
+import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '@/components/ui/sheet';
 import { Textarea } from '@/components/ui/textarea';
+import { cn } from '@/lib/utils';
 
 export type FieldOption = { value: string; label: string };
 
@@ -79,9 +79,11 @@ export function ResourceFormSheet<TValues extends FieldValues>(props: ResourceFo
    const { open, onOpenChange, title, description } = props;
    return (
       <Sheet open={open} onOpenChange={(next) => onOpenChange(next)}>
-         <SheetContent className='flex w-full flex-col gap-0 p-0 sm:max-w-[658px]'>
-            <SheetTitle className='sticky top-0 bg-blue-50 px-8 py-5 font-semibold'>{title}</SheetTitle>
-            {description ? <SheetDescription className='px-8 pt-3'>{description}</SheetDescription> : null}
+         <SheetContent showCloseButton className='flex w-full flex-col gap-0 p-0 sm:max-w-2xl'>
+            <SheetHeader className='gap-1 space-y-0 border-b border-border px-6 py-5 pr-12 text-left'>
+               <SheetTitle className='text-base font-semibold text-foreground'>{title}</SheetTitle>
+               {description ? <SheetDescription>{description}</SheetDescription> : null}
+            </SheetHeader>
             {/* Remount per open so the form starts from fresh values. */}
             {open ? <ResourceForm {...props} /> : null}
          </SheetContent>
@@ -121,17 +123,24 @@ function ResourceForm<TValues extends FieldValues>({
    return (
       <Form {...form}>
          <form onSubmit={submit} className='flex min-h-0 flex-1 flex-col overflow-y-auto'>
-            <fieldset className='flex flex-col gap-6 px-8 py-5' disabled={pending}>
+            <fieldset className='grid gap-x-4 gap-y-5 px-6 py-6 sm:grid-cols-2' disabled={pending}>
                {visible.map((field) => (
-                  <FieldRenderer key={field.name} field={field} control={form.control} />
+                  <div
+                     key={field.name}
+                     className={cn(
+                        (field.kind === 'textarea' || field.kind === 'checkbox') && 'sm:col-span-2',
+                     )}
+                  >
+                     <FieldRenderer field={field} control={form.control} />
+                  </div>
                ))}
             </fieldset>
-            <div className='sticky bottom-0 mt-auto flex items-center justify-end gap-4 bg-blue-50 px-9 py-5'>
-               <Button variant='secondary' disabled={pending} onClick={() => onOpenChange(false)}>
+            <div className='sticky bottom-0 mt-auto flex items-center justify-end gap-2 border-t border-border bg-card px-6 py-4'>
+               <Button variant='outline' disabled={pending} onClick={() => onOpenChange(false)}>
                   Cancel
                </Button>
-               <Button type='submit' className='gap-2 bg-primary' disabled={pending}>
-                  {pending ? <Loader2Icon className='size-4 animate-spin' /> : <FiSave />}
+               <Button type='submit' disabled={pending}>
+                  {pending ? <Loader2Icon className='size-4 animate-spin' /> : null}
                   {submitLabel ?? (mode === 'create' ? 'Submit' : 'Update')}
                </Button>
             </div>
@@ -152,7 +161,7 @@ function FieldRenderer<TValues extends FieldValues>({ field: def, control }: Fie
             control={control}
             name={def.name}
             render={({ field }) => (
-               <FormItem className='flex flex-row items-center gap-3'>
+               <FormItem className='flex flex-row items-start gap-3 rounded-lg border border-border p-4'>
                   <FormControl>
                      <Checkbox
                         checked={field.value === true}
@@ -161,7 +170,7 @@ function FieldRenderer<TValues extends FieldValues>({ field: def, control }: Fie
                      />
                   </FormControl>
                   <div className='flex flex-col gap-1'>
-                     <FormLabel>{def.label}</FormLabel>
+                     <FormLabel className='leading-none'>{def.label}</FormLabel>
                      {def.description ? <FormDescription>{def.description}</FormDescription> : null}
                   </div>
                   <FormMessage />

@@ -49,8 +49,8 @@ export default function UpdateForm() {
       <Form {...form}>
          <form onSubmit={form.handleSubmit(onSubmit)} className='flex flex-col'>
             {readOnly ? (
-               <p className='flex items-center gap-2 border-b border-slate-200 bg-slate-50 px-5 py-3 text-xs text-slate-500'>
-                  <Lock className='size-3.5' />
+               <p className='flex items-center gap-2 border-b bg-muted px-5 py-3 text-sm text-muted-foreground'>
+                  <Lock className='size-4 shrink-0' aria-hidden />
                   Closed {formatDateTime(ticket.closedAt)}
                   {ticket.closedByName ? ` by ${ticket.closedByName}` : ''} — reopen the ticket to edit it.
                </p>
@@ -58,7 +58,7 @@ export default function UpdateForm() {
             <ComplaintInformation form={form} ticket={ticket} disabled={readOnly} />
             <Description form={form} disabled={readOnly} />
             {readOnly ? null : (
-               <div className='sticky bottom-0 flex items-center justify-end gap-3 border-t border-slate-200 bg-white px-5 py-3'>
+               <div className='sticky bottom-0 z-10 flex items-center justify-end gap-2 rounded-b-xl border-t bg-card/95 px-5 py-3 backdrop-blur-sm'>
                   <Button
                      variant='outline'
                      disabled={!form.formState.isDirty || update.isPending}
@@ -66,11 +66,7 @@ export default function UpdateForm() {
                   >
                      Reset
                   </Button>
-                  <Button
-                     type='submit'
-                     className='bg-blue-600 text-white hover:bg-blue-600/90'
-                     disabled={!form.formState.isDirty || update.isPending}
-                  >
+                  <Button type='submit' disabled={!form.formState.isDirty || update.isPending}>
                      {update.isPending ? 'Saving…' : 'Save Changes'}
                   </Button>
                </div>

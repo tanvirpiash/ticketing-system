@@ -4,9 +4,9 @@ import { cn } from '@/lib/utils';
 type SeverityLevel = 'critical' | 'moderate' | 'mild';
 
 const severityClass: Record<SeverityLevel, string> = {
-   critical: 'border-transparent bg-red-100 text-red-700',
-   moderate: 'border-transparent bg-amber-100 text-amber-700',
-   mild: 'border-transparent bg-emerald-100 text-emerald-700',
+   critical: 'border-transparent bg-destructive/15 text-destructive',
+   moderate: 'border-transparent bg-warning/15 text-warning',
+   mild: 'border-transparent bg-success/15 text-success',
 };
 
 export function SeverityBadge({
@@ -18,7 +18,7 @@ export function SeverityBadge({
    name?: string | null;
    className?: string;
 }) {
-   if (!level) return <span className='text-slate-400'>—</span>;
+   if (!level) return <span className='text-muted-foreground'>—</span>;
    return (
       <Badge variant='outline' className={cn(severityClass[level], 'capitalize', className)}>
          {name ?? level}
@@ -32,8 +32,8 @@ export function StatusBadge({ status, className }: { status: 'open' | 'closed'; 
          variant='outline'
          className={cn(
             status === 'open'
-               ? 'border-transparent bg-blue-100 text-blue-700'
-               : 'border-transparent bg-slate-200 text-slate-700',
+               ? 'border-transparent bg-accent text-accent-foreground'
+               : 'border-transparent bg-muted text-foreground',
             'capitalize',
             className,
          )}
@@ -49,8 +49,8 @@ export function ActiveBadge({ active }: { active: boolean }) {
          variant='outline'
          className={
             active
-               ? 'border-transparent bg-emerald-100 text-emerald-700'
-               : 'border-transparent bg-slate-200 text-slate-600'
+               ? 'border-transparent bg-success/15 text-success'
+               : 'border-transparent bg-muted text-muted-foreground'
          }
       >
          {active ? 'Active' : 'Inactive'}

@@ -22,7 +22,7 @@ function TabsList({ className, ...props }: WithStringClassName<TabsPrimitive.Lis
       <TabsPrimitive.List
          data-slot='tabs-list'
          className={cn(
-            'inline-flex h-10 items-center justify-center rounded-md bg-slate-100 p-1 text-slate-500 dark:bg-slate-800 dark:text-slate-400',
+            'inline-flex h-9 items-center gap-1 rounded-lg bg-muted p-1 text-muted-foreground',
             className,
          )}
          {...props}
@@ -35,7 +35,7 @@ function TabsTrigger({ className, ...props }: WithStringClassName<TabsPrimitive.
       <TabsPrimitive.Tab
          data-slot='tabs-trigger'
          className={cn(
-            'inline-flex items-center justify-center rounded-xs px-3 py-1.5 text-sm font-medium whitespace-nowrap ring-offset-white transition-all focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-slate-950 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 data-active:bg-white data-active:text-slate-950 data-active:shadow-xs data-disabled:pointer-events-none data-disabled:opacity-50 dark:ring-offset-slate-950 dark:focus-visible:ring-slate-300 dark:data-active:bg-slate-950 dark:data-active:text-slate-50',
+            'inline-flex h-7 items-center justify-center gap-1.5 rounded-md px-3 text-sm font-medium whitespace-nowrap text-muted-foreground transition-all outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/30 disabled:pointer-events-none disabled:opacity-50 data-active:bg-card data-active:text-foreground data-active:shadow-sm',
             className,
          )}
          {...props}
@@ -48,7 +48,7 @@ function TabsContent({ className, ...props }: WithStringClassName<TabsPrimitive.
       <TabsPrimitive.Panel
          data-slot='tabs-content'
          className={cn(
-            'mt-2 ring-offset-white focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-slate-950 focus-visible:ring-offset-2 dark:ring-offset-slate-950 dark:focus-visible:ring-slate-300',
+            'mt-2 ring-offset-background focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
             className,
          )}
          {...props}

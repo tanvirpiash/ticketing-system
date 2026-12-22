@@ -2,7 +2,6 @@
 
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { Save } from 'lucide-react';
 import { useForm } from 'react-hook-form';
 import { toast } from 'sonner';
 import { z } from 'zod';
@@ -10,7 +9,14 @@ import { Button } from '@/components/ui/button';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Sheet, SheetClose, SheetContent, SheetDescription, SheetTitle } from '@/components/ui/sheet';
+import {
+   Sheet,
+   SheetClose,
+   SheetContent,
+   SheetDescription,
+   SheetHeader,
+   SheetTitle,
+} from '@/components/ui/sheet';
 import { useTRPC } from '@/trpc/react';
 import {
    BOARD_OPTIONS,
@@ -122,17 +128,17 @@ function QualificationForm({ qualification, onDone }: { qualification?: Qualific
       <Form {...form}>
          <form
             id='qualification-form'
-            className='flex flex-1 flex-col gap-4 overflow-y-auto px-8 pt-3 pb-5'
+            className='flex flex-1 flex-col gap-4 overflow-y-auto px-6 py-6'
             onSubmit={form.handleSubmit(onSubmit)}
             noValidate
          >
-            <div className='grid gap-4 sm:grid-cols-2'>
+            <div className='grid gap-x-4 gap-y-5 sm:grid-cols-2'>
                <FormField
                   control={form.control}
                   name='degree'
                   render={({ field }) => (
                      <FormItem>
-                        <FormLabel className='text-slate-500'>Name of Degree *</FormLabel>
+                        <FormLabel>Name of Degree *</FormLabel>
                         <FormControl>
                            <SelectOrOther
                               value={field.value}
@@ -152,7 +158,7 @@ function QualificationForm({ qualification, onDone }: { qualification?: Qualific
                   name='institution'
                   render={({ field }) => (
                      <FormItem>
-                        <FormLabel className='text-slate-500'>Name of the Institution *</FormLabel>
+                        <FormLabel>Name of the Institution *</FormLabel>
                         <FormControl>
                            <Input {...field} placeholder='Name of the Institution' />
                         </FormControl>
@@ -165,7 +171,7 @@ function QualificationForm({ qualification, onDone }: { qualification?: Qualific
                   name='boardOrUniversity'
                   render={({ field }) => (
                      <FormItem>
-                        <FormLabel className='text-slate-500'>Board / University</FormLabel>
+                        <FormLabel>Board / University</FormLabel>
                         <FormControl>
                            <SelectOrOther
                               value={field.value}
@@ -185,7 +191,7 @@ function QualificationForm({ qualification, onDone }: { qualification?: Qualific
                   name='majorIn'
                   render={({ field }) => (
                      <FormItem>
-                        <FormLabel className='text-slate-500'>Major in / Group</FormLabel>
+                        <FormLabel>Major in / Group</FormLabel>
                         <FormControl>
                            <SelectOrOther
                               value={field.value}
@@ -205,7 +211,7 @@ function QualificationForm({ qualification, onDone }: { qualification?: Qualific
                   name='grade'
                   render={({ field }) => (
                      <FormItem>
-                        <FormLabel className='text-slate-500'>Result Grade / Division</FormLabel>
+                        <FormLabel>Result Grade / Division</FormLabel>
                         <SimpleSelect items={GRADE_OPTIONS} value={field.value} onChange={field.onChange}>
                            <FormControl>
                               <SelectTrigger onBlur={field.onBlur}>
@@ -222,7 +228,7 @@ function QualificationForm({ qualification, onDone }: { qualification?: Qualific
                   name='cgpa'
                   render={({ field }) => (
                      <FormItem>
-                        <FormLabel className='text-slate-500'>CGPA / GPA</FormLabel>
+                        <FormLabel>CGPA / GPA</FormLabel>
                         <FormControl>
                            <Input
                               {...field}
@@ -243,7 +249,7 @@ function QualificationForm({ qualification, onDone }: { qualification?: Qualific
                   name='passingYear'
                   render={({ field }) => (
                      <FormItem>
-                        <FormLabel className='text-slate-500'>Passing Year</FormLabel>
+                        <FormLabel>Passing Year</FormLabel>
                         <SimpleSelect items={YEAR_OPTIONS} value={field.value} onChange={field.onChange}>
                            <FormControl>
                               <SelectTrigger onBlur={field.onBlur}>
@@ -260,7 +266,7 @@ function QualificationForm({ qualification, onDone }: { qualification?: Qualific
                   name='courseDurationYears'
                   render={({ field }) => (
                      <FormItem>
-                        <FormLabel className='text-slate-500'>Course Duration</FormLabel>
+                        <FormLabel>Course Duration</FormLabel>
                         <SimpleSelect items={DURATION_OPTIONS} value={field.value} onChange={field.onChange}>
                            <FormControl>
                               <SelectTrigger onBlur={field.onBlur}>
@@ -277,7 +283,7 @@ function QualificationForm({ qualification, onDone }: { qualification?: Qualific
                   name='achievement'
                   render={({ field }) => (
                      <FormItem className='sm:col-span-2'>
-                        <FormLabel className='text-slate-500'>Achievement</FormLabel>
+                        <FormLabel>Achievement</FormLabel>
                         <FormControl>
                            <Input {...field} placeholder='Awards, distinctions, scholarships…' />
                         </FormControl>
@@ -287,19 +293,11 @@ function QualificationForm({ qualification, onDone }: { qualification?: Qualific
                />
             </div>
          </form>
-         <div className='flex items-center justify-end gap-4 bg-blue-50 px-9 py-5'>
-            <Button
-               type='submit'
-               form='qualification-form'
-               disabled={pending}
-               className='h-auto bg-primary px-6 py-3 text-white hover:bg-primary/90'
-            >
-               <Save className='h-4 w-4' />
+         <div className='flex items-center justify-end gap-2 border-t border-border px-6 py-4'>
+            <SheetClose render={<Button variant='outline' />}>Cancel</SheetClose>
+            <Button type='submit' form='qualification-form' disabled={pending}>
                {pending ? 'Saving…' : 'Submit'}
             </Button>
-            <SheetClose render={<Button variant='secondary' className='h-auto bg-slate-200 px-6 py-3' />}>
-               Cancel
-            </SheetClose>
          </div>
       </Form>
    );
@@ -315,13 +313,13 @@ type SheetProps = {
 export function QualificationFormSheet({ open, onOpenChange, qualification }: SheetProps) {
    return (
       <Sheet open={open} onOpenChange={onOpenChange}>
-         <SheetContent className='flex w-[658px] max-w-full flex-col gap-0' showCloseButton>
-            <div className='bg-blue-50 px-8 py-5'>
-               <SheetTitle className='font-bold'>
+         <SheetContent className='flex w-full flex-col gap-0 p-0 sm:max-w-2xl' showCloseButton>
+            <SheetHeader className='gap-1 space-y-0 border-b border-border px-6 py-5 pr-12 text-left'>
+               <SheetTitle className='text-base font-semibold text-foreground'>
                   {qualification ? 'Update Academic Qualification' : 'Add Academic Qualification'}
                </SheetTitle>
-               <SheetDescription className='sr-only'>Fields marked * are required.</SheetDescription>
-            </div>
+               <SheetDescription>Fields marked * are required.</SheetDescription>
+            </SheetHeader>
             {open && (
                <QualificationForm
                   key={qualification?.id ?? 'new'}

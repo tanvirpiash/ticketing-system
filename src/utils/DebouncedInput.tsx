@@ -1,10 +1,12 @@
 'use client';
 
+import { SearchIcon } from 'lucide-react';
 import * as React from 'react';
 
 import { Input } from '@/components/ui/input';
 import { cn } from '@/lib/utils';
 
+/** Search input (with leading icon) that reports changes after a debounce. `className` styles the wrapper. */
 type DebouncedInputProps = Omit<React.ComponentProps<typeof Input>, 'value' | 'onChange'> & {
    value: string | number;
    /** Called `debounce` ms after the user stops typing. */
@@ -40,13 +42,19 @@ export function DebouncedInput({
    }, [value, initialValue, debounce]);
 
    return (
-      <Input
-         placeholder='Search...'
-         value={value}
-         onChange={(event) => setValue(event.target.value)}
-         className={cn('max-w-sm', className)}
-         {...props}
-      />
+      <div className={cn('relative w-full sm:w-64', className)}>
+         <SearchIcon
+            aria-hidden
+            className='pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground'
+         />
+         <Input
+            placeholder='Search...'
+            value={value}
+            onChange={(event) => setValue(event.target.value)}
+            className='pl-8'
+            {...props}
+         />
+      </div>
    );
 }
 

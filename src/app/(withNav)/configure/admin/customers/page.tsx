@@ -9,6 +9,7 @@ import { z } from 'zod';
 import { statusColumn, textColumn } from '@/components/admin/columns';
 import { CrudPage } from '@/components/admin/crud-page';
 import type { FieldDef } from '@/components/admin/resource-form-sheet';
+import { RowActionButton } from '@/components/admin/row-action-button';
 import { formatDateTime } from '@/lib/format';
 import type { RouterOutputs } from '@/server/api/root';
 import { useTRPC } from '@/trpc/react';
@@ -115,18 +116,15 @@ export default function CustomersPage() {
 
    const rowActions = React.useCallback(
       (row: Row) => (
-         <button
-            type='button'
-            className='rounded border border-border-color p-1'
-            aria-label='Services'
-            title='Services'
+         <RowActionButton
+            label='Services'
             onClick={() => {
                setServicesFor(row);
                setServicesOpen(true);
             }}
          >
-            <ServerIcon size={18} className='text-slate-600' />
-         </button>
+            <ServerIcon />
+         </RowActionButton>
       ),
       [],
    );

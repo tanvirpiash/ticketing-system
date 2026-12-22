@@ -1,9 +1,10 @@
 'use client';
 
 import { useMutation, useQuery } from '@tanstack/react-query';
-import { Download, Eye, Trash2 } from 'lucide-react';
+import { Download, Eye, FileText, Paperclip, Trash2 } from 'lucide-react';
 import { useState } from 'react';
 import { toast } from 'sonner';
+import { EmptyState, SectionHeader } from '@/components/ticket/section';
 import { useInvalidateTicket, useMe, useTicket } from '@/components/ticket/use-ticket';
 import {
    AlertDialog,
@@ -24,9 +25,8 @@ import UploadAttachment from './UploadAttachment';
 
 type Attachment = RouterOutputs['attachment']['listByTicket'][number];
 
-const headClass = 'relative text-black whitespace-nowrap';
-const cellClass = 'border border-border-color';
-const iconButton = 'p-[5.5px] rounded-[4px] border border-slate-300 hover:bg-slate-50';
+const COLS = 7;
+const iconButton = 'size-8 text-muted-foreground hover:text-foreground';
 
 export default function Attachments() {
    const trpc = useTRPC();
@@ -38,105 +38,133 @@ export default function Attachments() {
    const [toDelete, setToDelete] = useState<Attachment | null>(null);
 
    return (
-      <fieldset className='@container border border-slate-200 flex flex-col w-full'>
-         <h2 className='text-sm font-bold leading-5 border-b border-slate-200 bg-slate-50 py-3 px-5 flex items-center justify-between z-50'>
-            Attachments
-            <UploadAttachment ticketId={ticket.id} />
-         </h2>
-         <div className='overflow-x-auto p-5 bg-white'>
-            <Table className='border-collapse table-auto'>
-               <TableHeader>
-                  <TableRow className='bg-slate-50 border border-slate-50 font-medium text-sm leading-[22px]'>
-                     <TableHead className={`${headClass} w-[6%]`}>SL #</TableHead>
-                     <TableHead className={headClass}>File Name</TableHead>
-                     <TableHead className={headClass}>Size</TableHead>
-                     <TableHead className={headClass}>Notes</TableHead>
-                     <TableHead className={headClass}>Uploaded By</TableHead>
-                     <TableHead className={headClass}>Date</TableHead>
-                     <TableHead className={`${headClass} w-[10%]`}>Action</TableHead>
-                  </TableRow>
-               </TableHeader>
-               <TableBody>
-                  {isPending ? (
+      <section aria-labelledby='attachments-title'>
+         <SectionHeader
+            title={<span id='attachments-title'>Attachments</span>}
+            description='Images, PDF, DOC/DOCX and TXT files up to 5 MB.'
+            actions={<UploadAttachment ticketId={ticket.id} />}
+         />
+         {!isPending && !error && data.length === 0 ? (
+            <EmptyState
+               icon={Paperclip}
+               title='No files attached yet'
+               hint='Uploaded files will appear here.'
+            />
+         ) : (
+            <div className='overflow-x-auto'>
+               <Table className='table-auto'>
+                  <TableHeader>
                      <TableRow>
-                        <TableCell className={cellClass} colSpan={7}>
-                           <Skeleton className='h-6 w-full' />
-                        </TableCell>
+                        <TableHead className='w-12 pl-5'>SL #</TableHead>
+                        <TableHead>File Name</TableHead>
+                        <TableHead>Size</TableHead>
+                        <TableHead>Notes</TableHead>
+                        <TableHead>Uploaded By</TableHead>
+                        <TableHead>Date</TableHead>
+                        <TableHead className='pr-5 text-right'>Action</TableHead>
                      </TableRow>
-                  ) : error ? (
-                     <TableRow>
-                        <TableCell className={`${cellClass} text-red-600`} colSpan={7}>
-                           {error.message}
-                        </TableCell>
-                     </TableRow>
-                  ) : data.length === 0 ? (
-                     <TableRow>
-                        <TableCell className={`${cellClass} text-center text-slate-500`} colSpan={7}>
-                           No files attached yet.
-                        </TableCell>
-                     </TableRow>
-                  ) : (
-                     data.map((file, index) => {
-                        const canDelete = !!me && (me.id === file.uploadedById || me.role === 'admin');
-                        return (
-                           <TableRow key={file.id} className='font-normal text-[13px] leading-5'>
-                              <TableCell className={cellClass}>{index + 1}</TableCell>
-                              <TableCell className={`${cellClass} max-w-64 truncate`} title={file.fileName}>
-                                 {file.fileName}
-                              </TableCell>
-                              <TableCell className={`${cellClass} whitespace-nowrap`}>
-                                 {formatBytes(file.size)}
-                              </TableCell>
-                              <TableCell className={`${cellClass} whitespace-pre-line`}>
-                                 {file.notes ?? '—'}
-                              </TableCell>
-                              <TableCell className={cellClass}>{file.uploadedByName ?? '—'}</TableCell>
-                              <TableCell className={`${cellClass} whitespace-nowrap`}>
-                                 {formatDateTime(file.createdAt)}
-                              </TableCell>
-                              <TableCell className={cellClass}>
-                                 <span className='flex items-center justify-center gap-2'>
-                                    <a
-                                       href={`/api/attachments/${file.id}`}
-                                       target='_blank'
-                                       rel='noopener noreferrer'
-                                       className={iconButton}
-                                       title='View'
-                                       aria-label={`View ${file.fileName}`}
-                                    >
-                                       <Eye color='#0077cc' size={18} />
-                                    </a>
-                                    <a
-                                       href={`/api/attachments/${file.id}?download=1`}
-                                       download={file.fileName}
-                                       className={iconButton}
-                                       title='Download'
-                                       aria-label={`Download ${file.fileName}`}
-                                    >
-                                       <Download color='#0077cc' size={18} />
-                                    </a>
-                                    {canDelete ? (
-                                       <button
-                                          type='button'
+                  </TableHeader>
+                  <TableBody>
+                     {isPending ? (
+                        <TableRow>
+                           <TableCell className='px-5' colSpan={COLS}>
+                              <Skeleton className='h-6 w-full' />
+                           </TableCell>
+                        </TableRow>
+                     ) : error ? (
+                        <TableRow>
+                           <TableCell className='px-5 text-destructive' colSpan={COLS}>
+                              {error.message}
+                           </TableCell>
+                        </TableRow>
+                     ) : (
+                        data.map((file, index) => {
+                           const canDelete = !!me && (me.id === file.uploadedById || me.role === 'admin');
+                           return (
+                              <TableRow key={file.id}>
+                                 <TableCell className='pl-5 text-muted-foreground tabular-nums'>
+                                    {index + 1}
+                                 </TableCell>
+                                 <TableCell className='max-w-64' title={file.fileName}>
+                                    <span className='flex items-center gap-2'>
+                                       <FileText
+                                          className='size-4 shrink-0 text-muted-foreground'
+                                          aria-hidden
+                                       />
+                                       <span className='truncate font-medium text-foreground'>
+                                          {file.fileName}
+                                       </span>
+                                    </span>
+                                 </TableCell>
+                                 <TableCell className='whitespace-nowrap text-muted-foreground tabular-nums'>
+                                    {formatBytes(file.size)}
+                                 </TableCell>
+                                 <TableCell className='whitespace-pre-line'>{file.notes ?? '—'}</TableCell>
+                                 <TableCell className='whitespace-nowrap'>
+                                    {file.uploadedByName ?? '—'}
+                                 </TableCell>
+                                 <TableCell className='whitespace-nowrap text-muted-foreground'>
+                                    {formatDateTime(file.createdAt)}
+                                 </TableCell>
+                                 <TableCell className='pr-5'>
+                                    <span className='flex items-center justify-end gap-1'>
+                                       <Button
+                                          variant='ghost'
+                                          size='icon'
                                           className={iconButton}
-                                          title='Delete'
-                                          aria-label={`Delete ${file.fileName}`}
-                                          onClick={() => setToDelete(file)}
+                                          nativeButton={false}
+                                          render={
+                                             <a
+                                                href={`/api/attachments/${file.id}`}
+                                                target='_blank'
+                                                rel='noopener noreferrer'
+                                                title='View'
+                                                aria-label={`View ${file.fileName}`}
+                                             />
+                                          }
                                        >
-                                          <Trash2 color='#ff2626' size={18} />
-                                       </button>
-                                    ) : null}
-                                 </span>
-                              </TableCell>
-                           </TableRow>
-                        );
-                     })
-                  )}
-               </TableBody>
-            </Table>
-         </div>
+                                          <Eye className='size-4' />
+                                       </Button>
+                                       <Button
+                                          variant='ghost'
+                                          size='icon'
+                                          className={iconButton}
+                                          nativeButton={false}
+                                          render={
+                                             <a
+                                                href={`/api/attachments/${file.id}?download=1`}
+                                                download={file.fileName}
+                                                title='Download'
+                                                aria-label={`Download ${file.fileName}`}
+                                             />
+                                          }
+                                       >
+                                          <Download className='size-4' />
+                                       </Button>
+                                       {canDelete ? (
+                                          <Button
+                                             variant='ghost'
+                                             size='icon'
+                                             className='size-8 text-muted-foreground hover:bg-destructive/10 hover:text-destructive'
+                                             title='Delete'
+                                             aria-label={`Delete ${file.fileName}`}
+                                             onClick={() => setToDelete(file)}
+                                          >
+                                             <Trash2 className='size-4' />
+                                          </Button>
+                                       ) : null}
+                                    </span>
+                                 </TableCell>
+                              </TableRow>
+                           );
+                        })
+                     )}
+                  </TableBody>
+               </Table>
+            </div>
+         )}
          <DeleteAttachment file={toDelete} onClose={() => setToDelete(null)} />
-      </fieldset>
+      </section>
    );
 }
 

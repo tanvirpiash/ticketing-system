@@ -1,7 +1,7 @@
 'use client';
 
 import { useMutation } from '@tanstack/react-query';
-import { Lock } from 'lucide-react';
+import { Lock, Send } from 'lucide-react';
 import { useState } from 'react';
 import { toast } from 'sonner';
 import { useInvalidateTicket, useTicket } from '@/components/ticket/use-ticket';
@@ -31,46 +31,43 @@ export default function CreateNote() {
    );
 
    return (
-      <section className='bg-white @container'>
+      <section aria-label='Add a note'>
          <form
-            className='border border-slate-200 border-b-4 border-b-blue-600'
+            className='overflow-hidden rounded-xl border bg-card transition-shadow focus-within:border-ring focus-within:ring-2 focus-within:ring-ring/20'
             onSubmit={(e) => {
                e.preventDefault();
                if (!body.trim()) return;
                addNote.mutate({ ticketId: ticket.id, body, isPrivate });
             }}
          >
-            <fieldset className='border-b border-slate-200 pl-[13px] pt-4 pr-4 pb-6'>
-               <Label htmlFor='note-body' className='sr-only'>
-                  Note
-               </Label>
-               <Textarea
-                  id='note-body'
-                  placeholder='Type in your message...'
-                  className='outline-none border-none bg-white focus-visible:ring-0 focus-visible:ring-offset-0 min-h-24'
-                  value={body}
-                  maxLength={5000}
-                  onChange={(e) => setBody(e.target.value)}
-                  onKeyDown={(e) => {
-                     if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) e.currentTarget.form?.requestSubmit();
-                  }}
-               />
-            </fieldset>
-            <fieldset className='flex items-center justify-between px-[22px] py-[13px]'>
-               <Label className='flex items-center gap-2 text-sm font-normal cursor-pointer'>
+            <Label htmlFor='note-body' className='sr-only'>
+               Note
+            </Label>
+            <Textarea
+               id='note-body'
+               placeholder='Type in your message...'
+               className='min-h-24 resize-y rounded-none border-0 bg-transparent px-4 py-3 shadow-none focus-visible:ring-0 focus-visible:ring-offset-0'
+               value={body}
+               maxLength={5000}
+               onChange={(e) => setBody(e.target.value)}
+               onKeyDown={(e) => {
+                  if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) e.currentTarget.form?.requestSubmit();
+               }}
+            />
+            <div className='flex flex-wrap items-center justify-between gap-3 border-t bg-muted/40 px-4 py-2.5'>
+               <Label className='flex cursor-pointer items-center gap-2 font-normal'>
                   <Checkbox checked={isPrivate} onCheckedChange={(checked) => setIsPrivate(checked)} />
-                  <Lock className='size-3.5 text-amber-700' />
+                  <Lock className='size-3.5 text-warning' aria-hidden />
                   Private (internal only)
                </Label>
-               <Button
-                  type='submit'
-                  variant='outline'
-                  className='border-blue-600 text-sm font-bold text-blue-600'
-                  disabled={addNote.isPending || !body.trim()}
-               >
-                  {addNote.isPending ? 'Sending…' : 'Submit'}
-               </Button>
-            </fieldset>
+               <div className='flex items-center gap-3'>
+                  <span className='hidden text-xs text-muted-foreground sm:inline'>Ctrl + Enter to send</span>
+                  <Button type='submit' size='sm' disabled={addNote.isPending || !body.trim()}>
+                     <Send className='size-3.5' aria-hidden />
+                     {addNote.isPending ? 'Sending…' : 'Submit'}
+                  </Button>
+               </div>
+            </div>
          </form>
       </section>
    );

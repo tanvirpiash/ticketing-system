@@ -50,12 +50,12 @@ export function LookupSelect({
          </SelectTrigger>
          <SelectContent>
             {clearable && value !== '' ? (
-               <SelectItem value={NONE} className='text-slate-500'>
+               <SelectItem value={NONE} className='text-muted-foreground'>
                   None
                </SelectItem>
             ) : null}
             {items.length === 0 ? (
-               <p className='px-2 py-1.5 text-sm text-slate-500'>No options</p>
+               <p className='px-2 py-1.5 text-sm text-muted-foreground'>No options</p>
             ) : (
                items.map((i) => (
                   <SelectItem key={i.value} value={i.value}>

@@ -12,12 +12,14 @@ import EditProfileDialog from './EditProfileDialog';
 
 function Meta({ icon: Icon, children }: { icon: typeof Mail; children: React.ReactNode }) {
    return (
-      <span className='flex items-center justify-start gap-1 whitespace-nowrap text-sm font-normal'>
-         <Icon className='h-4 w-4 text-slate-500' aria-hidden />
+      <span className='inline-flex items-center gap-1.5 rounded-md bg-muted px-2 py-1 text-xs whitespace-nowrap text-muted-foreground'>
+         <Icon className='size-3.5 shrink-0' aria-hidden />
          {children}
       </span>
    );
 }
+
+const CARD = 'rounded-xl border bg-card text-card-foreground';
 
 export default function ProfileInfo() {
    const trpc = useTRPC();
@@ -25,10 +27,10 @@ export default function ProfileInfo() {
 
    if (isPending) {
       return (
-         <div className='flex items-center gap-7 rounded-xl border border-slate-200 bg-white p-8 shadow-sm'>
-            <Skeleton className='h-20 w-20 rounded-lg' />
+         <div className={`${CARD} flex items-center gap-5 p-6`}>
+            <Skeleton className='size-16 rounded-full' />
             <div className='flex w-full flex-col gap-3'>
-               <Skeleton className='h-8 w-64' />
+               <Skeleton className='h-6 w-64' />
                <Skeleton className='h-4 w-96 max-w-full' />
             </div>
          </div>
@@ -36,60 +38,63 @@ export default function ProfileInfo() {
    }
    if (error) {
       return (
-         <div className='mb-2 bg-white p-8 text-sm text-red-500'>Could not load profile: {error.message}</div>
+         <div className={`${CARD} p-6 text-sm text-destructive`}>Could not load profile: {error.message}</div>
       );
    }
 
    const copyId = me.employeeId;
    return (
-      <div className='mb-2 flex items-center gap-7 bg-white p-8 max-sm:flex-col max-sm:items-start'>
-         <Avatar className='h-20 w-20 rounded-lg border'>
-            <AvatarFallback className='rounded-lg bg-menu-item-bg text-2xl font-semibold text-primary'>
+      <div className={`${CARD} flex items-center gap-5 p-6 max-sm:flex-col max-sm:items-start`}>
+         <Avatar className='size-16 rounded-full'>
+            <AvatarFallback className='rounded-full bg-primary/10 text-xl font-semibold text-primary'>
                {initials(me.name)}
             </AvatarFallback>
          </Avatar>
-         <div className='flex w-full flex-col gap-2'>
-            <div className='flex flex-wrap justify-between gap-2'>
-               <div className='flex flex-wrap items-end gap-4'>
-                  <h1 className='text-3xl font-bold'>{me.name}</h1>
+         <div className='flex min-w-0 flex-1 flex-col gap-3'>
+            <div className='flex flex-wrap items-start justify-between gap-3'>
+               <div className='flex min-w-0 flex-wrap items-center gap-2'>
+                  <h1 className='text-xl font-semibold tracking-tight text-foreground'>{me.name}</h1>
+                  <Badge variant={me.role === 'admin' ? 'default' : 'secondary'} className='capitalize'>
+                     <Shield className='size-3' />
+                     {me.role}
+                  </Badge>
                   {copyId && (
-                     <div className='flex items-center gap-1 rounded-full border px-2'>
-                        <p className='text-sm font-medium'>ID - {copyId}</p>
+                     <span className='inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-xs text-muted-foreground'>
+                        <span className='font-mono'>ID {copyId}</span>
                         <button
                            type='button'
                            aria-label='Copy employee ID'
+                           className='rounded-sm p-0.5 transition-colors hover:bg-muted hover:text-foreground'
                            onClick={() => {
                               void navigator.clipboard
                                  .writeText(copyId)
                                  .then(() => toast.success('Employee ID copied'));
                            }}
                         >
-                           <Copy className='h-3.5 w-3.5' />
+                           <Copy className='size-3' />
                         </button>
-                     </div>
+                     </span>
                   )}
-                  <Badge variant={me.role === 'admin' ? 'default' : 'secondary'} className='capitalize'>
-                     <Shield className='mr-1 h-3 w-3' />
-                     {me.role}
-                  </Badge>
                </div>
                <EditProfileDialog me={me} />
             </div>
-            <p className='flex flex-nowrap items-center gap-4 overflow-x-auto'>
+            <div className='flex flex-wrap items-center gap-2'>
                {me.designation && <Meta icon={Briefcase}>{me.designation}</Meta>}
                {me.department && <Meta icon={Building2}>{me.department}</Meta>}
                <Meta icon={Users}>{me.team?.name ?? 'No team'}</Meta>
                <Meta icon={Mail}>
-                  <a href={`mailto:${me.email}`} className='text-blue-600'>
+                  <a href={`mailto:${me.email}`} className='text-primary underline-offset-4 hover:underline'>
                      {me.email}
                   </a>
                </Meta>
                {me.phone && (
                   <Meta icon={Phone}>
-                     <a href={`tel:${me.phone}`}>{me.phone}</a>
+                     <a href={`tel:${me.phone}`} className='hover:text-foreground'>
+                        {me.phone}
+                     </a>
                   </Meta>
                )}
-            </p>
+            </div>
          </div>
       </div>
    );

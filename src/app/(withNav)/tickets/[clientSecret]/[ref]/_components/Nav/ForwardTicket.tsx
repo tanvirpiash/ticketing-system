@@ -22,7 +22,6 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { useTRPC } from '@/trpc/react';
-import { actionButtonClass } from './styles';
 
 export default function ForwardTicket({ ticket }: { ticket: TicketDetail }) {
    const trpc = useTRPC();
@@ -59,12 +58,12 @@ export default function ForwardTicket({ ticket }: { ticket: TicketDetail }) {
 
    return (
       <Dialog open={open} onOpenChange={onOpenChange}>
-         <DialogTrigger render={<Button variant='outline' className={actionButtonClass} />}>
-            <Share size={15} />
+         <DialogTrigger render={<Button variant='outline' size='sm' />}>
+            <Share className='size-4' />
             Forward To Other Team
          </DialogTrigger>
-         <DialogContent className='p-0'>
-            <DialogHeader className='px-6 pt-6'>
+         <DialogContent>
+            <DialogHeader>
                <DialogTitle>Forward Ticket To Other Team</DialogTitle>
                <DialogDescription>
                   Complete all open tasks of this ticket before forwarding it to another team.
@@ -72,7 +71,7 @@ export default function ForwardTicket({ ticket }: { ticket: TicketDetail }) {
             </DialogHeader>
             <form
                id='ticketForwardForm'
-               className='flex flex-col gap-3 px-6 py-2'
+               className='flex flex-col gap-4'
                onSubmit={(e) => {
                   e.preventDefault();
                   if (!teamId) toast.error('Choose a team');
@@ -108,7 +107,7 @@ export default function ForwardTicket({ ticket }: { ticket: TicketDetail }) {
                   />
                </div>
             </form>
-            <DialogFooter className='px-6 pb-6'>
+            <DialogFooter>
                <DialogClose render={<Button variant='outline' />}>Cancel</DialogClose>
                <Button type='submit' form='ticketForwardForm' disabled={forward.isPending}>
                   {forward.isPending ? 'Forwarding…' : 'Forward'}

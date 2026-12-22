@@ -26,15 +26,15 @@ export function Details() {
       value: String(s.id),
       label: (
          <span>
-            {s.name} <span className='text-xs text-slate-500 capitalize'>({s.level})</span>
+            {s.name} <span className='text-xs text-muted-foreground capitalize'>({s.level})</span>
          </span>
       ),
    }));
 
    return (
       <Section title='Details' bodyClassName='flex flex-col gap-6'>
-         <div className='flex items-start justify-start gap-5'>
-            <div className='w-[45%]'>
+         <div className='grid gap-4 sm:grid-cols-2'>
+            <div>
                <SelectField
                   name='severityId'
                   label='Incident Severity'
@@ -43,7 +43,7 @@ export function Details() {
                   isLoading={severities.isPending}
                />
             </div>
-            <div className='w-[45%]'>
+            <div>
                <SelectField
                   name='teamId'
                   label='Assign Team'
@@ -54,27 +54,28 @@ export function Details() {
             </div>
          </div>
          <div className='flex flex-col gap-3'>
-            <h3 className='text-xs leading-4 font-normal text-slate-500'>Notification</h3>
-            {checkboxes.map(({ name, label }) => (
-               <FormField
-                  key={name}
-                  control={form.control}
-                  name={name}
-                  render={({ field }) => (
-                     <FormItem className='flex flex-row items-center gap-2 space-y-0'>
-                        <FormControl>
-                           <Checkbox
-                              checked={field.value}
-                              onCheckedChange={(checked) => field.onChange(checked)}
-                              className='data-checked:bg-emerald-600'
-                           />
-                        </FormControl>
-                        <FormLabel className='text-xs font-medium'>{label}</FormLabel>
-                        <FormMessage />
-                     </FormItem>
-                  )}
-               />
-            ))}
+            <h3 className='text-xs font-medium text-muted-foreground'>Notification</h3>
+            <div className='flex flex-wrap items-center gap-x-6 gap-y-3'>
+               {checkboxes.map(({ name, label }) => (
+                  <FormField
+                     key={name}
+                     control={form.control}
+                     name={name}
+                     render={({ field }) => (
+                        <FormItem className='flex flex-row items-center gap-2 space-y-0'>
+                           <FormControl>
+                              <Checkbox
+                                 checked={field.value}
+                                 onCheckedChange={(checked) => field.onChange(checked)}
+                              />
+                           </FormControl>
+                           <FormLabel className='font-normal text-foreground'>{label}</FormLabel>
+                           <FormMessage />
+                        </FormItem>
+                     )}
+                  />
+               ))}
+            </div>
          </div>
       </Section>
    );

@@ -14,7 +14,7 @@ export function Description() {
    const length = useWatch({ control: form.control, name: 'description' }).length;
 
    return (
-      <Section title='Description' bodyClassName='flex w-[calc(90%+20px)] flex-col gap-2'>
+      <Section title='Description' bodyClassName='flex flex-col gap-2'>
          <FormField
             control={form.control}
             name='description'
@@ -29,8 +29,8 @@ export function Description() {
          />
          <span
             className={cn(
-               'text-[10px] font-normal text-slate-500',
-               length > DESCRIPTION_MAX && 'font-semibold text-red-600',
+               'self-end text-xs text-muted-foreground tabular-nums',
+               length > DESCRIPTION_MAX && 'font-medium text-destructive',
             )}
          >
             {length}/{DESCRIPTION_MAX} characters

@@ -144,21 +144,21 @@ function Combobox({
                aria-label={ariaLabel}
                onBlur={onBlur}
                className={cn(
-                  'flex h-10 w-full rounded-md border border-slate-200 bg-slate-50 py-2 pr-16 pl-3 text-sm ring-offset-white placeholder:text-xs placeholder:font-normal placeholder:text-slate-500 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-slate-950 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 aria-[invalid=true]:ring-2 aria-[invalid=true]:ring-red-500 aria-[invalid=true]:ring-offset-2',
+                  'flex h-9 w-full min-w-0 rounded-lg border border-input bg-card py-1 pr-16 pl-3 text-sm text-foreground shadow-xs transition-[color,box-shadow] outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/20 disabled:cursor-not-allowed disabled:opacity-50 aria-[invalid=true]:border-destructive aria-[invalid=true]:ring-3 aria-[invalid=true]:ring-destructive/20',
                )}
             />
-            <div className='absolute inset-y-0 right-1 flex items-center text-slate-500'>
+            <div className='absolute inset-y-0 right-1 flex items-center text-muted-foreground'>
                {clearable && (
                   <ComboboxPrimitive.Clear
                      aria-label='Clear selection'
-                     className='flex h-8 w-6 items-center justify-center rounded-xs hover:text-slate-900 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-slate-950'
+                     className='flex h-8 w-6 items-center justify-center rounded-xs hover:text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring'
                   >
                      <XIcon className='h-4 w-4' />
                   </ComboboxPrimitive.Clear>
                )}
                <ComboboxPrimitive.Trigger
                   aria-label='Open options'
-                  className='flex h-8 w-6 items-center justify-center rounded-xs hover:text-slate-900 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-slate-950 data-disabled:pointer-events-none'
+                  className='flex h-8 w-6 items-center justify-center rounded-xs hover:text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring data-disabled:pointer-events-none'
                >
                   <ChevronDownIcon className='h-4 w-4 opacity-60' />
                </ComboboxPrimitive.Trigger>
@@ -171,13 +171,13 @@ function Combobox({
                   data-slot='combobox-content'
                   aria-busy={loading || undefined}
                   className={cn(
-                     'w-(--anchor-width) max-w-(--available-width) origin-(--transform-origin) overflow-hidden rounded-md border border-slate-200 bg-white text-slate-950 shadow-md transition-[scale,opacity] duration-100 data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-50',
+                     'w-(--anchor-width) max-w-(--available-width) origin-(--transform-origin) overflow-hidden rounded-lg border bg-popover text-popover-foreground shadow-lg transition-[scale,opacity] duration-100 data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0',
                      contentClassName,
                   )}
                >
                   <ComboboxPrimitive.Status>
                      {loading ? (
-                        <div className='flex items-center gap-2 px-3 py-2 text-xs text-slate-500'>
+                        <div className='flex items-center gap-2 px-3 py-2 text-xs text-muted-foreground'>
                            <Loader2Icon className='h-3.5 w-3.5 animate-spin' aria-hidden />
                            {loadingText}
                         </div>
@@ -185,7 +185,7 @@ function Combobox({
                   </ComboboxPrimitive.Status>
                   <ComboboxPrimitive.Empty>
                      {loading ? null : (
-                        <div className='px-3 py-4 text-center text-xs text-slate-500'>{emptyText}</div>
+                        <div className='px-3 py-4 text-center text-xs text-muted-foreground'>{emptyText}</div>
                      )}
                   </ComboboxPrimitive.Empty>
                   <ComboboxPrimitive.List className='max-h-[min(18rem,var(--available-height))] scroll-py-1 overflow-y-auto overscroll-contain p-1 outline-0 data-empty:p-0'>
@@ -193,7 +193,7 @@ function Combobox({
                         <ComboboxPrimitive.Item
                            key={item.value}
                            value={item}
-                           className='relative flex w-full cursor-default items-center rounded-xs py-1.5 pr-2 pl-8 text-xs leading-6 outline-hidden select-none data-disabled:pointer-events-none data-disabled:opacity-50 data-highlighted:bg-slate-100 data-highlighted:text-slate-900 dark:data-highlighted:bg-slate-800 dark:data-highlighted:text-slate-50'
+                           className='relative flex w-full cursor-default items-center rounded-md py-1.5 pr-2 pl-8 text-sm outline-hidden select-none data-disabled:pointer-events-none data-disabled:opacity-50 data-highlighted:bg-accent data-highlighted:text-foreground'
                         >
                            <span className='absolute left-2 flex h-3.5 w-3.5 items-center justify-center'>
                               <ComboboxPrimitive.ItemIndicator>

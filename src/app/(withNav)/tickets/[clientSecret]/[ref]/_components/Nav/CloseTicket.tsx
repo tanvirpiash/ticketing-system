@@ -21,7 +21,6 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { useTRPC } from '@/trpc/react';
-import { actionButtonClass } from './styles';
 
 export default function CloseTicket({ ticket }: { ticket: TicketDetail }) {
    const trpc = useTRPC();
@@ -50,12 +49,12 @@ export default function CloseTicket({ ticket }: { ticket: TicketDetail }) {
             if (!next) setReason('');
          }}
       >
-         <DialogTrigger render={<Button variant='outline' className={actionButtonClass} />}>
-            <CircleCheck size={15} />
+         <DialogTrigger render={<Button size='sm' />}>
+            <CircleCheck className='size-4' />
             Close Ticket
          </DialogTrigger>
-         <DialogContent className='p-0'>
-            <DialogHeader className='px-6 pt-6'>
+         <DialogContent>
+            <DialogHeader>
                <DialogTitle>Close Ticket</DialogTitle>
                <DialogDescription>
                   Complete all tasks of the ticket before closing it.
@@ -66,7 +65,7 @@ export default function CloseTicket({ ticket }: { ticket: TicketDetail }) {
             </DialogHeader>
             <form
                id='ticketCloseForm'
-               className='flex flex-col gap-3 px-6 py-2'
+               className='flex flex-col gap-4'
                onSubmit={(e) => {
                   e.preventDefault();
                   close.mutate({ ticketId: ticket.id, reason });
@@ -87,7 +86,7 @@ export default function CloseTicket({ ticket }: { ticket: TicketDetail }) {
                   />
                </div>
             </form>
-            <DialogFooter className='px-6 pb-6'>
+            <DialogFooter>
                <DialogClose render={<Button variant='outline' />}>Cancel</DialogClose>
                <Button type='submit' form='ticketCloseForm' disabled={close.isPending}>
                   {close.isPending ? 'Closing…' : 'Close Ticket'}

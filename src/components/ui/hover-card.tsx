@@ -37,7 +37,7 @@ function HoverCardContent({
             <PreviewCardPrimitive.Popup
                data-slot='hover-card-content'
                className={cn(
-                  'z-50 w-64 origin-(--transform-origin) rounded-md border border-slate-200 bg-white p-4 text-slate-950 shadow-md outline-hidden transition-[scale,opacity] duration-150 data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-50',
+                  'z-50 w-64 origin-(--transform-origin) rounded-xl border bg-popover p-4 text-popover-foreground shadow-lg outline-hidden transition-[scale,opacity] duration-150 data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0',
                   className,
                )}
                {...props}

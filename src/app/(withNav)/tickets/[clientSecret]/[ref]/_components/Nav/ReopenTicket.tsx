@@ -19,7 +19,6 @@ import {
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { useTRPC } from '@/trpc/react';
-import { actionButtonClass } from './styles';
 
 export default function ReopenTicket({ ticket }: { ticket: TicketDetail }) {
    const trpc = useTRPC();
@@ -41,12 +40,12 @@ export default function ReopenTicket({ ticket }: { ticket: TicketDetail }) {
 
    return (
       <Dialog open={open} onOpenChange={setOpen}>
-         <DialogTrigger render={<Button variant='outline' className={actionButtonClass} />}>
-            <RotateCcw size={15} />
+         <DialogTrigger render={<Button variant='outline' size='sm' />}>
+            <RotateCcw className='size-4' />
             Reopen Ticket
          </DialogTrigger>
-         <DialogContent className='p-0'>
-            <DialogHeader className='px-6 pt-6'>
+         <DialogContent>
+            <DialogHeader>
                <DialogTitle>Reopen {ticket.refNo}</DialogTitle>
                <DialogDescription>
                   Closed {ticket.closedByName ? `by ${ticket.closedByName}` : ''}
@@ -55,7 +54,7 @@ export default function ReopenTicket({ ticket }: { ticket: TicketDetail }) {
             </DialogHeader>
             <form
                id='ticketReopenForm'
-               className='flex flex-col gap-2 px-6 py-2'
+               className='flex flex-col gap-2'
                onSubmit={(e) => {
                   e.preventDefault();
                   reopen.mutate({ ticketId: ticket.id, reason });
@@ -70,7 +69,7 @@ export default function ReopenTicket({ ticket }: { ticket: TicketDetail }) {
                   onChange={(e) => setReason(e.target.value)}
                />
             </form>
-            <DialogFooter className='px-6 pb-6'>
+            <DialogFooter>
                <DialogClose render={<Button variant='outline' />}>Cancel</DialogClose>
                <Button type='submit' form='ticketReopenForm' disabled={reopen.isPending}>
                   {reopen.isPending ? 'Reopening…' : 'Reopen'}

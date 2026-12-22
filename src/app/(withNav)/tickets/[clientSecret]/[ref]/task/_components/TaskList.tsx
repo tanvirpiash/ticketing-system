@@ -1,6 +1,8 @@
 'use client';
 
 import { useQuery } from '@tanstack/react-query';
+import { ListChecks } from 'lucide-react';
+import { EmptyState, SectionHeader } from '@/components/ticket/section';
 import { useMe, useTicket } from '@/components/ticket/use-ticket';
 import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -11,8 +13,7 @@ import { useTRPC } from '@/trpc/react';
 import AddTask from './AddTask';
 import { CompleteTask, ReassignTask } from './UpdateTask';
 
-const headClass = 'relative text-black whitespace-nowrap';
-const cellClass = 'border border-border-color';
+const COLS = 11;
 
 export default function TaskList() {
    const trpc = useTRPC();
@@ -21,103 +22,118 @@ export default function TaskList() {
    const { data, isPending, error } = useQuery(trpc.task.listByTicket.queryOptions({ ticketId: ticket.id }));
 
    return (
-      <section className='@container border border-slate-200 flex flex-col w-full'>
-         <h2 className='text-sm font-bold leading-5 border-b border-slate-200 bg-slate-50 py-3 px-5 flex items-center justify-between z-50'>
-            Task List
-            <AddTask ticket={ticket} />
-         </h2>
-         <div className='overflow-x-auto p-5 bg-white'>
-            <Table className='border-collapse'>
-               <TableHeader>
-                  <TableRow className='bg-slate-50 border border-slate-50 font-medium text-sm leading-[22px]'>
-                     <TableHead className={headClass}>SL #</TableHead>
-                     <TableHead className={headClass}>Task Id</TableHead>
-                     <TableHead className={headClass}>Description</TableHead>
-                     <TableHead className={headClass}>Assigned To</TableHead>
-                     <TableHead className={headClass}>Assigned By</TableHead>
-                     <TableHead className={headClass}>Team</TableHead>
-                     <TableHead className={headClass}>Est. Hours</TableHead>
-                     <TableHead className={headClass}>Status</TableHead>
-                     <TableHead className={headClass}>Created</TableHead>
-                     <TableHead className={headClass}>Completed</TableHead>
-                     <TableHead className={headClass}>Action</TableHead>
-                  </TableRow>
-               </TableHeader>
-               <TableBody>
-                  {isPending ? (
+      <section aria-labelledby='task-list-title'>
+         <SectionHeader
+            title={<span id='task-list-title'>Task List</span>}
+            description='Work assigned to team members on this ticket.'
+            actions={<AddTask ticket={ticket} />}
+         />
+         {!isPending && !error && data.length === 0 ? (
+            <EmptyState
+               icon={ListChecks}
+               title='No tasks yet'
+               hint='Assign a task to a team member to start working on this ticket.'
+            />
+         ) : (
+            <div className='overflow-x-auto'>
+               <Table>
+                  <TableHeader>
                      <TableRow>
-                        <TableCell className={cellClass} colSpan={11}>
-                           <Skeleton className='h-6 w-full' />
-                        </TableCell>
+                        <TableHead className='w-12 pl-5'>SL #</TableHead>
+                        <TableHead>Task Id</TableHead>
+                        <TableHead>Description</TableHead>
+                        <TableHead>Assigned To</TableHead>
+                        <TableHead>Assigned By</TableHead>
+                        <TableHead>Team</TableHead>
+                        <TableHead>Est. Hours</TableHead>
+                        <TableHead>Status</TableHead>
+                        <TableHead>Created</TableHead>
+                        <TableHead>Completed</TableHead>
+                        <TableHead className='pr-5'>Action</TableHead>
                      </TableRow>
-                  ) : error ? (
-                     <TableRow>
-                        <TableCell className={`${cellClass} text-red-600`} colSpan={11}>
-                           {error.message}
-                        </TableCell>
-                     </TableRow>
-                  ) : data.length === 0 ? (
-                     <TableRow>
-                        <TableCell className={`${cellClass} text-center text-slate-500`} colSpan={11}>
-                           No tasks yet.
-                        </TableCell>
-                     </TableRow>
-                  ) : (
-                     data.map((task, index) => {
-                        const canAct =
-                           task.status === 'open' &&
-                           !!me &&
-                           (me.id === task.assigneeId || me.role === 'admin');
-                        return (
-                           <TableRow key={task.id} className='font-normal text-[13px] leading-5'>
-                              <TableCell className={cellClass}>{index + 1}</TableCell>
-                              <TableCell className={cellClass}>#{task.id}</TableCell>
-                              <TableCell className={cn(cellClass, 'min-w-56 whitespace-pre-line')}>
-                                 {task.description}
-                                 {task.notes ? (
-                                    <span className='mt-1 block text-xs text-slate-400'>{task.notes}</span>
-                                 ) : null}
-                              </TableCell>
-                              <TableCell className={cellClass}>{task.assigneeName ?? '—'}</TableCell>
-                              <TableCell className={cellClass}>{task.assignedByName ?? '—'}</TableCell>
-                              <TableCell className={cellClass}>{task.teamName ?? '—'}</TableCell>
-                              <TableCell className={cellClass}>{formatHours(task.estimatedHours)}</TableCell>
-                              <TableCell className={cellClass}>
-                                 <Badge
-                                    variant='outline'
-                                    className={cn(
-                                       'capitalize border-transparent',
-                                       task.status === 'open'
-                                          ? 'bg-blue-100 text-blue-700'
-                                          : 'bg-emerald-100 text-emerald-700',
+                  </TableHeader>
+                  <TableBody>
+                     {isPending ? (
+                        <TableRow>
+                           <TableCell className='px-5' colSpan={COLS}>
+                              <Skeleton className='h-6 w-full' />
+                           </TableCell>
+                        </TableRow>
+                     ) : error ? (
+                        <TableRow>
+                           <TableCell className='px-5 text-destructive' colSpan={COLS}>
+                              {error.message}
+                           </TableCell>
+                        </TableRow>
+                     ) : (
+                        data.map((task, index) => {
+                           const canAct =
+                              task.status === 'open' &&
+                              !!me &&
+                              (me.id === task.assigneeId || me.role === 'admin');
+                           return (
+                              <TableRow key={task.id}>
+                                 <TableCell className='pl-5 text-muted-foreground tabular-nums'>
+                                    {index + 1}
+                                 </TableCell>
+                                 <TableCell className='font-mono text-xs text-muted-foreground'>
+                                    #{task.id}
+                                 </TableCell>
+                                 <TableCell className='min-w-56 whitespace-pre-line'>
+                                    <span className='font-medium text-foreground'>{task.description}</span>
+                                    {task.notes ? (
+                                       <span className='mt-1 block text-xs text-muted-foreground'>
+                                          {task.notes}
+                                       </span>
+                                    ) : null}
+                                 </TableCell>
+                                 <TableCell className='whitespace-nowrap'>
+                                    {task.assigneeName ?? '—'}
+                                 </TableCell>
+                                 <TableCell className='whitespace-nowrap'>
+                                    {task.assignedByName ?? '—'}
+                                 </TableCell>
+                                 <TableCell className='whitespace-nowrap'>{task.teamName ?? '—'}</TableCell>
+                                 <TableCell className='tabular-nums'>
+                                    {formatHours(task.estimatedHours)}
+                                 </TableCell>
+                                 <TableCell>
+                                    <Badge
+                                       variant='outline'
+                                       className={cn(
+                                          'border-transparent capitalize',
+                                          task.status === 'open'
+                                             ? 'bg-primary/10 text-primary'
+                                             : 'bg-success/10 text-success',
+                                       )}
+                                    >
+                                       {task.status}
+                                    </Badge>
+                                 </TableCell>
+                                 <TableCell className='whitespace-nowrap text-muted-foreground'>
+                                    {formatDateTime(task.createdAt)}
+                                 </TableCell>
+                                 <TableCell className='whitespace-nowrap text-muted-foreground'>
+                                    {formatDateTime(task.completedAt)}
+                                 </TableCell>
+                                 <TableCell className='pr-5'>
+                                    {canAct ? (
+                                       <span className='flex items-center gap-2'>
+                                          <ReassignTask task={task} />
+                                          <CompleteTask task={task} />
+                                       </span>
+                                    ) : (
+                                       <span className='text-muted-foreground'>—</span>
                                     )}
-                                 >
-                                    {task.status}
-                                 </Badge>
-                              </TableCell>
-                              <TableCell className={cn(cellClass, 'whitespace-nowrap')}>
-                                 {formatDateTime(task.createdAt)}
-                              </TableCell>
-                              <TableCell className={cn(cellClass, 'whitespace-nowrap')}>
-                                 {formatDateTime(task.completedAt)}
-                              </TableCell>
-                              <TableCell className={cellClass}>
-                                 {canAct ? (
-                                    <span className='flex items-center gap-2'>
-                                       <ReassignTask task={task} />
-                                       <CompleteTask task={task} />
-                                    </span>
-                                 ) : (
-                                    <span className='text-slate-400'>—</span>
-                                 )}
-                              </TableCell>
-                           </TableRow>
-                        );
-                     })
-                  )}
-               </TableBody>
-            </Table>
-         </div>
+                                 </TableCell>
+                              </TableRow>
+                           );
+                        })
+                     )}
+                  </TableBody>
+               </Table>
+            </div>
+         )}
       </section>
    );
 }

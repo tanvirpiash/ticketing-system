@@ -1,6 +1,7 @@
 'use client';
 
 import type { UseFormReturn } from 'react-hook-form';
+import { SectionHeader } from '@/components/ticket/section';
 import { Checkbox } from '@/components/ui/checkbox';
 import { FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Textarea } from '@/components/ui/textarea';
@@ -10,11 +11,9 @@ type Props = { form: UseFormReturn<TicketFormValues>; disabled: boolean };
 
 export default function Description({ form, disabled }: Props) {
    return (
-      <fieldset className='@container border-collapse border flex flex-col'>
-         <h2 className='text-sm font-bold leading-5 border-b border-slate-200 bg-slate-50 py-3 px-5 flex items-center justify-between'>
-            Description
-         </h2>
-         <div className='p-5 bg-white flex flex-col gap-4 w-[calc(90%+20px)]'>
+      <section aria-labelledby='description-title' className='border-t'>
+         <SectionHeader title={<span id='description-title'>Description</span>} />
+         <div className='flex flex-col gap-4 p-5'>
             <FormField
                control={form.control}
                name='description'
@@ -24,6 +23,7 @@ export default function Description({ form, disabled }: Props) {
                }}
                render={({ field }) => (
                   <FormItem>
+                     <FormLabel className='sr-only'>Description</FormLabel>
                      <FormControl>
                         <Textarea
                            placeholder='Type Ticket Description Here.'
@@ -36,7 +36,7 @@ export default function Description({ form, disabled }: Props) {
                   </FormItem>
                )}
             />
-            <div className='flex items-center gap-8'>
+            <div className='flex flex-wrap items-center gap-6'>
                <FormField
                   control={form.control}
                   name='sendNotification'
@@ -71,6 +71,6 @@ export default function Description({ form, disabled }: Props) {
                />
             </div>
          </div>
-      </fieldset>
+      </section>
    );
 }

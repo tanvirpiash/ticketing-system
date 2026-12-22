@@ -1,10 +1,12 @@
 'use client';
 
 import { useQuery } from '@tanstack/react-query';
-import { ListChecks } from 'lucide-react';
+import { ListChecks, Plus } from 'lucide-react';
 import Link from 'next/link';
+import { SectionHeader } from '@/components/ticket/section';
 import { useTicket } from '@/components/ticket/use-ticket';
 import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { formatDateTime } from '@/lib/format';
 import { ticketUrl } from '@/lib/ticket-url';
@@ -18,63 +20,66 @@ export default function TaskList() {
    const taskTab = ticketUrl(ticket, 'task');
 
    return (
-      <section className='@container bg-white border-y border-slate-50'>
-         <h2 className='flex items-center justify-between pl-3 pr-4 py-4 text-xs font-medium leading-[18px] text-slate-400'>
-            Task List
-            {ticket.status === 'open' ? (
-               <Link
-                  href={`${taskTab}?isModalOpen=true`}
-                  className='text-blue-600 border border-blue-600 rounded px-2 py-1'
-               >
-                  Add
-               </Link>
-            ) : null}
-         </h2>
-         <div className='px-3 pb-5 flex flex-col gap-2 max-h-[160px] overflow-y-auto'>
+      <section aria-labelledby='sidebar-tasks-title'>
+         <SectionHeader
+            title={<span id='sidebar-tasks-title'>Task List</span>}
+            actions={
+               ticket.status === 'open' ? (
+                  <Button
+                     variant='outline'
+                     size='sm'
+                     render={<Link href={`${taskTab}?isModalOpen=true`} />}
+                     nativeButton={false}
+                  >
+                     <Plus className='size-3.5' /> Add
+                  </Button>
+               ) : null
+            }
+         />
+         <ul className='flex max-h-52 flex-col gap-3 overflow-y-auto px-5 py-4'>
             {isPending ? (
-               <p className='text-xs text-slate-400'>Loading…</p>
+               <li className='text-sm text-muted-foreground'>Loading…</li>
             ) : !data?.length ? (
-               <p className='text-xs text-slate-400'>No tasks yet.</p>
+               <li className='text-sm text-muted-foreground'>No tasks yet.</li>
             ) : (
                data.map((task) => (
-                  <div key={task.id} className='flex flex-col gap-1'>
-                     <h3 className='text-xs font-normal leading-[18px] flex items-center justify-start'>
-                        <ListChecks size={18} color='#7F7F80' className='mr-2 shrink-0' />
-                        <Tooltip>
-                           <TooltipTrigger
-                              render={<Link href={taskTab} />}
-                              className='text-blue-600 w-[150px] truncate'
-                           >
-                              {task.description}
-                           </TooltipTrigger>
-                           <TooltipContent>
-                              <p className='text-xs font-normal leading-[18px] max-w-xs'>
+                  <li key={task.id} className='flex items-start gap-2.5'>
+                     <ListChecks className='mt-0.5 size-4 shrink-0 text-muted-foreground' aria-hidden />
+                     <div className='flex min-w-0 flex-1 flex-col gap-1'>
+                        <div className='flex items-center justify-between gap-2'>
+                           <Tooltip>
+                              <TooltipTrigger
+                                 render={<Link href={taskTab} />}
+                                 className='min-w-0 truncate text-sm font-medium text-foreground hover:text-primary'
+                              >
                                  {task.description}
-                              </p>
-                           </TooltipContent>
-                        </Tooltip>
-                        <span className='ml-auto text-slate-900 font-medium whitespace-nowrap'>
-                           {formatDateTime(task.createdAt)}
-                        </span>
-                     </h3>
-                     <p className='text-xs font-normal leading-[18px] flex items-center justify-start px-[26px] gap-3'>
-                        <span className='text-slate-400 truncate'>{task.assigneeName ?? '—'}</span>
-                        <Badge
-                           variant='outline'
-                           className={cn(
-                              'rounded-full text-xs font-medium leading-5 py-0 capitalize',
-                              task.status === 'open'
-                                 ? 'border-transparent bg-blue-100 text-blue-700'
-                                 : 'border-transparent bg-emerald-100 text-emerald-700',
-                           )}
-                        >
-                           {task.status}
-                        </Badge>
-                     </p>
-                  </div>
+                              </TooltipTrigger>
+                              <TooltipContent>
+                                 <p className='max-w-xs text-xs'>{task.description}</p>
+                              </TooltipContent>
+                           </Tooltip>
+                           <Badge
+                              variant='outline'
+                              className={cn(
+                                 'shrink-0 border-transparent capitalize',
+                                 task.status === 'open'
+                                    ? 'bg-primary/10 text-primary'
+                                    : 'bg-success/10 text-success',
+                              )}
+                           >
+                              {task.status}
+                           </Badge>
+                        </div>
+                        <p className='flex items-center gap-1.5 text-xs text-muted-foreground'>
+                           <span className='truncate'>{task.assigneeName ?? '—'}</span>
+                           <span aria-hidden>·</span>
+                           <span className='whitespace-nowrap'>{formatDateTime(task.createdAt)}</span>
+                        </p>
+                     </div>
+                  </li>
                ))
             )}
-         </div>
+         </ul>
       </section>
    );
 }

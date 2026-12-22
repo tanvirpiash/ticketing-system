@@ -10,14 +10,14 @@ export default function ProfileOverview() {
 
    if (isPending) {
       return (
-         <div className='grid gap-4 p-4 sm:grid-cols-2'>
+         <div className='grid gap-4 p-5 sm:grid-cols-2'>
             {Array.from({ length: 8 }, (_, i) => (
                <Skeleton key={i} className='h-10' />
             ))}
          </div>
       );
    }
-   if (error) return <p className='p-4 text-sm text-red-500'>{error.message}</p>;
+   if (error) return <p className='p-5 text-sm text-destructive'>{error.message}</p>;
 
    const rows: [string, string | null][] = [
       ['Full name', me.name],
@@ -33,14 +33,17 @@ export default function ProfileOverview() {
 
    return (
       <>
-         <div className='border-b border-border-color p-4'>
-            <h2 className='font-semibold'>Overview</h2>
+         <div className='border-b border-border px-5 py-3.5'>
+            <h2 className='text-sm font-semibold text-foreground'>Overview</h2>
+            <p className='text-xs text-muted-foreground'>Your account and contact details.</p>
          </div>
-         <dl className='grid gap-x-8 gap-y-4 p-4 sm:grid-cols-2'>
+         <dl className='grid gap-x-8 gap-y-5 p-5 sm:grid-cols-2 xl:grid-cols-3'>
             {rows.map(([label, value]) => (
                <div key={label} className='flex flex-col gap-1'>
-                  <dt className='text-sm text-slate-500'>{label}</dt>
-                  <dd className='text-sm font-medium text-slate-600'>{value || '—'}</dd>
+                  <dt className='text-xs font-medium text-muted-foreground'>{label}</dt>
+                  <dd className='text-sm break-words text-foreground'>
+                     {value || <span className='text-muted-foreground'>—</span>}
+                  </dd>
                </div>
             ))}
          </dl>

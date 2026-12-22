@@ -61,6 +61,15 @@ Delete `./.pglite` to start over.
 4. Seed once if you want the demo data: `DATABASE_URL=... bun run db:seed`, or create the first
    admin user and promote it.
 
+## Design
+
+- Tokens live in `src/app/globals.css` (Tailwind 4 `@theme inline` over CSS variables): light and dark
+  values for `background`, `card`, `primary`, `muted`, `accent`, `border`, `destructive`, `success`, `warning`,
+  `info`, `brand-accent`, `sidebar*`. Components use only these semantic utilities, never palette colours.
+- Palette and look follow Scoutly's “Field Journal”: forest primary/chrome, paper surfaces, terracotta accent,
+  Fraunces for titles, Geist for text, Geist Mono `eyebrow` labels.
+- Theme: Light / Dark / System switch in the top bar (`src/components/theme`), applied before first paint.
+
 ## Project layout
 
 ```

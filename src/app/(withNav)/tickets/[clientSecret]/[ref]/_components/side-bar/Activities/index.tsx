@@ -3,6 +3,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { Lock } from 'lucide-react';
 import { ActivityIcon } from '@/components/ticket/activity-icon';
+import { SectionHeader } from '@/components/ticket/section';
 import { useTicket } from '@/components/ticket/use-ticket';
 import { Badge } from '@/components/ui/badge';
 import { formatDateTime } from '@/lib/format';
@@ -16,48 +17,48 @@ export default function Activities() {
    );
 
    return (
-      <section className='@container bg-white border-y border-slate-50'>
-         <h2 className='text-sm font-bold leading-5 border-b border-slate-200 bg-slate-50 py-3 px-5 flex items-center justify-between z-50'>
-            Activities
-         </h2>
-         <ol className='py-8 pl-8 pr-5'>
+      <section aria-labelledby='activities-title'>
+         <SectionHeader title={<span id='activities-title'>Activities</span>} />
+         <div className='px-5 py-5'>
             {isPending ? (
-               <li className='text-xs text-slate-400'>Loading…</li>
+               <p className='text-sm text-muted-foreground'>Loading…</p>
             ) : error ? (
-               <li className='text-xs text-red-600'>{error.message}</li>
+               <p className='text-sm text-destructive'>{error.message}</p>
             ) : data.length === 0 ? (
-               <li className='text-xs text-slate-400'>No activity yet.</li>
+               <p className='text-sm text-muted-foreground'>No activity yet.</p>
             ) : (
-               data.map((a, index) => (
-                  <li
-                     key={a.id}
-                     className={`relative pb-6 pl-7 ${index !== data.length - 1 ? 'border-l border-slate-200' : ''}`}
-                  >
-                     <ActivityIcon
-                        type={a.type}
-                        className='absolute -top-1 -left-4 outline outline-slate-200'
-                     />
-                     <p className='flex items-center gap-2 text-xs font-semibold leading-4 pt-1 pb-2'>
-                        {a.title}
-                        {a.isPrivate ? (
-                           <Badge variant='outline' className='gap-1 px-1.5 py-0 text-[10px]'>
-                              <Lock className='size-3' /> Private
-                           </Badge>
-                        ) : null}
-                     </p>
-                     {a.body ? (
-                        <p className='text-xs leading-4 text-slate-600 whitespace-pre-line pb-2 line-clamp-4'>
-                           {a.body}
+               <ol className='ml-3.5 border-l border-border'>
+                  {data.map((a) => (
+                     <li key={a.id} className='relative pb-5 pl-6 last:pb-0'>
+                        <ActivityIcon
+                           type={a.type}
+                           className='absolute top-0 -left-3.5 size-7 ring-4 ring-card'
+                        />
+                        <p className='flex flex-wrap items-center gap-2 text-sm font-medium text-foreground'>
+                           {a.title}
+                           {a.isPrivate ? (
+                              <Badge
+                                 variant='outline'
+                                 className='gap-1 border-transparent bg-warning/10 px-1.5 py-0 text-xs text-warning'
+                              >
+                                 <Lock className='size-3' /> Private
+                              </Badge>
+                           ) : null}
                         </p>
-                     ) : null}
-                     <p className='text-xs leading-4 text-slate-500'>
-                        <span className='text-blue-500'>{a.actorName ?? 'System'}</span> ·{' '}
-                        {formatDateTime(a.createdAt)}
-                     </p>
-                  </li>
-               ))
+                        {a.body ? (
+                           <p className='mt-1 line-clamp-4 text-sm whitespace-pre-line text-muted-foreground'>
+                              {a.body}
+                           </p>
+                        ) : null}
+                        <p className='mt-1 text-xs text-muted-foreground'>
+                           <span className='font-medium text-foreground'>{a.actorName ?? 'System'}</span> ·{' '}
+                           <time dateTime={a.createdAt.toISOString()}>{formatDateTime(a.createdAt)}</time>
+                        </p>
+                     </li>
+                  ))}
+               </ol>
             )}
-         </ol>
+         </div>
       </section>
    );
 }

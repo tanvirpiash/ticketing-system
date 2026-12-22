@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ActiveBadge } from '@/components/tickets/badges';
 import { Button } from '@/components/ui/button';
+import { initials } from '@/lib/format';
 import { parseClientSecret } from '@/lib/ticket-url';
 import { caller } from '@/trpc/server';
 import RecentTicketsOfCustomer from './_component/RecentTicketsOfCustomer';
@@ -35,44 +36,57 @@ export default async function ClientSecretPage({ params }: PageProps<'/tickets/[
 
    return (
       <>
-         <section className='sticky top-0 z-50 mb-4 flex-1 rounded-xl border border-slate-200 bg-white shadow-sm px-4 py-2.5'>
-            <p className='flex items-center justify-start text-xs leading-5 font-normal'>
-               <Link href='/tickets' className='flex items-center gap-2 text-blue-600'>
-                  <ArrowLeft className='size-3.5' />
-                  All Tickets
-               </Link>
-               <span className='px-2 text-slate-300'>/</span>
-               <span className='mr-2 font-medium text-slate-700'>
-                  {clientCode}:{branchCode}
-               </span>
-            </p>
+         <section className='sticky top-0 z-50 mb-4 rounded-xl border bg-card px-5 py-3 text-card-foreground'>
+            <nav aria-label='Breadcrumb'>
+               <ol className='flex items-center gap-2 text-sm'>
+                  <li>
+                     <Link
+                        href='/tickets'
+                        className='flex items-center gap-1.5 text-muted-foreground transition-colors hover:text-foreground'
+                     >
+                        <ArrowLeft className='size-4' />
+                        All Tickets
+                     </Link>
+                  </li>
+                  <li aria-hidden className='text-muted-foreground/50'>
+                     /
+                  </li>
+                  <li aria-current='page' className='font-mono text-sm font-medium text-foreground'>
+                     {clientCode}:{branchCode}
+                  </li>
+               </ol>
+            </nav>
          </section>
-         <section className='mb-4 flex items-start justify-between gap-4 rounded-xl border border-slate-200 bg-white shadow-sm px-5 py-4'>
-            <div className='flex flex-col gap-2'>
-               <h1 className='flex items-center gap-3 text-lg font-semibold'>
-                  {customer.name}
-                  <ActiveBadge active={customer.isActive} />
-               </h1>
-               <p className='text-xs text-slate-500'>
-                  ID {customer.clientCode}:{customer.branchCode}
-                  {customer.headOfficeName ? ` · Head office: ${customer.headOfficeName}` : ''}
-               </p>
-               {facts.length ? (
-                  <ul className='flex flex-wrap items-center gap-x-5 gap-y-1 text-xs text-slate-800'>
-                     {facts.map(({ icon: Icon, value }) => (
-                        <li key={value} className='flex items-center gap-1.5'>
-                           <Icon size={14} color='#636AFF' />
-                           {value}
-                        </li>
-                     ))}
-                  </ul>
-               ) : null}
+         <section className='mb-4 flex flex-wrap items-start justify-between gap-4 rounded-xl border bg-card p-5 text-card-foreground'>
+            <div className='flex min-w-0 items-start gap-4'>
+               <span className='flex size-12 shrink-0 items-center justify-center rounded-full bg-primary/10 text-sm font-semibold text-primary'>
+                  {initials(customer.name)}
+               </span>
+               <div className='flex min-w-0 flex-col gap-1.5'>
+                  <h1 className='flex flex-wrap items-center gap-3 text-xl font-semibold tracking-tight text-foreground'>
+                     {customer.name}
+                     <ActiveBadge active={customer.isActive} />
+                  </h1>
+                  <p className='text-sm text-muted-foreground'>
+                     ID{' '}
+                     <span className='font-mono'>
+                        {customer.clientCode}:{customer.branchCode}
+                     </span>
+                     {customer.headOfficeName ? ` · Head office: ${customer.headOfficeName}` : ''}
+                  </p>
+                  {facts.length ? (
+                     <ul className='mt-1 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-sm text-foreground'>
+                        {facts.map(({ icon: Icon, value }) => (
+                           <li key={value} className='flex items-center gap-1.5'>
+                              <Icon className='size-4 text-muted-foreground' aria-hidden />
+                              {value}
+                           </li>
+                        ))}
+                     </ul>
+                  ) : null}
+               </div>
             </div>
-            <Button
-               render={<Link href={createHref} />}
-               nativeButton={false}
-               className='bg-blue-600 text-white hover:bg-blue-600/90'
-            >
+            <Button render={<Link href={createHref} />} nativeButton={false}>
                <Plus className='size-4' /> Create ticket
             </Button>
          </section>

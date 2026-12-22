@@ -1,11 +1,15 @@
+import { SectionHeader } from '@/components/ticket/section';
 import Conversation from './_components/Conversation';
 import CreateNote from './_components/CreateNote';
 
 export default function NotesSection() {
    return (
-      <div className='py-6 pl-6 pr-9 bg-white'>
-         <Conversation />
-         <CreateNote />
+      <div className='flex flex-col'>
+         <SectionHeader title='Notes' description='Conversation and internal notes on this ticket.' />
+         <div className='flex flex-col gap-6 p-5'>
+            <Conversation />
+            <CreateNote />
+         </div>
       </div>
    );
 }

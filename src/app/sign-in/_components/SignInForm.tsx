@@ -1,7 +1,7 @@
 'use client';
 
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Loader2 } from 'lucide-react';
+import { CircleAlert, Loader2 } from 'lucide-react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
@@ -9,6 +9,7 @@ import { toast } from 'sonner';
 import { z } from 'zod';
 import { Button } from '@/components/ui/button';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
+import { Input } from '@/components/ui/input';
 import { authClient } from '@/lib/auth-client';
 
 const schema = z.object({
@@ -23,9 +24,6 @@ function safeCallbackUrl(raw: string | null) {
    if (!raw || !raw.startsWith('/') || raw.startsWith('//') || raw.startsWith('/\\')) return '/';
    return raw;
 }
-
-const inputClass =
-   'w-full border-b-2 border-slate-500 bg-transparent py-[8px] text-slate-500 focus:border-b-2 focus:border-blue-700 focus:text-black focus:outline-0 aria-[invalid=true]:border-red-500';
 
 export function SignInForm() {
    const router = useRouter();
@@ -66,21 +64,15 @@ export function SignInForm() {
 
    return (
       <Form {...form}>
-         <form onSubmit={form.handleSubmit(onSubmit)} noValidate>
+         <form onSubmit={form.handleSubmit(onSubmit)} className='flex flex-col gap-5' noValidate>
             <FormField
                control={form.control}
                name='username'
                render={({ field }) => (
-                  <FormItem className='mb-6'>
-                     <FormLabel className='font-medium'>Username</FormLabel>
+                  <FormItem>
+                     <FormLabel>Username</FormLabel>
                      <FormControl>
-                        <input
-                           {...field}
-                           className={inputClass}
-                           type='text'
-                           placeholder='Username'
-                           autoComplete='username'
-                        />
+                        <Input {...field} type='text' placeholder='Username' autoComplete='username' />
                      </FormControl>
                      <FormMessage />
                   </FormItem>
@@ -90,12 +82,11 @@ export function SignInForm() {
                control={form.control}
                name='password'
                render={({ field }) => (
-                  <FormItem className='mb-9'>
-                     <FormLabel className='font-medium'>Password</FormLabel>
+                  <FormItem>
+                     <FormLabel>Password</FormLabel>
                      <FormControl>
-                        <input
+                        <Input
                            {...field}
-                           className={inputClass}
                            type='password'
                            placeholder='Enter your password'
                            autoComplete='current-password'
@@ -106,20 +97,18 @@ export function SignInForm() {
                )}
             />
             {formError && (
-               <p role='alert' className='mb-4 text-sm font-medium text-red-500'>
-                  {formError}
-               </p>
-            )}
-            <div className='flex items-center justify-end gap-2'>
-               <Button
-                  type='submit'
-                  disabled={isLoading}
-                  className='h-auto rounded-[6px] bg-blue-700 px-[60px] py-[14px] font-medium text-white transition duration-300 ease-in-out hover:bg-blue-700 hover:opacity-90'
+               <div
+                  role='alert'
+                  className='flex items-start gap-2 rounded-lg bg-destructive/10 px-3 py-2.5 text-sm text-destructive ring-1 ring-destructive/20 ring-inset'
                >
-                  {isLoading && <Loader2 className='h-4 w-4 animate-spin' aria-hidden />}
-                  Sign In
-               </Button>
-            </div>
+                  <CircleAlert className='mt-0.5 size-4 shrink-0' aria-hidden />
+                  <span>{formError}</span>
+               </div>
+            )}
+            <Button type='submit' disabled={isLoading} className='mt-1 w-full'>
+               {isLoading && <Loader2 className='size-4 animate-spin' aria-hidden />}
+               Sign in
+            </Button>
          </form>
       </Form>
    );

@@ -26,8 +26,8 @@ export function SelectField({ name, label, placeholder, options, isLoading }: Se
    if (isLoading) {
       return (
          <div className='flex flex-col gap-2'>
-            <Skeleton className='h-4 w-full' />
-            <Skeleton className='h-8 w-full' />
+            <Skeleton className='h-4 w-1/3' />
+            <Skeleton className='h-9 w-full' />
          </div>
       );
    }
@@ -53,7 +53,7 @@ export function SelectField({ name, label, placeholder, options, isLoading }: Se
                            </SelectItem>
                         ))
                      ) : (
-                        <div className='px-2 py-1.5 text-sm text-slate-500'>No options</div>
+                        <div className='px-2 py-1.5 text-sm text-muted-foreground'>No options</div>
                      )}
                   </SelectContent>
                </Select>

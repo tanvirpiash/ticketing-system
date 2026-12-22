@@ -1,7 +1,7 @@
 'use client';
 
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { Pencil, PlusCircle, Trash2 } from 'lucide-react';
+import { GraduationCap, Pencil, Plus, Trash2 } from 'lucide-react';
 import { useState } from 'react';
 import { toast } from 'sonner';
 import {
@@ -13,6 +13,7 @@ import {
    AlertDialogHeader,
    AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
+import { RowActionButton } from '@/components/admin/row-action-button';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
@@ -72,31 +73,40 @@ export default function QualificationTable() {
 
    return (
       <>
-         <div className='flex items-center justify-between border-b border-border-color p-4'>
-            <h2 className='font-semibold'>Academic Qualification</h2>
-            <Button size='sm' variant='outline' onClick={() => openForm()}>
-               <PlusCircle className='h-4 w-4' />
+         <div className='flex items-center justify-between gap-3 border-b border-border px-5 py-3.5'>
+            <div>
+               <h2 className='text-sm font-semibold text-foreground'>Academic Qualification</h2>
+               <p className='text-xs text-muted-foreground'>Degrees and certificates you have completed.</p>
+            </div>
+            <Button size='sm' onClick={() => openForm()}>
+               <Plus className='size-4' />
                Add
             </Button>
          </div>
 
          {isPending ? (
-            <div className='flex flex-col gap-2 p-4'>
+            <div className='flex flex-col gap-2 p-5'>
                <Skeleton className='h-8' />
                <Skeleton className='h-8' />
                <Skeleton className='h-8' />
             </div>
          ) : error ? (
-            <p className='p-4 text-sm text-red-500'>Could not load qualifications: {error.message}</p>
+            <p className='p-5 text-sm text-destructive'>Could not load qualifications: {error.message}</p>
          ) : data.length === 0 ? (
-            <p className='p-8 text-center text-sm text-slate-500'>
-               No academic qualifications yet. Use <strong>Add</strong> to create one.
-            </p>
+            <div className='flex flex-col items-center gap-2 px-5 py-12 text-center'>
+               <span className='flex size-10 items-center justify-center rounded-full bg-muted text-muted-foreground'>
+                  <GraduationCap className='size-5' />
+               </span>
+               <p className='text-sm font-medium text-foreground'>No academic qualifications yet</p>
+               <p className='text-sm text-muted-foreground'>
+                  Use <strong className='font-medium text-foreground'>Add</strong> to create one.
+               </p>
+            </div>
          ) : (
             <Table>
                <TableHeader>
                   <TableRow>
-                     <TableHead>SL</TableHead>
+                     <TableHead className='w-12'>SL</TableHead>
                      {COLUMNS.map((c) => (
                         <TableHead key={c.key} className='whitespace-nowrap'>
                            {c.label}
@@ -108,30 +118,27 @@ export default function QualificationTable() {
                <TableBody>
                   {data.map((q, index) => (
                      <TableRow key={q.id}>
-                        <TableCell>{index + 1}</TableCell>
-                        {COLUMNS.map((c) => (
-                           <TableCell key={c.key}>{cellText(q, c)}</TableCell>
+                        <TableCell className='text-muted-foreground tabular-nums'>{index + 1}</TableCell>
+                        {COLUMNS.map((c, i) => (
+                           <TableCell
+                              key={c.key}
+                              className={i === 0 ? 'font-medium text-foreground' : undefined}
+                           >
+                              {cellText(q, c)}
+                           </TableCell>
                         ))}
                         <TableCell>
-                           <span className='flex items-center justify-end gap-1'>
-                              <Button
-                                 size='icon'
-                                 variant='ghost'
-                                 className='h-8 w-8'
-                                 aria-label={`Edit ${q.degree}`}
-                                 onClick={() => openForm(q)}
-                              >
-                                 <Pencil className='h-4 w-4' />
-                              </Button>
-                              <Button
-                                 size='icon'
-                                 variant='ghost'
-                                 className='h-8 w-8 text-red-500 hover:text-red-600'
-                                 aria-label={`Delete ${q.degree}`}
+                           <span className='flex items-center justify-end gap-0.5'>
+                              <RowActionButton label={`Edit ${q.degree}`} onClick={() => openForm(q)}>
+                                 <Pencil />
+                              </RowActionButton>
+                              <RowActionButton
+                                 label={`Delete ${q.degree}`}
+                                 tone='danger'
                                  onClick={() => setDeleting(q)}
                               >
-                                 <Trash2 className='h-4 w-4' />
-                              </Button>
+                                 <Trash2 />
+                              </RowActionButton>
                            </span>
                         </TableCell>
                      </TableRow>

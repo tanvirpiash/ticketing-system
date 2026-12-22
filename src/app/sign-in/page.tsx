@@ -11,39 +11,46 @@ export default async function SignInPage() {
    if (await getSession()) redirect('/');
 
    return (
-      <section className='flex h-screen'>
-         <div className='relative hidden w-1/2 flex-col justify-between overflow-hidden bg-linear-to-br from-blue-600 via-blue-700 to-indigo-900 p-12 text-white lg:flex'>
-            <div className='flex items-center gap-3 text-lg font-semibold'>
-               <Image src='/logo-white.svg' alt='' width={36} height={36} priority />
-               Ticketing System
-            </div>
-            <Image
-               src='/sign-in-illustration.svg'
-               alt='Illustration of a support ticket being resolved'
-               width={480}
-               height={400}
-               className='mx-auto w-full max-w-md'
-               priority
-            />
-            <div className='max-w-md'>
-               <h2 className='text-2xl font-semibold'>Resolve customer issues faster.</h2>
-               <p className='mt-2 text-sm text-blue-100'>
-                  Log complaints, route them to the right team, track tasks and close the loop — all in one
-                  place.
+      <section className='grid min-h-svh grid-cols-1 bg-background lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]'>
+         {/* Forest cover of the field journal: wordmark, illustration and a ruled colophon. */}
+         <div className='relative hidden flex-col justify-between overflow-hidden bg-sidebar p-12 text-sidebar-foreground lg:flex xl:p-16'>
+            <p className='eyebrow text-sidebar-muted-foreground'>Support desk</p>
+            <div className='flex flex-col gap-8'>
+               <div className='flex items-center gap-3'>
+                  <Image src='/logo-white.svg' alt='' width={44} height={44} priority />
+                  <span className='font-display text-3xl font-semibold tracking-tight'>Ticketing System</span>
+               </div>
+               <Image
+                  src='/sign-in-illustration.svg'
+                  alt='Illustration of a support ticket being resolved'
+                  width={480}
+                  height={400}
+                  className='w-full max-w-md'
+                  priority
+               />
+               <p className='max-w-md font-display text-2xl leading-snug text-sidebar-foreground/85'>
+                  Customer complaints, routed to the right team and closed the loop — kept like a well-ruled
+                  notebook.
                </p>
             </div>
+            <div className='flex items-center gap-4 border-t border-sidebar-border pt-5'>
+               <span aria-hidden className='h-1 w-10 rounded-full bg-sidebar-primary' />
+               <p className='eyebrow text-sidebar-muted-foreground'>Tickets · Teams · Tasks</p>
+            </div>
          </div>
-         <div className='flex w-full items-center justify-center bg-white lg:w-1/2'>
-            <div className='w-[385px] p-7 max-sm:p-4'>
-               <div className='mb-8 flex items-center gap-3 lg:hidden'>
+         <div className='flex items-center justify-center px-4 py-10 md:px-12'>
+            <div className='w-full max-w-sm'>
+               <div className='mb-10 flex items-center gap-3 lg:hidden'>
                   <Image src='/logo.svg' alt='' width={36} height={36} priority />
-                  <span className='text-lg font-semibold'>Ticketing System</span>
+                  <span className='font-display text-xl font-semibold text-foreground'>Ticketing System</span>
                </div>
-               <div className='mb-9'>
-                  <h1 className='mb-3 text-[36px] font-medium'>Log In</h1>
-                  <p className='text-[14px] font-medium text-slate-500'>
-                     Contact your administrator for an account.
+               <div className='mb-8 flex flex-col gap-1.5'>
+                  <p className='eyebrow flex items-center gap-2'>
+                     <span aria-hidden className='h-px w-5 bg-brand-accent' />
+                     Welcome back
                   </p>
+                  <h1 className='text-3xl font-semibold text-foreground'>Log in</h1>
+                  <p className='text-sm text-muted-foreground'>Contact your administrator for an account.</p>
                </div>
                <Suspense>
                   <SignInForm />

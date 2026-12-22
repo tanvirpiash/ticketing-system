@@ -15,7 +15,7 @@ function calendarClassNames(classNames?: Partial<ClassNames>): Partial<ClassName
       month_caption: 'flex h-7 items-center justify-center px-8',
       caption_label: 'text-sm font-medium select-none',
       dropdowns: 'flex items-center gap-1 text-sm font-medium',
-      dropdown_root: 'relative rounded-md border border-slate-200 has-focus:ring-2 has-focus:ring-slate-950',
+      dropdown_root: 'relative rounded-md border border-border has-focus:ring-2 has-focus:ring-ring',
       dropdown: 'absolute inset-0 opacity-0',
       nav: 'absolute inset-x-0 top-0 flex items-center justify-between',
       button_previous: cn(
@@ -28,21 +28,20 @@ function calendarClassNames(classNames?: Partial<ClassNames>): Partial<ClassName
       ),
       month_grid: 'w-full border-collapse',
       weekdays: 'flex',
-      weekday: 'w-9 rounded-md text-[0.8rem] font-normal text-slate-500 select-none dark:text-slate-400',
+      weekday: 'w-9 rounded-md text-[0.8rem] font-normal text-muted-foreground select-none',
       week: 'mt-2 flex w-full',
-      week_number: 'w-9 text-[0.8rem] text-slate-500 select-none',
+      week_number: 'w-9 text-[0.8rem] text-muted-foreground select-none',
       day: 'relative h-9 w-9 p-0 text-center text-sm focus-within:relative focus-within:z-20',
       day_button: cn(buttonVariants({ variant: 'ghost' }), 'h-9 w-9 p-0 font-normal'),
       range_start: 'rounded-l-md',
       range_end: 'rounded-r-md',
-      range_middle:
-         '[&>button]:bg-slate-100 [&>button]:text-slate-900 dark:[&>button]:bg-slate-800 dark:[&>button]:text-slate-50',
+      range_middle: '[&>button]:bg-muted [&>button]:text-foreground',
       selected:
-         '[&>button]:bg-slate-900 [&>button]:text-slate-50 [&>button]:hover:bg-slate-900 [&>button]:hover:text-slate-50 [&>button]:focus:bg-slate-900 [&>button]:focus:text-slate-50 dark:[&>button]:bg-slate-50 dark:[&>button]:text-slate-900',
-      today: 'not-aria-selected:[&>button]:bg-slate-100 not-aria-selected:[&>button]:text-slate-900 dark:not-aria-selected:[&>button]:bg-slate-800 dark:not-aria-selected:[&>button]:text-slate-50',
+         '[&>button]:bg-primary [&>button]:text-primary-foreground [&>button]:hover:bg-primary [&>button]:hover:text-primary-foreground [&>button]:focus:bg-primary [&>button]:focus:text-primary-foreground',
+      today: 'not-aria-selected:[&>button]:bg-muted not-aria-selected:[&>button]:text-foreground',
       outside:
-         'text-slate-500 opacity-50 aria-selected:bg-slate-100/50 aria-selected:text-slate-500 aria-selected:opacity-30 dark:text-slate-400',
-      disabled: 'text-slate-500 opacity-50 dark:text-slate-400',
+         'text-muted-foreground opacity-50 aria-selected:bg-muted/50 aria-selected:text-muted-foreground aria-selected:opacity-30',
+      disabled: 'text-muted-foreground opacity-50',
       hidden: 'invisible',
       ...classNames,
    };

@@ -24,54 +24,93 @@ import { usePathname } from 'next/navigation';
 import { cn } from '@/lib/utils';
 
 type MenuItem = { url: string; text: string; icon: LucideIcon };
+type MenuSection = { title: string; items: MenuItem[] };
 
-const menuItems: MenuItem[] = [
-   { url: '/configure/admin/complaint-source', text: 'Complaint Source Info', icon: ContactIcon },
-   { url: '/configure/admin/complaint-source-entity', text: 'Complaint Source Entity', icon: SignpostIcon },
-   { url: '/configure/admin/complaint-manage-entity', text: 'Complaint Manage Entity', icon: NetworkIcon },
-   { url: '/configure/admin/complaint-incident-category', text: 'Incident Category', icon: ShapesIcon },
-   { url: '/configure/admin/complaint-incident-nature', text: 'Incident Nature', icon: ActivityIcon },
-   { url: '/configure/admin/complaint-incident-type', text: 'Incident Type', icon: TagIcon },
-   { url: '/configure/admin/complaint-incident-severity', text: 'Incident Severity', icon: GaugeIcon },
-   { url: '/configure/admin/team-information-setup', text: 'Teams', icon: UsersRoundIcon },
-   { url: '/configure/admin/team-member-setup', text: 'Team Members', icon: UsersIcon },
-   { url: '/configure/admin/approval-activity-setup', text: 'Approval Activity Setup', icon: ListChecksIcon },
-   { url: '/configure/admin/process-event-setup', text: 'Process Event Setup', icon: CalendarClockIcon },
-   { url: '/configure/admin/process-info', text: 'Process Info', icon: WorkflowIcon },
-   { url: '/configure/admin/customer-category', text: 'Customer Category', icon: SquareStackIcon },
-   { url: '/configure/admin/customers', text: 'Customers', icon: BuildingIcon },
-   { url: '/configure/admin/users', text: 'Users', icon: UserCogIcon },
+const menuSections: MenuSection[] = [
+   {
+      title: 'Lookups',
+      items: [
+         { url: '/configure/admin/complaint-source', text: 'Complaint Source Info', icon: ContactIcon },
+         {
+            url: '/configure/admin/complaint-source-entity',
+            text: 'Complaint Source Entity',
+            icon: SignpostIcon,
+         },
+         {
+            url: '/configure/admin/complaint-manage-entity',
+            text: 'Complaint Manage Entity',
+            icon: NetworkIcon,
+         },
+         { url: '/configure/admin/complaint-incident-category', text: 'Incident Category', icon: ShapesIcon },
+         { url: '/configure/admin/complaint-incident-nature', text: 'Incident Nature', icon: ActivityIcon },
+         { url: '/configure/admin/complaint-incident-type', text: 'Incident Type', icon: TagIcon },
+         { url: '/configure/admin/complaint-incident-severity', text: 'Incident Severity', icon: GaugeIcon },
+         {
+            url: '/configure/admin/approval-activity-setup',
+            text: 'Approval Activity Setup',
+            icon: ListChecksIcon,
+         },
+         {
+            url: '/configure/admin/process-event-setup',
+            text: 'Process Event Setup',
+            icon: CalendarClockIcon,
+         },
+         { url: '/configure/admin/process-info', text: 'Process Info', icon: WorkflowIcon },
+         { url: '/configure/admin/customer-category', text: 'Customer Category', icon: SquareStackIcon },
+      ],
+   },
+   {
+      title: 'Organisation',
+      items: [
+         { url: '/configure/admin/team-information-setup', text: 'Teams', icon: UsersRoundIcon },
+         { url: '/configure/admin/team-member-setup', text: 'Team Members', icon: UsersIcon },
+         { url: '/configure/admin/customers', text: 'Customers', icon: BuildingIcon },
+         { url: '/configure/admin/users', text: 'Users', icon: UserCogIcon },
+      ],
+   },
 ];
 
 export default function MenuItems() {
    const pathname = usePathname();
    return (
-      <div className='z-10 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm xs:max-md:sticky xs:max-md:top-0 xs:max-md:overflow-auto'>
-         <ul className='@container sticky top-0 flex w-auto flex-col p-0 xs:max-md:w-full xs:max-md:flex-row xs:max-md:flex-nowrap'>
-            {menuItems.map(({ url, text, icon: Icon }) => {
-               const active = pathname === url || pathname.startsWith(`${url}/`);
-               return (
-                  <li
-                     key={url}
-                     className={cn(
-                        active &&
-                           'border-primary bg-menu-item-bg text-menu-item-color xs:max-md:border-b-2 md:border-l-2',
-                     )}
-                  >
-                     <Link
-                        className='flex items-center justify-center gap-2 px-4 py-3 text-sm whitespace-nowrap @[100px]:justify-start'
-                        href={url}
-                        title={text}
-                     >
-                        <Icon size={20} color='#343741' className='shrink-0' />
-                        <span className='hidden overflow-hidden text-ellipsis whitespace-nowrap @[100px]:block md:max-lg:hidden'>
-                           {text}
-                        </span>
-                     </Link>
-                  </li>
-               );
-            })}
-         </ul>
-      </div>
+      <nav
+         aria-label='Configuration'
+         className='@container z-10 rounded-xl border bg-card text-card-foreground xs:max-md:sticky xs:max-md:top-0 xs:max-md:overflow-x-auto'
+      >
+         <div className='sticky top-0 flex flex-col gap-4 p-2 xs:max-md:flex-row xs:max-md:gap-1'>
+            {menuSections.map((section) => (
+               <div key={section.title} className='flex flex-col gap-0.5 xs:max-md:flex-row'>
+                  <p className='hidden px-3 pt-2 pb-1 text-xs font-medium text-muted-foreground lg:@[100px]:block'>
+                     {section.title}
+                  </p>
+                  <ul className='flex flex-col gap-0.5 xs:max-md:flex-row'>
+                     {section.items.map(({ url, text, icon: Icon }) => {
+                        const active = pathname === url || pathname.startsWith(`${url}/`);
+                        return (
+                           <li key={url}>
+                              <Link
+                                 href={url}
+                                 title={text}
+                                 aria-current={active ? 'page' : undefined}
+                                 className={cn(
+                                    'flex items-center justify-center gap-2.5 rounded-lg px-3 py-2 text-sm whitespace-nowrap transition-colors @[100px]:justify-start',
+                                    active
+                                       ? 'bg-accent font-medium text-accent-foreground'
+                                       : 'text-muted-foreground hover:bg-muted hover:text-foreground',
+                                 )}
+                              >
+                                 <Icon className='size-4 shrink-0' />
+                                 <span className='hidden truncate @[100px]:block md:max-lg:hidden'>
+                                    {text}
+                                 </span>
+                              </Link>
+                           </li>
+                        );
+                     })}
+                  </ul>
+               </div>
+            ))}
+         </div>
+      </nav>
    );
 }

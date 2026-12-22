@@ -1,6 +1,7 @@
 'use client';
 
 import { useQuery } from '@tanstack/react-query';
+import { UsersIcon } from 'lucide-react';
 import * as React from 'react';
 
 import { Combobox } from '@/components/ui/combobox';
@@ -34,25 +35,32 @@ export function CustomerPicker({ onPick }: CustomerPickerProps) {
    );
 
    return (
-      <section className='mx-auto flex w-full max-w-xl flex-col gap-3 border border-slate-200 bg-white p-8'>
-         <h2 className='text-base font-semibold'>Select a customer</h2>
-         <p className='text-sm text-slate-500'>
-            Search by client code, branch code, name or phone number to start a new ticket.
-         </p>
-         <Label htmlFor={inputId}>Customer</Label>
-         <Combobox
-            id={inputId}
-            items={items}
-            value={null}
-            placeholder='Search customer...'
-            loading={search.isFetching}
-            emptyText={debounced ? 'No customer found.' : 'Type to search customers.'}
-            onInputValueChange={setQuery}
-            onValueChange={(value) => {
-               const picked = search.data?.find((c) => String(c.id) === value);
-               if (picked) onPick({ clientCode: picked.clientCode, branchCode: picked.branchCode });
-            }}
-         />
+      <section className='mx-auto flex w-full max-w-lg flex-col items-center gap-5 rounded-xl border bg-card p-8 text-card-foreground'>
+         <div className='flex flex-col items-center gap-2 text-center'>
+            <div className='flex size-10 items-center justify-center rounded-full bg-muted text-muted-foreground'>
+               <UsersIcon className='size-5' />
+            </div>
+            <h2 className='mt-1 text-sm font-medium text-foreground'>Select a customer</h2>
+            <p className='max-w-sm text-sm text-muted-foreground'>
+               Search by client code, branch code, name or phone number to start a new ticket.
+            </p>
+         </div>
+         <div className='flex w-full flex-col gap-2'>
+            <Label htmlFor={inputId}>Customer</Label>
+            <Combobox
+               id={inputId}
+               items={items}
+               value={null}
+               placeholder='Search customer...'
+               loading={search.isFetching}
+               emptyText={debounced ? 'No customer found.' : 'Type to search customers.'}
+               onInputValueChange={setQuery}
+               onValueChange={(value) => {
+                  const picked = search.data?.find((c) => String(c.id) === value);
+                  if (picked) onPick({ clientCode: picked.clientCode, branchCode: picked.branchCode });
+               }}
+            />
+         </div>
       </section>
    );
 }
