@@ -46,3 +46,5 @@ yarn.lock
 package-lock.json
 # scratch / agent notes
 /.scratch
+.env*
+!.env.example

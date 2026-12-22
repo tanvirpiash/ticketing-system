@@ -53,13 +53,26 @@ Delete `./.pglite` to start over.
 
 ## Deploying to Vercel + Neon
 
-1. Create a Neon project and copy the **pooled** connection string.
-2. In Vercel set env vars: `DATABASE_URL`, `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL`
-   (the deployment URL), optionally `APP_TIMEZONE`.
-3. `vercel.json` makes Vercel install with Bun, run on the Bun runtime and run
-   `bun run vercel-build` (= `db:migrate` then `next build`).
-4. Seed once if you want the demo data: `DATABASE_URL=... bun run db:seed`, or create the first
-   admin user and promote it.
+Production runs on Vercel (Bun runtime, functions in `sin1` Singapore) with a Neon Postgres database
+(`ticketing-system-db`, also in Singapore) provisioned through the Vercel Marketplace.
+
+- **Database env** (`DATABASE_URL` pooled, `DATABASE_URL_UNPOOLED` direct, …) is injected by the Neon
+  integration for Production, Preview and Development.
+- **Auth env**: `BETTER_AUTH_SECRET` (Production and Preview, different values). `BETTER_AUTH_URL` is optional —
+  on Vercel the auth base URL and trusted origins are derived from `VERCEL_PROJECT_PRODUCTION_URL` /
+  `VERCEL_BRANCH_URL` / `VERCEL_URL`, so preview deployments work too.
+- **Build**: `vercel.json` installs with `bun install --frozen-lockfile` and runs `bun run vercel-build`
+  (= `db:migrate` over the unpooled connection, then `next build`). Every push to `master` deploys.
+- **First admin** (once, on an empty database):
+
+   ```bash
+   vercel env pull .env.production.local --environment=production
+   ADMIN_PASSWORD='choose-a-strong-one' bun --env-file=.env.production.local run db:bootstrap
+   rm .env.production.local
+   ```
+
+   This creates the admin account plus the base lookup lists (no demo data). Then sign in and add teams,
+   members, customers and users under **Configure**.
 
 ## Design
 

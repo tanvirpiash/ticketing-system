@@ -11,7 +11,7 @@ import * as s from './schema';
 
 const id = () => crypto.randomUUID().replaceAll('-', '');
 
-async function createUser(u: {
+export async function createUser(u: {
    name: string;
    username: string;
    email: string;
@@ -45,45 +45,8 @@ async function createUser(u: {
    return userId;
 }
 
-export async function seed({ quiet = false } = {}) {
-   const [{ n } = { n: 0 }] = await db.select({ n: count() }).from(s.user);
-   if (n > 0) {
-      if (!quiet) console.log('ℹ️  Database already has users — skipping seed.');
-      return false;
-   }
-
-   const adminPassword = process.env.SEED_ADMIN_PASSWORD ?? 'admin12345';
-   const demoPassword = process.env.SEED_USER_PASSWORD ?? 'password123';
-
-   const adminId = await createUser({
-      name: 'System Admin',
-      username: 'admin',
-      email: 'admin@example.com',
-      password: adminPassword,
-      role: 'admin',
-      designation: 'Administrator',
-      department: 'IT',
-      employeeId: 'EMP-0001',
-   });
-   const agentId = await createUser({
-      name: 'Support Agent',
-      username: 'agent',
-      email: 'agent@example.com',
-      password: demoPassword,
-      designation: 'Support Engineer',
-      department: 'Customer Support',
-      employeeId: 'EMP-0002',
-   });
-   const nocId = await createUser({
-      name: 'NOC Engineer',
-      username: 'noc',
-      email: 'noc@example.com',
-      password: demoPassword,
-      designation: 'Network Engineer',
-      department: 'NOC',
-      employeeId: 'EMP-0003',
-   });
-
+/** Base configuration lists (sources, entities, categories, severities, ...). */
+export async function seedLookups(adminId: string) {
    const audit = { createdById: adminId, updatedById: adminId };
    const names = (list: string[]) => list.map((name) => ({ name, ...audit }));
 
@@ -126,6 +89,70 @@ export async function seed({ quiet = false } = {}) {
    await db.insert(s.approvalActivity).values(names(['Assigned', 'Forward', 'Complete', 'Close']));
    await db.insert(s.processEvent).values(names(['Ticket Created', 'Ticket Forwarded', 'Ticket Closed']));
    await db.insert(s.processInfo).values(names(['Complaint Handling', 'Service Request']));
+
+   return {
+      audit,
+      sources,
+      sourceEntities,
+      manageEntities,
+      categories,
+      natures,
+      types,
+      severities,
+      custCategories,
+   };
+}
+
+export async function seed({ quiet = false } = {}) {
+   const [{ n } = { n: 0 }] = await db.select({ n: count() }).from(s.user);
+   if (n > 0) {
+      if (!quiet) console.log('ℹ️  Database already has users — skipping seed.');
+      return false;
+   }
+
+   const adminPassword = process.env.SEED_ADMIN_PASSWORD ?? 'admin12345';
+   const demoPassword = process.env.SEED_USER_PASSWORD ?? 'password123';
+
+   const adminId = await createUser({
+      name: 'System Admin',
+      username: 'admin',
+      email: 'admin@example.com',
+      password: adminPassword,
+      role: 'admin',
+      designation: 'Administrator',
+      department: 'IT',
+      employeeId: 'EMP-0001',
+   });
+   const agentId = await createUser({
+      name: 'Support Agent',
+      username: 'agent',
+      email: 'agent@example.com',
+      password: demoPassword,
+      designation: 'Support Engineer',
+      department: 'Customer Support',
+      employeeId: 'EMP-0002',
+   });
+   const nocId = await createUser({
+      name: 'NOC Engineer',
+      username: 'noc',
+      email: 'noc@example.com',
+      password: demoPassword,
+      designation: 'Network Engineer',
+      department: 'NOC',
+      employeeId: 'EMP-0003',
+   });
+
+   const {
+      audit,
+      sources,
+      sourceEntities,
+      manageEntities,
+      categories,
+      natures,
+      types,
+      severities,
+      custCategories,
+   } = await seedLookups(adminId);
 
    const [support, noc] = await db
       .insert(s.team)
