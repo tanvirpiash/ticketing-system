@@ -21,11 +21,11 @@ export default function RecentTicketsOfCustomer({ customerId }: { customerId: nu
    );
 
    return (
-      <div className='overflow-x-auto p-5 bg-white'>
+      <div className='overflow-x-auto rounded-xl border border-slate-200 bg-white p-5 shadow-sm'>
          <h2 className='pb-3 text-sm font-bold'>Tickets{data ? ` (${data.length})` : ''}</h2>
          <Table className='border-collapse'>
             <TableHeader>
-               <TableRow className='bg-[#fafafa] border border-[#fafafa] font-medium text-sm leading-[22px]'>
+               <TableRow className='bg-slate-50 border border-slate-50 font-medium text-sm leading-[22px]'>
                   <TableHead className={headClass}>SL #</TableHead>
                   <TableHead className={headClass}>Ref No.</TableHead>
                   <TableHead className={headClass}>Description</TableHead>
@@ -62,7 +62,7 @@ export default function RecentTicketsOfCustomer({ customerId }: { customerId: nu
                      <TableRow key={t.id} className='font-normal text-[13px] leading-5'>
                         <TableCell className={cellClass}>{index + 1}</TableCell>
                         <TableCell className={cn(cellClass, 'whitespace-nowrap')}>
-                           <Link href={ticketUrl(t)} className='font-medium text-[#0070D6] hover:underline'>
+                           <Link href={ticketUrl(t)} className='font-medium text-blue-600 hover:underline'>
                               {t.refNo}
                            </Link>
                         </TableCell>

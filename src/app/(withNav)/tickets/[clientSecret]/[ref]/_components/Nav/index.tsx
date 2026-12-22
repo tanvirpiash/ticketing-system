@@ -26,14 +26,14 @@ export default function Nav() {
    const active = tabs.find((t) => t.tab === last)?.tab;
 
    return (
-      <aside className='flex items-center justify-between px-5 py-2 bg-white border-b border-[#F1F5F7]'>
+      <aside className='flex items-center justify-between px-5 py-2 bg-white'>
          <menu className='flex items-center justify-start gap-2'>
             {tabs.map(({ tab, label }) => (
                <li key={label}>
                   <Link
                      className={cn(
                         'p-2 border-2 border-transparent text-sm font-medium leading-[22px]',
-                        active === tab && 'border-b-[#034ea1] text-[#034ea1]',
+                        active === tab && 'border-b-blue-700 text-blue-700',
                      )}
                      href={ticketUrl(ticket, tab)}
                      aria-current={active === tab ? 'page' : undefined}

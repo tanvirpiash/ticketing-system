@@ -104,7 +104,7 @@ export function CustomerServicesSheet({ customer, open, onOpenChange }: Props) {
    return (
       <Sheet open={open} onOpenChange={(next) => onOpenChange(next)}>
          <SheetContent className='flex w-full flex-col gap-0 overflow-y-auto p-0 sm:max-w-[820px]'>
-            <SheetTitle className='sticky top-0 z-10 bg-[#E6F1FA] px-8 py-5 font-semibold'>
+            <SheetTitle className='sticky top-0 z-10 bg-blue-50 px-8 py-5 font-semibold'>
                Services: {customer.name}
             </SheetTitle>
             <SheetDescription className='px-8 pt-3'>

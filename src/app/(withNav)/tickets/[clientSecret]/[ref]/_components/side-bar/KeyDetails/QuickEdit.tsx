@@ -56,7 +56,7 @@ export default function QuickEdit({ ticket, field, label, options, children }: Q
             >
                <PopoverTrigger
                   aria-label={`Edit ${label}`}
-                  className='rounded p-1 text-[#000AFFD9] hover:bg-slate-100'
+                  className='rounded p-1 text-blue-600 hover:bg-slate-100'
                >
                   <SquarePen size={14} />
                </PopoverTrigger>
@@ -87,7 +87,7 @@ export default function QuickEdit({ ticket, field, label, options, children }: Q
                         <Button
                            type='submit'
                            size='sm'
-                           className='bg-[#0077cc] text-[13px] text-white hover:bg-[#0077cc]/90'
+                           className='bg-blue-600 text-[13px] text-white hover:bg-blue-600/90'
                            disabled={update.isPending || value === current}
                         >
                            {update.isPending ? 'Saving…' : 'Update'}

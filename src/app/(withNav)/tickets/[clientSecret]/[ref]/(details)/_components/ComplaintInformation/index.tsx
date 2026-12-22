@@ -73,8 +73,8 @@ export default function ComplaintInformation({ form, ticket, disabled }: Props) 
    ) => <LookupField form={form} name={name} label={label} options={options} disabled={disabled} />;
 
    return (
-      <fieldset className='border border-[#ecebeb] flex flex-col w-full'>
-         <h2 className='text-sm font-bold leading-5 border-b border-[#ecebeb] bg-[#f9f9f9] py-3 px-5 flex items-center justify-between'>
+      <fieldset className='border border-slate-200 flex flex-col w-full'>
+         <h2 className='text-sm font-bold leading-5 border-b border-slate-200 bg-slate-50 py-3 px-5 flex items-center justify-between'>
             Complaint Information
          </h2>
          <div className='pt-5 px-5 pb-9 bg-white border-b border-border-color flex flex-col gap-4'>
@@ -109,7 +109,7 @@ export default function ComplaintInformation({ form, ticket, disabled }: Props) 
                                        <Button
                                           variant='outline'
                                           className={cn(
-                                             'h-10 flex-1 justify-start gap-2 bg-[#fbfcfd] text-xs font-medium',
+                                             'h-10 flex-1 justify-start gap-2 bg-slate-50 text-xs font-medium',
                                              !field.value && 'text-slate-500',
                                           )}
                                        />

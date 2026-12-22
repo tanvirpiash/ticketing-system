@@ -54,7 +54,7 @@ export function Details() {
             </div>
          </div>
          <div className='flex flex-col gap-3'>
-            <h3 className='text-xs leading-4 font-normal text-[#69707D]'>Notification</h3>
+            <h3 className='text-xs leading-4 font-normal text-slate-500'>Notification</h3>
             {checkboxes.map(({ name, label }) => (
                <FormField
                   key={name}
@@ -66,7 +66,7 @@ export function Details() {
                            <Checkbox
                               checked={field.value}
                               onCheckedChange={(checked) => field.onChange(checked)}
-                              className='data-checked:bg-[#51b541]'
+                              className='data-checked:bg-emerald-600'
                            />
                         </FormControl>
                         <FormLabel className='text-xs font-medium'>{label}</FormLabel>

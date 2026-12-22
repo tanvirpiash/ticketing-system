@@ -13,7 +13,7 @@ export default function CreateTicket() {
                router.push(`/create-ticket?${params.toString()}`);
             }}
          />
-         <p className='text-xs text-[#878A99]'>Pick a customer to open a new ticket for them.</p>
+         <p className='text-xs text-slate-500'>Pick a customer to open a new ticket for them.</p>
       </div>
    );
 }

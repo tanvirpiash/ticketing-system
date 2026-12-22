@@ -80,7 +80,7 @@ export function ResourceFormSheet<TValues extends FieldValues>(props: ResourceFo
    return (
       <Sheet open={open} onOpenChange={(next) => onOpenChange(next)}>
          <SheetContent className='flex w-full flex-col gap-0 p-0 sm:max-w-[658px]'>
-            <SheetTitle className='sticky top-0 bg-[#E6F1FA] px-8 py-5 font-semibold'>{title}</SheetTitle>
+            <SheetTitle className='sticky top-0 bg-blue-50 px-8 py-5 font-semibold'>{title}</SheetTitle>
             {description ? <SheetDescription className='px-8 pt-3'>{description}</SheetDescription> : null}
             {/* Remount per open so the form starts from fresh values. */}
             {open ? <ResourceForm {...props} /> : null}
@@ -126,7 +126,7 @@ function ResourceForm<TValues extends FieldValues>({
                   <FieldRenderer key={field.name} field={field} control={form.control} />
                ))}
             </fieldset>
-            <div className='sticky bottom-0 mt-auto flex items-center justify-end gap-4 bg-[#E6F1FA] px-9 py-5'>
+            <div className='sticky bottom-0 mt-auto flex items-center justify-end gap-4 bg-blue-50 px-9 py-5'>
                <Button variant='secondary' disabled={pending} onClick={() => onOpenChange(false)}>
                   Cancel
                </Button>

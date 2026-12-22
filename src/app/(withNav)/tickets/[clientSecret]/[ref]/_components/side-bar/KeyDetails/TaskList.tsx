@@ -18,13 +18,13 @@ export default function TaskList() {
    const taskTab = ticketUrl(ticket, 'task');
 
    return (
-      <section className='@container bg-white border-y border-[#f0f2f5]'>
-         <h2 className='flex items-center justify-between pl-3 pr-4 py-4 text-xs font-medium leading-[18px] text-[#949494]'>
+      <section className='@container bg-white border-y border-slate-50'>
+         <h2 className='flex items-center justify-between pl-3 pr-4 py-4 text-xs font-medium leading-[18px] text-slate-400'>
             Task List
             {ticket.status === 'open' ? (
                <Link
                   href={`${taskTab}?isModalOpen=true`}
-                  className='text-[#0009FF] border border-[#0009FF] rounded px-2 py-1'
+                  className='text-blue-600 border border-blue-600 rounded px-2 py-1'
                >
                   Add
                </Link>
@@ -32,9 +32,9 @@ export default function TaskList() {
          </h2>
          <div className='px-3 pb-5 flex flex-col gap-2 max-h-[160px] overflow-y-auto'>
             {isPending ? (
-               <p className='text-xs text-[#9BA5CA]'>Loading…</p>
+               <p className='text-xs text-slate-400'>Loading…</p>
             ) : !data?.length ? (
-               <p className='text-xs text-[#9BA5CA]'>No tasks yet.</p>
+               <p className='text-xs text-slate-400'>No tasks yet.</p>
             ) : (
                data.map((task) => (
                   <div key={task.id} className='flex flex-col gap-1'>
@@ -43,7 +43,7 @@ export default function TaskList() {
                         <Tooltip>
                            <TooltipTrigger
                               render={<Link href={taskTab} />}
-                              className='text-[#000AFFD9] w-[150px] truncate'
+                              className='text-blue-600 w-[150px] truncate'
                            >
                               {task.description}
                            </TooltipTrigger>
@@ -53,12 +53,12 @@ export default function TaskList() {
                               </p>
                            </TooltipContent>
                         </Tooltip>
-                        <span className='ml-auto text-[#050918] font-medium whitespace-nowrap'>
+                        <span className='ml-auto text-slate-900 font-medium whitespace-nowrap'>
                            {formatDateTime(task.createdAt)}
                         </span>
                      </h3>
                      <p className='text-xs font-normal leading-[18px] flex items-center justify-start px-[26px] gap-3'>
-                        <span className='text-[#9BA5CA] truncate'>{task.assigneeName ?? '—'}</span>
+                        <span className='text-slate-400 truncate'>{task.assigneeName ?? '—'}</span>
                         <Badge
                            variant='outline'
                            className={cn(

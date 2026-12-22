@@ -18,7 +18,7 @@ const MENU_ITEMS = [
 export default function MenuItems() {
    const pathname = usePathname();
    return (
-      <div className='z-10 bg-white max-md:sticky max-md:top-0 max-md:overflow-auto'>
+      <div className='z-10 self-start overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm max-md:sticky max-md:top-0 max-md:overflow-auto'>
          <ul className='sticky top-0 flex w-auto flex-col p-0 max-md:w-full max-md:flex-row max-md:flex-nowrap'>
             {MENU_ITEMS.map((item) => {
                const active = item.exact ? pathname === item.href : pathname.startsWith(item.href);

@@ -20,34 +20,34 @@
    --breakpoint-xs: 360px;
 
    /* common */
-   --color-primary: #034ea1;
-   --color-secondary: #2f384b;
-   --color-dom-bg: #f0f2f5;
+   --color-primary: #2563eb;
+   --color-secondary: #334155;
+   --color-dom-bg: #f8fafc;
    --color-section-bg: #ffffff;
-   --color-border-color: #f1f4fa;
+   --color-border-color: #e2e8f0;
    /* nav */
    --color-nav-icon-color: #ffffff;
    /* menu */
-   --color-active-menu-item-bg: #f5f6fa;
-   --color-active-menu-item-color: #006fff;
-   --color-menu-item-color: #344058;
-   --color-menu-item-bg: #f1f4fa;
+   --color-active-menu-item-bg: #eff6ff;
+   --color-active-menu-item-color: #1d4ed8;
+   --color-menu-item-color: #475569;
+   --color-menu-item-bg: #f1f5f9;
    /* anchor */
-   --color-link-text: #006fff;
+   --color-link-text: #2563eb;
    /* form */
-   --color-label: #8f8f8f;
-   --color-placeholder: #7f7f7f;
-   --color-input-text: #000000;
-   --color-input-disabled: #dcdcdc;
+   --color-label: #64748b;
+   --color-placeholder: #94a3b8;
+   --color-input-text: #0f172a;
+   --color-input-disabled: #f1f5f9;
    /* data table */
-   --color-header-bg: #fafafa;
-   --color-action-icon-color: #abb8ce;
+   --color-header-bg: #f8fafc;
+   --color-action-icon-color: #94a3b8;
 
-   --shadow-bottom: 0px 1px 14px 1px rgba(0, 0, 0, 0.05);
+   --shadow-bottom: 0 1px 2px 0 rgb(15 23 42 / 0.04), 0 1px 3px 0 rgb(15 23 42 / 0.06);
    --shadow-bottom-light: 0px -1px 0px 0px #f0f0f0 inset;
    --shadow-top: 0px -9px 14px 1px rgba(0, 0, 0, 0.05);
 
-   --radius-alter: 2px;
+   --radius-alter: 0.5rem;
 }
 
 /*
@@ -70,15 +70,19 @@
 }
 
 ::-webkit-scrollbar {
-   width: 5px;
-   height: 5px;
+   width: 8px;
+   height: 8px;
 }
 
 ::-webkit-scrollbar-thumb {
-   background: #888;
-   border-radius: 5px;
+   background: #cbd5e1;
+   border: 2px solid transparent;
+   border-radius: 9999px;
+   background-clip: padding-box;
 }
-
+::-webkit-scrollbar-thumb:hover {
+   background-color: #94a3b8;
+}
 ::-webkit-scrollbar-track {
-   background: #f1f1f1;
+   background: transparent;
 }

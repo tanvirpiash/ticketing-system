@@ -29,7 +29,7 @@ export function Description() {
          />
          <span
             className={cn(
-               'text-[10px] font-normal text-[#65676F]',
+               'text-[10px] font-normal text-slate-500',
                length > DESCRIPTION_MAX && 'font-semibold text-red-600',
             )}
          >

@@ -42,7 +42,7 @@ export default function FindTicket() {
    return (
       <div className='flex flex-col gap-4'>
          <form onSubmit={(e) => void handleSubmit(e)} className='flex flex-col gap-1' noValidate>
-            <label htmlFor='find-ticket-ref' className='text-xs font-medium text-[#878A99]'>
+            <label htmlFor='find-ticket-ref' className='text-xs font-medium text-slate-500'>
                Ticket reference
             </label>
             <div className='flex gap-2'>
@@ -66,7 +66,7 @@ export default function FindTicket() {
             {error && <p className='text-xs text-red-500'>{error}</p>}
          </form>
          <div className='flex flex-col gap-1'>
-            <span className='text-xs font-medium text-[#878A99]'>Or view a customer&apos;s tickets</span>
+            <span className='text-xs font-medium text-slate-500'>Or view a customer&apos;s tickets</span>
             <CustomerSearch ariaLabel='Find customer tickets' onSelect={(c) => router.push(customerUrl(c))} />
          </div>
       </div>

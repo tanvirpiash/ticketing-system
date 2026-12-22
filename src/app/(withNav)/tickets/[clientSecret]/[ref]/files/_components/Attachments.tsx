@@ -26,7 +26,7 @@ type Attachment = RouterOutputs['attachment']['listByTicket'][number];
 
 const headClass = 'relative text-black whitespace-nowrap';
 const cellClass = 'border border-border-color';
-const iconButton = 'p-[5.5px] rounded-[4px] border border-[#bbbbbb] hover:bg-slate-50';
+const iconButton = 'p-[5.5px] rounded-[4px] border border-slate-300 hover:bg-slate-50';
 
 export default function Attachments() {
    const trpc = useTRPC();
@@ -38,15 +38,15 @@ export default function Attachments() {
    const [toDelete, setToDelete] = useState<Attachment | null>(null);
 
    return (
-      <fieldset className='@container border border-[#ecebeb] flex flex-col w-full'>
-         <h2 className='text-sm font-bold leading-5 border-b border-[#ecebeb] bg-[#f9f9f9] py-3 px-5 flex items-center justify-between z-50'>
+      <fieldset className='@container border border-slate-200 flex flex-col w-full'>
+         <h2 className='text-sm font-bold leading-5 border-b border-slate-200 bg-slate-50 py-3 px-5 flex items-center justify-between z-50'>
             Attachments
             <UploadAttachment ticketId={ticket.id} />
          </h2>
          <div className='overflow-x-auto p-5 bg-white'>
             <Table className='border-collapse table-auto'>
                <TableHeader>
-                  <TableRow className='bg-[#fafafa] border border-[#fafafa] font-medium text-sm leading-[22px]'>
+                  <TableRow className='bg-slate-50 border border-slate-50 font-medium text-sm leading-[22px]'>
                      <TableHead className={`${headClass} w-[6%]`}>SL #</TableHead>
                      <TableHead className={headClass}>File Name</TableHead>
                      <TableHead className={headClass}>Size</TableHead>

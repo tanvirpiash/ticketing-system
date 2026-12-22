@@ -21,15 +21,15 @@ export default function TaskList() {
    const { data, isPending, error } = useQuery(trpc.task.listByTicket.queryOptions({ ticketId: ticket.id }));
 
    return (
-      <section className='@container border border-[#ecebeb] flex flex-col w-full'>
-         <h2 className='text-sm font-bold leading-5 border-b border-[#ecebeb] bg-[#f9f9f9] py-3 px-5 flex items-center justify-between z-50'>
+      <section className='@container border border-slate-200 flex flex-col w-full'>
+         <h2 className='text-sm font-bold leading-5 border-b border-slate-200 bg-slate-50 py-3 px-5 flex items-center justify-between z-50'>
             Task List
             <AddTask ticket={ticket} />
          </h2>
          <div className='overflow-x-auto p-5 bg-white'>
             <Table className='border-collapse'>
                <TableHeader>
-                  <TableRow className='bg-[#fafafa] border border-[#fafafa] font-medium text-sm leading-[22px]'>
+                  <TableRow className='bg-slate-50 border border-slate-50 font-medium text-sm leading-[22px]'>
                      <TableHead className={headClass}>SL #</TableHead>
                      <TableHead className={headClass}>Task Id</TableHead>
                      <TableHead className={headClass}>Description</TableHead>
@@ -75,7 +75,7 @@ export default function TaskList() {
                               <TableCell className={cn(cellClass, 'min-w-56 whitespace-pre-line')}>
                                  {task.description}
                                  {task.notes ? (
-                                    <span className='mt-1 block text-xs text-[#9BA5CA]'>{task.notes}</span>
+                                    <span className='mt-1 block text-xs text-slate-400'>{task.notes}</span>
                                  ) : null}
                               </TableCell>
                               <TableCell className={cellClass}>{task.assigneeName ?? '—'}</TableCell>

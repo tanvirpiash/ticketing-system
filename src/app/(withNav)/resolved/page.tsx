@@ -5,7 +5,7 @@ import { RESOLVED_TICKET_COLUMNS } from '@/components/tickets/ticket-columns';
 
 export default function ResolvedTicketsPage() {
    return (
-      <div className='bg-white p-5'>
+      <div className='rounded-xl border border-slate-200 bg-white shadow-sm p-5'>
          <Suspense>
             <TicketListView
                scope='resolvedByMe'

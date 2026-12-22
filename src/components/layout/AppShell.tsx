@@ -30,9 +30,9 @@ export type ShellUser = {
 
 function Brand({ className }: { className?: string }) {
    return (
-      <Link href='/' className={cn('flex items-center gap-2 font-semibold', className)}>
-         <Image src='/logo-white.svg' alt='' width={28} height={28} className='size-7' priority />
-         <span>Ticketing System</span>
+      <Link href='/' className={cn('flex items-center gap-2.5 font-semibold text-slate-900', className)}>
+         <Image src='/logo.svg' alt='' width={28} height={28} className='size-7' priority />
+         <span className='tracking-tight'>Ticketing System</span>
       </Link>
    );
 }
@@ -40,7 +40,7 @@ function Brand({ className }: { className?: string }) {
 function NavLinks({ isAdmin, onNavigate }: { isAdmin: boolean; onNavigate?: () => void }) {
    const pathname = usePathname();
    return (
-      <nav className='grid items-start gap-1 px-2 text-sm font-medium lg:px-4'>
+      <nav className='grid items-start gap-0.5 px-3 text-sm font-medium'>
          {NAV_ITEMS.filter((item) => !item.adminOnly || isAdmin).map((item) => {
             const active = isNavItemActive(item, pathname);
             const Icon = item.icon;
@@ -51,11 +51,13 @@ function NavLinks({ isAdmin, onNavigate }: { isAdmin: boolean; onNavigate?: () =
                   onClick={onNavigate}
                   aria-current={active ? 'page' : undefined}
                   className={cn(
-                     'flex items-center gap-3 rounded-lg px-3 py-2 transition-all hover:text-primary',
-                     active ? 'bg-menu-item-bg text-primary' : 'text-muted-foreground',
+                     'flex items-center gap-3 rounded-lg px-3 py-2 transition-colors',
+                     active
+                        ? 'bg-blue-50 text-blue-700'
+                        : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900',
                   )}
                >
-                  <Icon className='h-4 w-4' />
+                  <Icon className={cn('h-4 w-4', active ? 'text-blue-600' : 'text-slate-400')} />
                   {item.label}
                </Link>
             );
@@ -80,14 +82,15 @@ function UserMenu({ user }: { user: ShellUser }) {
    return (
       <DropdownMenu>
          <DropdownMenuTrigger
-            render={<Button variant='secondary' size='icon' className='rounded-full' />}
+            render={<Button variant='ghost' className='h-10 gap-2.5 rounded-full pl-1 pr-3' />}
             aria-label='Open user menu'
          >
-            <Avatar className='h-9 w-9'>
-               <AvatarFallback className='bg-white text-sm font-semibold text-primary'>
+            <Avatar className='h-8 w-8'>
+               <AvatarFallback className='bg-blue-600 text-xs font-semibold text-white'>
                   {initials(user.name)}
                </AvatarFallback>
             </Avatar>
+            <span className='hidden text-sm font-medium text-slate-700 sm:inline'>{user.name}</span>
          </DropdownMenuTrigger>
          <DropdownMenuContent align='end' className='min-w-56'>
             <DropdownMenuLabel>
@@ -114,10 +117,10 @@ export function AppShell({ user, children }: { user: ShellUser; children: React.
    const isAdmin = user.role === 'admin';
 
    return (
-      <div className='grid h-screen overflow-hidden md:grid-cols-[220px_1fr] lg:grid-cols-[280px_1fr]'>
-         <aside className='hidden bg-white md:block'>
-            <div className='flex h-full max-h-screen flex-col gap-2'>
-               <div className='flex h-14 items-center border-b bg-primary px-4 text-white lg:h-[60px] lg:px-6'>
+      <div className='grid h-screen overflow-hidden md:grid-cols-[220px_1fr] lg:grid-cols-[248px_1fr]'>
+         <aside className='hidden border-r border-slate-200 bg-white md:block'>
+            <div className='flex h-full max-h-screen flex-col gap-3'>
+               <div className='flex h-14 items-center px-6 lg:h-[60px]'>
                   <Brand />
                </div>
                <div className='flex-1 overflow-y-auto'>
@@ -125,8 +128,8 @@ export function AppShell({ user, children }: { user: ShellUser; children: React.
                </div>
             </div>
          </aside>
-         <div className='overflow-hidden md:max-w-[calc(100vw-220px)] lg:max-w-[calc(100vw-280px)]'>
-            <header className='flex h-14 items-center justify-between gap-4 border-b bg-primary px-4 md:justify-end lg:h-[60px] lg:px-6'>
+         <div className='overflow-hidden md:max-w-[calc(100vw-220px)] lg:max-w-[calc(100vw-248px)]'>
+            <header className='flex h-14 items-center justify-between gap-4 border-b border-slate-200 bg-white/80 px-4 backdrop-blur md:justify-end lg:h-[60px] lg:px-6'>
                <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
                   <SheetTrigger
                      render={<Button variant='outline' size='icon' className='shrink-0 md:hidden' />}
@@ -136,7 +139,7 @@ export function AppShell({ user, children }: { user: ShellUser; children: React.
                   </SheetTrigger>
                   <SheetContent side='left' className='flex flex-col gap-2 p-0'>
                      <SheetTitle className='sr-only'>Navigation</SheetTitle>
-                     <div className='flex h-14 items-center bg-primary px-4 text-white'>
+                     <div className='flex h-14 items-center border-b border-slate-200 px-6'>
                         <Brand />
                      </div>
                      <NavLinks isAdmin={isAdmin} onNavigate={() => setMobileOpen(false)} />
@@ -144,7 +147,7 @@ export function AppShell({ user, children }: { user: ShellUser; children: React.
                </Sheet>
                <UserMenu user={user} />
             </header>
-            <main className='mx-auto max-h-[calc(100vh-56px)] max-w-[1536px] overflow-y-auto p-4 lg:max-h-[calc(100vh-60px)]'>
+            <main className='mx-auto max-h-[calc(100vh-56px)] max-w-[1536px] overflow-y-auto p-4 lg:max-h-[calc(100vh-60px)] lg:p-6'>
                {children}
             </main>
          </div>

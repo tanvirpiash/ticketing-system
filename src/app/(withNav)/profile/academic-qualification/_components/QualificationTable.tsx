@@ -89,7 +89,7 @@ export default function QualificationTable() {
          ) : error ? (
             <p className='p-4 text-sm text-red-500'>Could not load qualifications: {error.message}</p>
          ) : data.length === 0 ? (
-            <p className='p-8 text-center text-sm text-[#878A99]'>
+            <p className='p-8 text-center text-sm text-slate-500'>
                No academic qualifications yet. Use <strong>Add</strong> to create one.
             </p>
          ) : (

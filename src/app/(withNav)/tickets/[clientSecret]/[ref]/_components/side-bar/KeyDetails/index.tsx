@@ -13,7 +13,7 @@ import QuickEdit from './QuickEdit';
 function Row({ label, children }: { label: string; children: ReactNode }) {
    return (
       <tr className='font-medium text-xs leading-6 border-b'>
-         <td className='w-1/2 text-[#949494] pl-[10px] py-[12px] align-top'>{label}</td>
+         <td className='w-1/2 text-slate-400 pl-[10px] py-[12px] align-top'>{label}</td>
          <td className='w-1/2 pr-[10px] py-[12px]'>{children}</td>
       </tr>
    );
@@ -68,7 +68,7 @@ export default function KeyDetails() {
                      <Row label='Closed'>
                         {formatDateTime(ticket.closedAt)}
                         {ticket.closedByName ? (
-                           <span className='block text-[#9BA5CA]'>by {ticket.closedByName}</span>
+                           <span className='block text-slate-400'>by {ticket.closedByName}</span>
                         ) : null}
                      </Row>
                      {ticket.closeReason ? <Row label='Close Reason'>{ticket.closeReason}</Row> : null}

@@ -75,7 +75,7 @@ export default function UploadAttachment({ ticketId }: { ticketId: number }) {
             render={
                <Button
                   variant='outline'
-                  className='h-auto text-xs font-medium py-1 px-2 border-2 border-[#005EC4] text-[#005EC4] rounded-md bg-white hover:bg-slate-100 hover:text-slate-900 hover:border-slate-900'
+                  className='h-auto text-xs font-medium py-1 px-2 border-2 border-blue-700 text-blue-700 rounded-md bg-white hover:bg-slate-100 hover:text-slate-900 hover:border-slate-900'
                />
             }
          >
@@ -110,7 +110,7 @@ export default function UploadAttachment({ ticketId }: { ticketId: number }) {
                }}
             >
                <div className='flex flex-col gap-2'>
-                  <Label htmlFor='fileDetails' className='font-normal text-xs leading-4 text-[#69707D]'>
+                  <Label htmlFor='fileDetails' className='font-normal text-xs leading-4 text-slate-500'>
                      Upload File
                   </Label>
                   <Input
@@ -125,14 +125,14 @@ export default function UploadAttachment({ ticketId }: { ticketId: number }) {
                      }}
                   />
                   {file && !fileError ? (
-                     <p className='text-xs text-[#69707D]'>
+                     <p className='text-xs text-slate-500'>
                         {file.name} · {formatBytes(file.size)}
                      </p>
                   ) : null}
                   {fileError ? <p className='text-xs text-red-600'>{fileError}</p> : null}
                </div>
                <div className='flex flex-col gap-2'>
-                  <Label htmlFor='fileNotes' className='font-normal text-xs leading-4 text-[#69707D]'>
+                  <Label htmlFor='fileNotes' className='font-normal text-xs leading-4 text-slate-500'>
                      File Description
                   </Label>
                   <Textarea

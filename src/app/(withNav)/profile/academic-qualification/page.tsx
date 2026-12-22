@@ -4,8 +4,8 @@ import QualificationTable from './_components/QualificationTable';
 
 export const metadata: Metadata = { title: 'Academic qualification' };
 
-export default function AcademicQualificationPage() {
-   void getQueryClient().prefetchQuery(trpc.profile.qualifications.queryOptions());
+export default async function AcademicQualificationPage() {
+   await getQueryClient().prefetchQuery(trpc.profile.qualifications.queryOptions());
    return (
       <HydrateClient>
          <QualificationTable />

@@ -9,7 +9,7 @@ import { customerUrl, ticketUrl } from '@/lib/ticket-url';
 import { useTRPC } from '@/trpc/react';
 
 const navLink =
-   'font-semibold text-xs leading-[18px] text-[#1241BA] p-1 border border-[#1241BA] flex items-center justify-center bg-[#f6f7fc]';
+   'font-semibold text-xs leading-[18px] text-blue-700 p-1 border border-blue-700 flex items-center justify-center bg-slate-50';
 
 export default function Header() {
    const trpc = useTRPC();
@@ -21,13 +21,13 @@ export default function Header() {
    const next = index >= 0 ? queue[index + 1] : undefined;
 
    return (
-      <div className='flex items-center justify-between px-5 py-2 border-b border-[#F1F5F7] bg-white'>
-         <p className='flex items-center justify-start gap-[5px] text-xs font-normal leading-[18px] text-[#666F82]'>
-            <Link href='/tickets' className='flex items-center justify-start gap-1 text-[#0070D6]'>
+      <div className='flex items-center justify-between px-5 py-2 border-b border-slate-100 bg-white'>
+         <p className='flex items-center justify-start gap-[5px] text-xs font-normal leading-[18px] text-slate-500'>
+            <Link href='/tickets' className='flex items-center justify-start gap-1 text-blue-600'>
                <ArrowLeft className='size-3.5' /> All Tickets
             </Link>
             /
-            <Link href={customerUrl(ticket)} className='text-[#0070D6]'>
+            <Link href={customerUrl(ticket)} className='text-blue-600'>
                {ticket.customerName}
             </Link>
             /<span className='font-semibold text-black'>{ticket.refNo}</span>
@@ -36,7 +36,7 @@ export default function Header() {
          {index >= 0 ? (
             <p className='flex items-center justify-start gap-3'>
                <List size={20} color='#1241BA' />
-               <span className='font-normal text-xs leading-[18px] text-[#667085]'>
+               <span className='font-normal text-xs leading-[18px] text-slate-500'>
                   Ticket {index + 1} of {queue.length}
                </span>
                <span className='flex items-center justify-center border-collapse'>

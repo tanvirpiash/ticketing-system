@@ -114,7 +114,7 @@ export function CreateTicketForm({ customer, defaultTeamId }: CreateTicketFormPr
                <Button
                   type='submit'
                   disabled={create.isPending}
-                  className='flex h-auto items-center justify-center gap-2 rounded-md bg-[#0077cc] px-4 py-3 text-sm leading-6 font-semibold text-white'
+                  className='flex h-auto items-center justify-center gap-2 rounded-md bg-blue-600 px-4 py-3 text-sm leading-6 font-semibold text-white'
                >
                   {create.isPending ? <Loader2Icon className='animate-spin' /> : <FilePlusIcon />}
                   Create
@@ -123,7 +123,7 @@ export function CreateTicketForm({ customer, defaultTeamId }: CreateTicketFormPr
                   variant='secondary'
                   nativeButton={false}
                   render={<Link href='/' />}
-                  className='h-auto rounded-md bg-[#DFE5EF] px-4 py-3 text-black'
+                  className='h-auto rounded-md bg-slate-200 px-4 py-3 text-black'
                >
                   Cancel
                </Button>

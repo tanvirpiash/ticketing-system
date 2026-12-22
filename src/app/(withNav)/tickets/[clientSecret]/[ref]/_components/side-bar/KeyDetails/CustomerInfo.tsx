@@ -18,9 +18,9 @@ export default function CustomerInfo() {
 
    return (
       <section className='@container py-4 px-3 bg-white'>
-         <h2 className='flex items-center justify-between pb-4 text-xs font-medium leading-[18px] text-[#949494]'>
+         <h2 className='flex items-center justify-between pb-4 text-xs font-medium leading-[18px] text-slate-400'>
             Customer Information
-            <Link href={customerUrl(ticket)} className='font-normal text-[#0009FF]'>
+            <Link href={customerUrl(ticket)} className='font-normal text-blue-600'>
                All tickets
             </Link>
          </h2>
@@ -35,7 +35,7 @@ export default function CustomerInfo() {
                   </td>
                   <td className='pb-2'>
                      {ticket.customerName} <br />
-                     <span className='text-[#9BA5CA]'>
+                     <span className='text-slate-400'>
                         ID - {ticket.clientCode}:{ticket.branchCode}
                      </span>
                   </td>

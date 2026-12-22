@@ -49,7 +49,7 @@ export default function UpdateForm() {
       <Form {...form}>
          <form onSubmit={form.handleSubmit(onSubmit)} className='flex flex-col'>
             {readOnly ? (
-               <p className='flex items-center gap-2 border-b border-[#ecebeb] bg-slate-50 px-5 py-3 text-xs text-[#666F82]'>
+               <p className='flex items-center gap-2 border-b border-slate-200 bg-slate-50 px-5 py-3 text-xs text-slate-500'>
                   <Lock className='size-3.5' />
                   Closed {formatDateTime(ticket.closedAt)}
                   {ticket.closedByName ? ` by ${ticket.closedByName}` : ''} — reopen the ticket to edit it.
@@ -58,7 +58,7 @@ export default function UpdateForm() {
             <ComplaintInformation form={form} ticket={ticket} disabled={readOnly} />
             <Description form={form} disabled={readOnly} />
             {readOnly ? null : (
-               <div className='sticky bottom-0 flex items-center justify-end gap-3 border-t border-[#ecebeb] bg-white px-5 py-3'>
+               <div className='sticky bottom-0 flex items-center justify-end gap-3 border-t border-slate-200 bg-white px-5 py-3'>
                   <Button
                      variant='outline'
                      disabled={!form.formState.isDirty || update.isPending}
@@ -68,7 +68,7 @@ export default function UpdateForm() {
                   </Button>
                   <Button
                      type='submit'
-                     className='bg-[#0077cc] text-white hover:bg-[#0077cc]/90'
+                     className='bg-blue-600 text-white hover:bg-blue-600/90'
                      disabled={!form.formState.isDirty || update.isPending}
                   >
                      {update.isPending ? 'Saving…' : 'Save Changes'}

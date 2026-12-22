@@ -144,7 +144,7 @@ function Combobox({
                aria-label={ariaLabel}
                onBlur={onBlur}
                className={cn(
-                  'flex h-10 w-full rounded-md border border-slate-200 bg-[#fbfcfd] py-2 pr-16 pl-3 text-sm ring-offset-white placeholder:text-xs placeholder:font-normal placeholder:text-slate-500 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-slate-950 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 aria-[invalid=true]:ring-2 aria-[invalid=true]:ring-red-500 aria-[invalid=true]:ring-offset-2',
+                  'flex h-10 w-full rounded-md border border-slate-200 bg-slate-50 py-2 pr-16 pl-3 text-sm ring-offset-white placeholder:text-xs placeholder:font-normal placeholder:text-slate-500 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-slate-950 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 aria-[invalid=true]:ring-2 aria-[invalid=true]:ring-red-500 aria-[invalid=true]:ring-offset-2',
                )}
             />
             <div className='absolute inset-y-0 right-1 flex items-center text-slate-500'>

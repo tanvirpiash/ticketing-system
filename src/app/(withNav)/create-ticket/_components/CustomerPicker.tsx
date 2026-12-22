@@ -34,7 +34,7 @@ export function CustomerPicker({ onPick }: CustomerPickerProps) {
    );
 
    return (
-      <section className='mx-auto flex w-full max-w-xl flex-col gap-3 border border-[#ecebeb] bg-white p-8'>
+      <section className='mx-auto flex w-full max-w-xl flex-col gap-3 border border-slate-200 bg-white p-8'>
          <h2 className='text-base font-semibold'>Select a customer</h2>
          <p className='text-sm text-slate-500'>
             Search by client code, branch code, name or phone number to start a new ticket.

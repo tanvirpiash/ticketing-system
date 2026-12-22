@@ -12,7 +12,7 @@ export function ServiceInformation({ services }: { services: CustomerDetails['se
       <Section title='Service Information' bodyClassName='overflow-x-auto'>
          <Table className='border-collapse'>
             <TableHeader>
-               <TableRow className='border border-[#fafafa] bg-[#fafafa] text-sm leading-[22px] font-medium'>
+               <TableRow className='border border-slate-50 bg-slate-50 text-sm leading-[22px] font-medium'>
                   {headers.map((header, index) => (
                      <TableHead key={header} className='relative whitespace-nowrap text-black'>
                         {header}

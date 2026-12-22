@@ -132,7 +132,7 @@ function QualificationForm({ qualification, onDone }: { qualification?: Qualific
                   name='degree'
                   render={({ field }) => (
                      <FormItem>
-                        <FormLabel className='text-[#69707D]'>Name of Degree *</FormLabel>
+                        <FormLabel className='text-slate-500'>Name of Degree *</FormLabel>
                         <FormControl>
                            <SelectOrOther
                               value={field.value}
@@ -152,7 +152,7 @@ function QualificationForm({ qualification, onDone }: { qualification?: Qualific
                   name='institution'
                   render={({ field }) => (
                      <FormItem>
-                        <FormLabel className='text-[#69707D]'>Name of the Institution *</FormLabel>
+                        <FormLabel className='text-slate-500'>Name of the Institution *</FormLabel>
                         <FormControl>
                            <Input {...field} placeholder='Name of the Institution' />
                         </FormControl>
@@ -165,7 +165,7 @@ function QualificationForm({ qualification, onDone }: { qualification?: Qualific
                   name='boardOrUniversity'
                   render={({ field }) => (
                      <FormItem>
-                        <FormLabel className='text-[#69707D]'>Board / University</FormLabel>
+                        <FormLabel className='text-slate-500'>Board / University</FormLabel>
                         <FormControl>
                            <SelectOrOther
                               value={field.value}
@@ -185,7 +185,7 @@ function QualificationForm({ qualification, onDone }: { qualification?: Qualific
                   name='majorIn'
                   render={({ field }) => (
                      <FormItem>
-                        <FormLabel className='text-[#69707D]'>Major in / Group</FormLabel>
+                        <FormLabel className='text-slate-500'>Major in / Group</FormLabel>
                         <FormControl>
                            <SelectOrOther
                               value={field.value}
@@ -205,7 +205,7 @@ function QualificationForm({ qualification, onDone }: { qualification?: Qualific
                   name='grade'
                   render={({ field }) => (
                      <FormItem>
-                        <FormLabel className='text-[#69707D]'>Result Grade / Division</FormLabel>
+                        <FormLabel className='text-slate-500'>Result Grade / Division</FormLabel>
                         <SimpleSelect items={GRADE_OPTIONS} value={field.value} onChange={field.onChange}>
                            <FormControl>
                               <SelectTrigger onBlur={field.onBlur}>
@@ -222,7 +222,7 @@ function QualificationForm({ qualification, onDone }: { qualification?: Qualific
                   name='cgpa'
                   render={({ field }) => (
                      <FormItem>
-                        <FormLabel className='text-[#69707D]'>CGPA / GPA</FormLabel>
+                        <FormLabel className='text-slate-500'>CGPA / GPA</FormLabel>
                         <FormControl>
                            <Input
                               {...field}
@@ -243,7 +243,7 @@ function QualificationForm({ qualification, onDone }: { qualification?: Qualific
                   name='passingYear'
                   render={({ field }) => (
                      <FormItem>
-                        <FormLabel className='text-[#69707D]'>Passing Year</FormLabel>
+                        <FormLabel className='text-slate-500'>Passing Year</FormLabel>
                         <SimpleSelect items={YEAR_OPTIONS} value={field.value} onChange={field.onChange}>
                            <FormControl>
                               <SelectTrigger onBlur={field.onBlur}>
@@ -260,7 +260,7 @@ function QualificationForm({ qualification, onDone }: { qualification?: Qualific
                   name='courseDurationYears'
                   render={({ field }) => (
                      <FormItem>
-                        <FormLabel className='text-[#69707D]'>Course Duration</FormLabel>
+                        <FormLabel className='text-slate-500'>Course Duration</FormLabel>
                         <SimpleSelect items={DURATION_OPTIONS} value={field.value} onChange={field.onChange}>
                            <FormControl>
                               <SelectTrigger onBlur={field.onBlur}>
@@ -277,7 +277,7 @@ function QualificationForm({ qualification, onDone }: { qualification?: Qualific
                   name='achievement'
                   render={({ field }) => (
                      <FormItem className='sm:col-span-2'>
-                        <FormLabel className='text-[#69707D]'>Achievement</FormLabel>
+                        <FormLabel className='text-slate-500'>Achievement</FormLabel>
                         <FormControl>
                            <Input {...field} placeholder='Awards, distinctions, scholarships…' />
                         </FormControl>
@@ -287,7 +287,7 @@ function QualificationForm({ qualification, onDone }: { qualification?: Qualific
                />
             </div>
          </form>
-         <div className='flex items-center justify-end gap-4 bg-[#E6F1FA] px-9 py-5'>
+         <div className='flex items-center justify-end gap-4 bg-blue-50 px-9 py-5'>
             <Button
                type='submit'
                form='qualification-form'
@@ -297,7 +297,7 @@ function QualificationForm({ qualification, onDone }: { qualification?: Qualific
                <Save className='h-4 w-4' />
                {pending ? 'Saving…' : 'Submit'}
             </Button>
-            <SheetClose render={<Button variant='secondary' className='h-auto bg-[#dfe5ef] px-6 py-3' />}>
+            <SheetClose render={<Button variant='secondary' className='h-auto bg-slate-200 px-6 py-3' />}>
                Cancel
             </SheetClose>
          </div>
@@ -316,7 +316,7 @@ export function QualificationFormSheet({ open, onOpenChange, qualification }: Sh
    return (
       <Sheet open={open} onOpenChange={onOpenChange}>
          <SheetContent className='flex w-[658px] max-w-full flex-col gap-0' showCloseButton>
-            <div className='bg-[#E6F1FA] px-8 py-5'>
+            <div className='bg-blue-50 px-8 py-5'>
                <SheetTitle className='font-bold'>
                   {qualification ? 'Update Academic Qualification' : 'Add Academic Qualification'}
                </SheetTitle>

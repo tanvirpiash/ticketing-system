@@ -71,7 +71,7 @@ export function ComplaintInformation() {
                                           <Button
                                              variant='outline'
                                              className={cn(
-                                                'flex min-w-[240px] flex-1 items-center justify-start gap-2 bg-[#fbfcfd] px-3 text-xs leading-5 font-medium',
+                                                'flex min-w-[240px] flex-1 items-center justify-start gap-2 bg-slate-50 px-3 text-xs leading-5 font-medium',
                                                 !field.value && 'text-muted-foreground',
                                              )}
                                           />

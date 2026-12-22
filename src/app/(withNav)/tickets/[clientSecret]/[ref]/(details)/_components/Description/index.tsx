@@ -11,7 +11,7 @@ type Props = { form: UseFormReturn<TicketFormValues>; disabled: boolean };
 export default function Description({ form, disabled }: Props) {
    return (
       <fieldset className='@container border-collapse border flex flex-col'>
-         <h2 className='text-sm font-bold leading-5 border-b border-[#ecebeb] bg-[#f9f9f9] py-3 px-5 flex items-center justify-between'>
+         <h2 className='text-sm font-bold leading-5 border-b border-slate-200 bg-slate-50 py-3 px-5 flex items-center justify-between'>
             Description
          </h2>
          <div className='p-5 bg-white flex flex-col gap-4 w-[calc(90%+20px)]'>

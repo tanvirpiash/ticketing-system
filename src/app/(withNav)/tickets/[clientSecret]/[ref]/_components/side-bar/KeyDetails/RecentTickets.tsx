@@ -20,18 +20,18 @@ export default function RecentTickets() {
    const others = (data ?? []).filter((t) => t.id !== ticket.id).slice(0, 5);
 
    return (
-      <section className='@container bg-white border-y border-[#f0f2f5]'>
-         <h2 className='flex items-center justify-between pl-3 pr-4 py-4 text-xs font-medium leading-[18px] text-[#949494]'>
+      <section className='@container bg-white border-y border-slate-50'>
+         <h2 className='flex items-center justify-between pl-3 pr-4 py-4 text-xs font-medium leading-[18px] text-slate-400'>
             Recent Tickets
-            <Link href={customerUrl(ticket)} className='font-normal text-[#0009FF]'>
+            <Link href={customerUrl(ticket)} className='font-normal text-blue-600'>
                View All
             </Link>
          </h2>
          <div className='px-3 pb-5 flex flex-col gap-2 max-h-[160px] overflow-y-auto'>
             {isPending ? (
-               <p className='text-xs text-[#9BA5CA]'>Loading…</p>
+               <p className='text-xs text-slate-400'>Loading…</p>
             ) : others.length === 0 ? (
-               <p className='text-xs text-[#9BA5CA]'>No other tickets from this customer.</p>
+               <p className='text-xs text-slate-400'>No other tickets from this customer.</p>
             ) : (
                others.map((t) => (
                   <div key={t.id} className='flex flex-col gap-1'>
@@ -40,7 +40,7 @@ export default function RecentTickets() {
                         <Tooltip>
                            <TooltipTrigger
                               render={<Link href={ticketUrl(t)} />}
-                              className='text-[#000AFFD9] w-[150px] truncate'
+                              className='text-blue-600 w-[150px] truncate'
                            >
                               {t.refNo} · {t.description}
                            </TooltipTrigger>
@@ -48,12 +48,12 @@ export default function RecentTickets() {
                               <p className='text-xs font-normal leading-[18px] max-w-xs'>{t.description}</p>
                            </TooltipContent>
                         </Tooltip>
-                        <span className='ml-auto text-[#050918] font-medium whitespace-nowrap'>
+                        <span className='ml-auto text-slate-900 font-medium whitespace-nowrap'>
                            {formatDateTime(t.createdAt)}
                         </span>
                      </h3>
                      <p className='text-xs font-normal leading-[18px] flex items-center justify-start px-[26px] gap-3'>
-                        <span className='text-[#9BA5CA]'>Status:</span>
+                        <span className='text-slate-400'>Status:</span>
                         <StatusBadge status={t.status} className='rounded-full py-0' />
                      </p>
                   </div>

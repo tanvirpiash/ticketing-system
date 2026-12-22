@@ -33,14 +33,14 @@ export default function CreateNote() {
    return (
       <section className='bg-white @container'>
          <form
-            className='border border-[#ecebeb] border-b-4 border-b-[#0070d6]'
+            className='border border-slate-200 border-b-4 border-b-blue-600'
             onSubmit={(e) => {
                e.preventDefault();
                if (!body.trim()) return;
                addNote.mutate({ ticketId: ticket.id, body, isPrivate });
             }}
          >
-            <fieldset className='border-b border-[#eaecf0] pl-[13px] pt-4 pr-4 pb-6'>
+            <fieldset className='border-b border-slate-200 pl-[13px] pt-4 pr-4 pb-6'>
                <Label htmlFor='note-body' className='sr-only'>
                   Note
                </Label>
@@ -65,7 +65,7 @@ export default function CreateNote() {
                <Button
                   type='submit'
                   variant='outline'
-                  className='border-[#0070d6] text-sm font-bold text-[#0070d6]'
+                  className='border-blue-600 text-sm font-bold text-blue-600'
                   disabled={addNote.isPending || !body.trim()}
                >
                   {addNote.isPending ? 'Sending…' : 'Submit'}

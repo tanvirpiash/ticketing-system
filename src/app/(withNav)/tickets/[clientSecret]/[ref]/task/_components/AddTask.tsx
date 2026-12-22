@@ -24,7 +24,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { useTRPC } from '@/trpc/react';
 
 const taskButtonClass =
-   'h-auto text-xs font-medium py-1 px-2 border-2 border-[#005EC4] text-[#005EC4] rounded-md bg-white hover:bg-slate-100 hover:text-slate-900 hover:border-slate-900';
+   'h-auto text-xs font-medium py-1 px-2 border-2 border-blue-700 text-blue-700 rounded-md bg-white hover:bg-slate-100 hover:text-slate-900 hover:border-slate-900';
 
 const empty = { assigneeId: '', description: '', estimatedHours: '', notes: '' };
 

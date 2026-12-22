@@ -46,7 +46,7 @@ const menuItems: MenuItem[] = [
 export default function MenuItems() {
    const pathname = usePathname();
    return (
-      <div className='z-10 overflow-hidden rounded-md bg-white xs:max-md:sticky xs:max-md:top-0 xs:max-md:overflow-auto'>
+      <div className='z-10 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm xs:max-md:sticky xs:max-md:top-0 xs:max-md:overflow-auto'>
          <ul className='@container sticky top-0 flex w-auto flex-col p-0 xs:max-md:w-full xs:max-md:flex-row xs:max-md:flex-nowrap'>
             {menuItems.map(({ url, text, icon: Icon }) => {
                const active = pathname === url || pathname.startsWith(`${url}/`);

@@ -13,7 +13,7 @@ const orNA = (value: string | null | undefined) => value || 'N/A';
 
 function InfoLine({ icon, children }: { icon: React.ReactNode; children: React.ReactNode }) {
    return (
-      <p className='flex items-center justify-start gap-2 self-start px-6 text-[13px] leading-5 font-medium [&>svg]:size-[18px] [&>svg]:shrink-0 [&>svg]:text-[#636AFF]'>
+      <p className='flex items-center justify-start gap-2 self-start px-6 text-[13px] leading-5 font-medium [&>svg]:size-[18px] [&>svg]:shrink-0 [&>svg]:text-blue-500'>
          {icon}
          <span className='break-all'>{children}</span>
       </p>
@@ -52,7 +52,7 @@ export function CustomerInformation({ customer, isLoading }: CustomerInformation
       <aside className='sticky top-8 right-0 w-full bg-white'>
          <div className='border-b border-border-color py-5'>
             <div className='relative mb-2 flex w-full flex-col items-center'>
-               <div className='absolute -top-1/2 h-20 w-full bg-[#A6B1C1]' />
+               <div className='absolute -top-1/2 h-20 w-full bg-slate-400' />
                <div className='z-10 flex aspect-square w-16 items-center justify-center overflow-clip rounded-full border-8 border-slate-400 bg-slate-500 outline-4 outline-white'>
                   <span className='text-2xl font-extrabold text-white'>{initials(customer.name)}</span>
                </div>
@@ -65,7 +65,7 @@ export function CustomerInformation({ customer, isLoading }: CustomerInformation
                >
                   {customer.name}
                </Link>
-               <p className='text-xs leading-6 font-medium text-[#9BA5CA]'>
+               <p className='text-xs leading-6 font-medium text-slate-400'>
                   ID - {customer.clientCode}:{customer.branchCode}
                </p>
             </div>
@@ -84,7 +84,7 @@ export function CustomerInformation({ customer, isLoading }: CustomerInformation
                <TableBody>
                   {branchInfo.map(([label, value]) => (
                      <TableRow key={label} className='border-b-8 border-transparent'>
-                        <TableCell className='p-0 text-xs leading-5 font-medium text-[#949494]'>
+                        <TableCell className='p-0 text-xs leading-5 font-medium text-slate-400'>
                            {label}
                         </TableCell>
                         <TableCell className='p-0 px-1'>:</TableCell>

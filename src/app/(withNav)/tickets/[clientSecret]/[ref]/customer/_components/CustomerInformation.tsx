@@ -15,13 +15,13 @@ const cellClass = 'border border-border-color';
 function Field({ id, label, value }: { id: string; label: string; value: string | null | undefined }) {
    return (
       <div className='w-[45%] flex flex-col gap-1'>
-         <Label htmlFor={id} className='text-xs font-normal text-[#69707D]'>
+         <Label htmlFor={id} className='text-xs font-normal text-slate-500'>
             {label}
          </Label>
          <Input
             id={id}
             readOnly
-            className='text-xs font-medium leading-6 text-[#343741] bg-[#fbfcfd]'
+            className='text-xs font-medium leading-6 text-slate-800 bg-slate-50'
             value={value ?? ''}
             placeholder='—'
          />
@@ -48,8 +48,8 @@ export default function CustomerInformation() {
 
    return (
       <>
-         <fieldset className='@container border border-[#ecebeb] flex flex-col w-full'>
-            <h2 className='text-sm font-bold leading-5 border-b border-[#ecebeb] bg-[#f9f9f9] py-3 px-5 flex items-center justify-between'>
+         <fieldset className='@container border border-slate-200 flex flex-col w-full'>
+            <h2 className='text-sm font-bold leading-5 border-b border-slate-200 bg-slate-50 py-3 px-5 flex items-center justify-between'>
                Customer Information
                <ActiveBadge active={data.isActive} />
             </h2>
@@ -74,19 +74,19 @@ export default function CustomerInformation() {
                   <Field id='p2pAddress' label='P2P Address' value={data.p2pAddress} />
                </div>
                {data.notes ? (
-                  <p className='text-xs text-[#69707D] whitespace-pre-line'>{data.notes}</p>
+                  <p className='text-xs text-slate-500 whitespace-pre-line'>{data.notes}</p>
                ) : null}
             </div>
          </fieldset>
 
-         <fieldset className='@container border border-[#ecebeb] flex flex-col w-full'>
-            <h2 className='text-sm font-bold leading-5 border-b border-[#ecebeb] bg-[#f9f9f9] py-3 px-5'>
+         <fieldset className='@container border border-slate-200 flex flex-col w-full'>
+            <h2 className='text-sm font-bold leading-5 border-b border-slate-200 bg-slate-50 py-3 px-5'>
                Services ({data.services.length})
             </h2>
             <div className='overflow-x-auto p-5 bg-white'>
                <Table className='border-collapse'>
                   <TableHeader>
-                     <TableRow className='bg-[#fafafa] border border-[#fafafa] font-medium text-sm leading-[22px]'>
+                     <TableRow className='bg-slate-50 border border-slate-50 font-medium text-sm leading-[22px]'>
                         <TableHead className={headClass}>SL #</TableHead>
                         <TableHead className={headClass}>Service</TableHead>
                         <TableHead className={headClass}>Media</TableHead>

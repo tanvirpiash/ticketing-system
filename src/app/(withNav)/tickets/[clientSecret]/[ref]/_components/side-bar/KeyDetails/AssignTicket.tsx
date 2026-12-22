@@ -24,13 +24,13 @@ export default function AssignTicket() {
    const taskTab = ticketUrl(ticket, 'task');
 
    return (
-      <section className='@container pl-3 pr-4 bg-white border-y border-[#f0f2f5]'>
-         <h2 className='flex items-center justify-between py-4 text-xs font-medium leading-[18px] text-[#949494]'>
+      <section className='@container pl-3 pr-4 bg-white border-y border-slate-50'>
+         <h2 className='flex items-center justify-between py-4 text-xs font-medium leading-[18px] text-slate-400'>
             Assignees
             {ticket.status === 'open' ? (
                <Link
                   href={`${taskTab}?isModalOpen=true`}
-                  className='text-[#0009FF] border border-[#0009FF] rounded px-2 py-1'
+                  className='text-blue-600 border border-blue-600 rounded px-2 py-1'
                >
                   Assign More
                </Link>
@@ -38,9 +38,9 @@ export default function AssignTicket() {
          </h2>
          <div className='pb-5 flex flex-col gap-2 max-h-[120px] overflow-y-auto'>
             {isPending ? (
-               <p className='text-xs text-[#9BA5CA]'>Loading…</p>
+               <p className='text-xs text-slate-400'>Loading…</p>
             ) : assignees.size === 0 ? (
-               <p className='text-xs text-[#9BA5CA]'>No one is working on this ticket.</p>
+               <p className='text-xs text-slate-400'>No one is working on this ticket.</p>
             ) : (
                [...assignees].map(([id, a]) => (
                   <div
@@ -53,7 +53,7 @@ export default function AssignTicket() {
                         </Avatar>
                         <span className='w-[180px] font-medium truncate'>{a.name}</span>
                      </span>
-                     <Link href={taskTab} className='text-[#000AFFD9]'>
+                     <Link href={taskTab} className='text-blue-600'>
                         {a.count} open task{a.count === 1 ? '' : 's'}
                      </Link>
                   </div>

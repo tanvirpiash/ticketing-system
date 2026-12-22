@@ -25,17 +25,17 @@ export default function Conversation() {
          ) : error ? (
             <p className='text-sm text-red-600'>{error.message}</p>
          ) : data.length === 0 ? (
-            <p className='text-sm text-[#949494]'>No notes yet. Start the conversation below.</p>
+            <p className='text-sm text-slate-400'>No notes yet. Start the conversation below.</p>
          ) : (
             // Oldest first so the conversation reads top-down towards the composer.
             data.toReversed().map((note) => (
                <article
                   key={note.id}
-                  className={cn('border border-[#ecebeb]', note.isPrivate && 'border-amber-200')}
+                  className={cn('border border-slate-200', note.isPrivate && 'border-amber-200')}
                >
                   <header
                      className={cn(
-                        'py-3 pl-4 pr-5 flex items-center justify-between bg-[#f9f9f9] border-b border-[#ecebeb]',
+                        'py-3 pl-4 pr-5 flex items-center justify-between bg-slate-50 border-b border-slate-200',
                         note.isPrivate && 'bg-amber-50 border-amber-200',
                      )}
                   >
@@ -57,14 +57,14 @@ export default function Conversation() {
                      <div className='flex items-center justify-start gap-4'>
                         <time
                            dateTime={note.createdAt.toISOString()}
-                           className='text-[#949494] flex items-center justify-start gap-2'
+                           className='text-slate-400 flex items-center justify-start gap-2'
                         >
                            <Calendar size={16} />
                            <span className='text-xs font-normal'>{formatDate(note.createdAt)}</span>
                         </time>
                         <time
                            dateTime={note.createdAt.toISOString()}
-                           className='text-[#949494] flex items-center justify-start gap-2'
+                           className='text-slate-400 flex items-center justify-start gap-2'
                         >
                            <Clock size={16} />
                            <span className='text-xs font-normal'>{format(note.createdAt, 'p')}</span>

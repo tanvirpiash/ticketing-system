@@ -25,7 +25,7 @@ function safeCallbackUrl(raw: string | null) {
 }
 
 const inputClass =
-   'w-full border-b-2 border-[#84818A] bg-transparent py-[8px] text-[#84818A] focus:border-b-2 focus:border-[#034EA1] focus:text-black focus:outline-0 aria-[invalid=true]:border-red-500';
+   'w-full border-b-2 border-slate-500 bg-transparent py-[8px] text-slate-500 focus:border-b-2 focus:border-blue-700 focus:text-black focus:outline-0 aria-[invalid=true]:border-red-500';
 
 export function SignInForm() {
    const router = useRouter();
@@ -114,7 +114,7 @@ export function SignInForm() {
                <Button
                   type='submit'
                   disabled={isLoading}
-                  className='h-auto rounded-[6px] bg-[#034EA1] px-[60px] py-[14px] font-medium text-white transition duration-300 ease-in-out hover:bg-[#034EA1] hover:opacity-90'
+                  className='h-auto rounded-[6px] bg-blue-700 px-[60px] py-[14px] font-medium text-white transition duration-300 ease-in-out hover:bg-blue-700 hover:opacity-90'
                >
                   {isLoading && <Loader2 className='h-4 w-4 animate-spin' aria-hidden />}
                   Sign In

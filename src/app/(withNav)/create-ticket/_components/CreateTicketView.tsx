@@ -51,8 +51,8 @@ export function CreateTicketView() {
    } else {
       const ready = customer.data && !myTeam.isPending;
       content = (
-         <section className='flex items-stretch justify-between'>
-            <div className='flex w-[78%] flex-col'>
+         <section className='flex items-start gap-4'>
+            <div className='flex min-w-0 flex-1 flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm'>
                {ready ? (
                   <CreateTicketForm
                      key={customer.data.id}
@@ -67,7 +67,7 @@ export function CreateTicketView() {
                   </div>
                )}
             </div>
-            <div className='w-[20%] self-stretch border-l border-border-color bg-gray-50'>
+            <div className='w-[300px] shrink-0 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm'>
                <CustomerInformation customer={customer.data} isLoading={customer.isPending} />
             </div>
          </section>
@@ -76,24 +76,24 @@ export function CreateTicketView() {
 
    return (
       <>
-         <section className='sticky -top-4 z-50 mb-2 flex-1 border-b border-border-color bg-white px-4 py-2'>
+         <section className='sticky -top-4 z-50 mb-4 flex-1 rounded-xl border border-slate-200 bg-white shadow-sm px-4 py-2.5'>
             <p className='flex items-center justify-start text-xs leading-5 font-normal'>
-               <Link href='/tickets' className='flex items-center gap-2 text-[#0070D6]'>
+               <Link href='/tickets' className='flex items-center gap-2 text-blue-600'>
                   <ArrowLeftIcon className='size-3.5' />
                   All Tickets
                </Link>
-               <span className='px-2 text-[#19E305]'>/</span>
+               <span className='px-2 text-slate-300'>/</span>
                {hasCustomer && (
-                  <span className='mr-2 text-[#19E305]'>
+                  <span className='mr-2 font-medium text-slate-700'>
                      {clientCode}:{branchCode}
                   </span>
                )}
-               <span className='text-[#666F82]'>(Creating...)</span>
+               <span className='text-slate-500'>(Creating...)</span>
                {hasCustomer && (
                   <button
                      type='button'
                      onClick={clearCustomer}
-                     className='ml-3 text-[#0070D6] hover:underline'
+                     className='ml-3 text-blue-600 hover:underline'
                   >
                      Change customer
                   </button>

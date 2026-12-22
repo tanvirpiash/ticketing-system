@@ -41,7 +41,7 @@ export default async function SignInPage() {
                </div>
                <div className='mb-9'>
                   <h1 className='mb-3 text-[36px] font-medium'>Log In</h1>
-                  <p className='text-[14px] font-medium text-[#84818A]'>
+                  <p className='text-[14px] font-medium text-slate-500'>
                      Contact your administrator for an account.
                   </p>
                </div>

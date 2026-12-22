@@ -70,7 +70,7 @@ const columns: ColumnDef<TicketRow>[] = [
       cell: ({ row }) => (
          <Link
             href={ticketUrl(row.original)}
-            className='font-medium whitespace-nowrap text-[#0070D6] hover:underline'
+            className='font-medium whitespace-nowrap text-blue-600 hover:underline'
          >
             {row.original.refNo}
          </Link>

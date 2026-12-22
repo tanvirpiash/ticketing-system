@@ -6,10 +6,10 @@ export default function TicketNotFound() {
       <section className='bg-white flex flex-col items-center justify-center gap-3 py-24 text-center'>
          <SearchX className='size-10 text-slate-400' />
          <h2 className='text-lg font-semibold'>Not found</h2>
-         <p className='text-sm text-[#666F82]'>
+         <p className='text-sm text-slate-500'>
             The ticket or customer you are looking for does not exist or has been removed.
          </p>
-         <Link href='/tickets' className='flex items-center gap-2 text-sm text-[#0070D6]'>
+         <Link href='/tickets' className='flex items-center gap-2 text-sm text-blue-600'>
             <ArrowLeft className='size-4' /> All Tickets
          </Link>
       </section>

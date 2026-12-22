@@ -88,7 +88,7 @@ function FormLabel({ className, ...props }: React.ComponentProps<typeof Label>) 
          data-slot='form-label'
          data-error={!!error}
          className={cn(
-            'text-xs leading-4 font-normal text-[#69707D]',
+            'text-xs leading-4 font-normal text-slate-500',
             error && 'font-medium text-red-500',
             className,
          )}

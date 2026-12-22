@@ -13,7 +13,7 @@ import EditProfileDialog from './EditProfileDialog';
 function Meta({ icon: Icon, children }: { icon: typeof Mail; children: React.ReactNode }) {
    return (
       <span className='flex items-center justify-start gap-1 whitespace-nowrap text-sm font-normal'>
-         <Icon className='h-4 w-4 text-[#69707d]' aria-hidden />
+         <Icon className='h-4 w-4 text-slate-500' aria-hidden />
          {children}
       </span>
    );
@@ -25,7 +25,7 @@ export default function ProfileInfo() {
 
    if (isPending) {
       return (
-         <div className='mb-2 flex items-center gap-7 bg-white p-8'>
+         <div className='flex items-center gap-7 rounded-xl border border-slate-200 bg-white p-8 shadow-sm'>
             <Skeleton className='h-20 w-20 rounded-lg' />
             <div className='flex w-full flex-col gap-3'>
                <Skeleton className='h-8 w-64' />
@@ -80,7 +80,7 @@ export default function ProfileInfo() {
                {me.department && <Meta icon={Building2}>{me.department}</Meta>}
                <Meta icon={Users}>{me.team?.name ?? 'No team'}</Meta>
                <Meta icon={Mail}>
-                  <a href={`mailto:${me.email}`} className='text-[#0071C2]'>
+                  <a href={`mailto:${me.email}`} className='text-blue-600'>
                      {me.email}
                   </a>
                </Meta>

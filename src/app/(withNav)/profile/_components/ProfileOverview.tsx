@@ -39,8 +39,8 @@ export default function ProfileOverview() {
          <dl className='grid gap-x-8 gap-y-4 p-4 sm:grid-cols-2'>
             {rows.map(([label, value]) => (
                <div key={label} className='flex flex-col gap-1'>
-                  <dt className='text-sm text-[#69707D]'>{label}</dt>
-                  <dd className='text-sm font-medium text-[#484C67]'>{value || '—'}</dd>
+                  <dt className='text-sm text-slate-500'>{label}</dt>
+                  <dd className='text-sm font-medium text-slate-600'>{value || '—'}</dd>
                </div>
             ))}
          </dl>

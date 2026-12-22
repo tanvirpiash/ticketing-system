@@ -13,8 +13,8 @@ type SectionProps = {
 /** Bordered form section with a grey header bar (create-ticket layout). */
 export function Section({ title, action, bodyClassName, children }: SectionProps) {
    return (
-      <fieldset className='flex w-full flex-col border border-[#ecebeb]'>
-         <h2 className='flex items-center justify-between border-b border-[#ecebeb] bg-[#f9f9f9] px-5 py-3 text-sm leading-5 font-bold'>
+      <fieldset className='flex w-full flex-col border border-slate-200'>
+         <h2 className='flex items-center justify-between border-b border-slate-200 bg-slate-50 px-5 py-3 text-sm leading-5 font-bold'>
             {title}
             {action}
          </h2>

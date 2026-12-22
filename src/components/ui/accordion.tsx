@@ -52,7 +52,7 @@ function AccordionContent({
    return (
       <AccordionPrimitive.Panel
          data-slot='accordion-content'
-         className='h-(--accordion-panel-height) overflow-hidden bg-[#F1F4FA] text-sm transition-[height] duration-200 ease-out data-ending-style:h-0 data-starting-style:h-0'
+         className='h-(--accordion-panel-height) overflow-hidden bg-slate-100 text-sm transition-[height] duration-200 ease-out data-ending-style:h-0 data-starting-style:h-0'
          {...props}
       >
          <div className={cn('pt-0', className)}>{children}</div>
