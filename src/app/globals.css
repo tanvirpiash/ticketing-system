@@ -1,0 +1,84 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * `inline` so `font-sans` / `font-mono` resolve the Geist variables on the element itself,
+ * where next/font sets them (on <body>), instead of on :root.
+ */
+@theme inline {
+   --font-sans:
+      var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+      'Segoe UI Symbol', 'Noto Color Emoji';
+   --font-mono:
+      var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
+      monospace;
+}
+
+@theme {
+   --breakpoint-xs: 360px;
+
+   /* common */
+   --color-primary: #034ea1;
+   --color-secondary: #2f384b;
+   --color-dom-bg: #f0f2f5;
+   --color-section-bg: #ffffff;
+   --color-border-color: #f1f4fa;
+   /* nav */
+   --color-nav-icon-color: #ffffff;
+   /* menu */
+   --color-active-menu-item-bg: #f5f6fa;
+   --color-active-menu-item-color: #006fff;
+   --color-menu-item-color: #344058;
+   --color-menu-item-bg: #f1f4fa;
+   /* anchor */
+   --color-link-text: #006fff;
+   /* form */
+   --color-label: #8f8f8f;
+   --color-placeholder: #7f7f7f;
+   --color-input-text: #000000;
+   --color-input-disabled: #dcdcdc;
+   /* data table */
+   --color-header-bg: #fafafa;
+   --color-action-icon-color: #abb8ce;
+
+   --shadow-bottom: 0px 1px 14px 1px rgba(0, 0, 0, 0.05);
+   --shadow-bottom-light: 0px -1px 0px 0px #f0f0f0 inset;
+   --shadow-top: 0px -9px 14px 1px rgba(0, 0, 0, 0.05);
+
+   --radius-alter: 2px;
+}
+
+/*
+ * Tailwind v3 compatibility: v4 changed the default border color to `currentcolor`
+ * and dropped `cursor: pointer` on buttons. Keep the v3 behaviour.
+ */
+@layer base {
+   *,
+   ::after,
+   ::before,
+   ::backdrop,
+   ::file-selector-button {
+      border-color: var(--color-gray-200, currentcolor);
+   }
+
+   button:not(:disabled),
+   [role='button']:not(:disabled) {
+      cursor: pointer;
+   }
+}
+
+::-webkit-scrollbar {
+   width: 5px;
+   height: 5px;
+}
+
+::-webkit-scrollbar-thumb {
+   background: #888;
+   border-radius: 5px;
+}
+
+::-webkit-scrollbar-track {
+   background: #f1f1f1;
+}
