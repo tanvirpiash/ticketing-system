@@ -1,0 +1,74 @@
+'use client';
+
+import { useQueryClient } from '@tanstack/react-query';
+import { ArrowRight, Loader2 } from 'lucide-react';
+import { useRouter } from 'next/navigation';
+import { useState } from 'react';
+import { toast } from 'sonner';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { customerUrl, ticketUrl } from '@/lib/ticket-url';
+import { useTRPC } from '@/trpc/react';
+import { CustomerSearch } from './CustomerSearch';
+
+export default function FindTicket() {
+   const trpc = useTRPC();
+   const qc = useQueryClient();
+   const router = useRouter();
+   const [refNo, setRefNo] = useState('');
+   const [error, setError] = useState<string | null>(null);
+   const [loading, setLoading] = useState(false);
+
+   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+      e.preventDefault();
+      const ref = refNo.trim().toUpperCase();
+      if (!ref) {
+         setError('Enter a ticket reference');
+         return;
+      }
+      setError(null);
+      setLoading(true);
+      try {
+         const ticket = await qc.fetchQuery(trpc.ticket.byRef.queryOptions({ refNo: ref }));
+         router.push(ticketUrl(ticket));
+      } catch (err) {
+         const message = err instanceof Error ? err.message : 'Ticket not found';
+         setError(message);
+         toast.error(`${ref}: ${message}`);
+         setLoading(false);
+      }
+   }
+
+   return (
+      <div className='flex flex-col gap-4'>
+         <form onSubmit={(e) => void handleSubmit(e)} className='flex flex-col gap-1' noValidate>
+            <label htmlFor='find-ticket-ref' className='text-xs font-medium text-[#878A99]'>
+               Ticket reference
+            </label>
+            <div className='flex gap-2'>
+               <Input
+                  id='find-ticket-ref'
+                  value={refNo}
+                  onChange={(e) => setRefNo(e.target.value)}
+                  placeholder='e.g. TKT-001000'
+                  aria-invalid={error ? true : undefined}
+                  autoComplete='off'
+               />
+               <Button type='submit' className='bg-primary hover:bg-primary/90' disabled={loading}>
+                  {loading ? (
+                     <Loader2 className='h-4 w-4 animate-spin' />
+                  ) : (
+                     <ArrowRight className='h-4 w-4' />
+                  )}
+                  Open
+               </Button>
+            </div>
+            {error && <p className='text-xs text-red-500'>{error}</p>}
+         </form>
+         <div className='flex flex-col gap-1'>
+            <span className='text-xs font-medium text-[#878A99]'>Or view a customer&apos;s tickets</span>
+            <CustomerSearch ariaLabel='Find customer tickets' onSelect={(c) => router.push(customerUrl(c))} />
+         </div>
+      </div>
+   );
+}
