@@ -1,6 +1,6 @@
 'use client';
 
-import { parseAsStringLiteral, useQueryState } from 'nuqs';
+import { parseLiteral, useUrlState } from '@/hooks/use-url-state';
 import { cn } from '@/lib/utils';
 import CreateTicket from './CreateTicket';
 import FindTicket from './FindTicket';
@@ -13,10 +13,10 @@ const TABS = [
 ] as const;
 
 export default function CreateAndFindTicket() {
-   const [searchType, setSearchType] = useQueryState(
-      'searchType',
-      parseAsStringLiteral(SEARCH_TYPES).withDefault('create-ticket'),
-   );
+   const [searchParams, setParams] = useUrlState();
+   const searchType = parseLiteral(SEARCH_TYPES, searchParams.get('searchType')) ?? 'create-ticket';
+   const setSearchType = (value: (typeof SEARCH_TYPES)[number]) =>
+      setParams({ searchType: value === 'create-ticket' ? null : value });
    return (
       <div className='z-2 w-full rounded-xl border bg-card text-card-foreground lg:col-span-2'>
          <div className='flex items-center gap-6 border-b border-border px-5' role='tablist'>
@@ -34,7 +34,7 @@ export default function CreateAndFindTicket() {
                            ? 'border-primary text-foreground'
                            : 'border-transparent text-muted-foreground hover:text-foreground',
                      )}
-                     onClick={() => void setSearchType(tab.value)}
+                     onClick={() => setSearchType(tab.value)}
                   >
                      {tab.label}
                   </button>

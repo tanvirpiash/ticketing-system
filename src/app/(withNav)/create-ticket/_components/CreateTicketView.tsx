@@ -3,12 +3,12 @@
 import { useQuery } from '@tanstack/react-query';
 import { ArrowLeftIcon, RefreshCwIcon } from 'lucide-react';
 import Link from 'next/link';
-import { parseAsString, useQueryStates } from 'nuqs';
 import type * as React from 'react';
 
 import { PageHeader } from '@/components/page-header';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
+import { useUrlState } from '@/hooks/use-url-state';
 import { useTRPC } from '@/trpc/react';
 
 import { CreateTicketForm } from './CreateTicketForm';
@@ -18,10 +18,9 @@ import { CustomerPicker } from './CustomerPicker';
 /** Create-ticket page body. The customer comes from `?clientCode=..&branchCode=..`. */
 export function CreateTicketView() {
    const trpc = useTRPC();
-   const [{ clientCode, branchCode }, setCustomer] = useQueryStates({
-      clientCode: parseAsString,
-      branchCode: parseAsString,
-   });
+   const [searchParams, setCustomer] = useUrlState();
+   const clientCode = searchParams.get('clientCode');
+   const branchCode = searchParams.get('branchCode');
    const hasCustomer = !!clientCode && !!branchCode;
 
    const customer = useQuery({
@@ -31,13 +30,13 @@ export function CreateTicketView() {
    });
    const myTeam = useQuery(trpc.team.mine.queryOptions());
 
-   const clearCustomer = () => void setCustomer({ clientCode: null, branchCode: null });
+   const clearCustomer = () => setCustomer({ clientCode: null, branchCode: null });
 
    let content: React.ReactNode;
    if (!hasCustomer) {
       content = (
          <div className='py-6 sm:py-10'>
-            <CustomerPicker onPick={(c) => void setCustomer(c)} />
+            <CustomerPicker onPick={(c) => setCustomer(c)} />
          </div>
       );
    } else if (customer.error) {

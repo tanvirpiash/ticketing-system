@@ -1,7 +1,6 @@
 'use client';
 
 import { useQuery } from '@tanstack/react-query';
-import { parseAsStringLiteral, useQueryStates } from 'nuqs';
 
 import { OPEN_TICKET_COLUMNS, type TicketColumnId } from '@/components/tickets/ticket-columns';
 import { TicketsTable } from '@/components/tickets/TicketsTable';
@@ -9,6 +8,7 @@ import { PageHeader } from '@/components/page-header';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { cn } from '@/lib/utils';
 import type { RouterInputs } from '@/server/api/root';
+import { parseLiteral, useUrlState } from '@/hooks/use-url-state';
 import { useTRPC } from '@/trpc/react';
 
 export type TicketScope = NonNullable<RouterInputs['ticket']['list']['scope']>;
@@ -67,7 +67,7 @@ export type TicketListViewProps = {
 };
 
 /**
- * Ticket list page body. URL params (nuqs): `range` ('today'|'all'), `severity`
+ * Ticket list page body. URL params: `range` ('today'|'all'), `severity`
  * ('critical'|'moderate'|'mild'), `status` ('open'|'closed') and, with `scope='url'`, `scope`.
  */
 export function TicketListView({
@@ -77,12 +77,13 @@ export function TicketListView({
    defaultVisibleColumns = OPEN_TICKET_COLUMNS,
 }: TicketListViewProps) {
    const trpc = useTRPC();
-   const [params, setParams] = useQueryStates({
-      range: parseAsStringLiteral(RANGES).withDefault('all'),
-      severity: parseAsStringLiteral(SEVERITIES),
-      status: parseAsStringLiteral(STATUSES),
-      scope: parseAsStringLiteral(URL_SCOPES).withDefault('team'),
-   });
+   const [searchParams, setParams] = useUrlState();
+   const params = {
+      range: parseLiteral(RANGES, searchParams.get('range')) ?? 'all',
+      severity: parseLiteral(SEVERITIES, searchParams.get('severity')),
+      status: parseLiteral(STATUSES, searchParams.get('status')),
+      scope: parseLiteral(URL_SCOPES, searchParams.get('scope')) ?? 'team',
+   };
 
    const fromUrl = scopeProp === 'url';
    const scope: TicketScope = fromUrl ? params.scope : scopeProp;
