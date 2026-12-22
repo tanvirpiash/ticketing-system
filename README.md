@@ -63,16 +63,20 @@ Production runs on Vercel (Bun runtime, functions in `sin1` Singapore) with a Ne
   `VERCEL_BRANCH_URL` / `VERCEL_URL`, so preview deployments work too.
 - **Build**: `vercel.json` installs with `bun install --frozen-lockfile` and runs `bun run vercel-build`
   (= `db:migrate` over the unpooled connection, then `next build`). Every push to `master` deploys.
-- **First admin** (once, on an empty database):
+- **Demo mode** (default; `DEMO_MODE=off` disables it): the sign-in page shows **Try the demo**, which signs in
+  as the seeded `admin` via a server action (the password never reaches the browser). The shared demo account
+  can't have its password, role, ban status or profile changed.
+- **Nightly reset**: Vercel Cron (`vercel.json` → `0 18 * * *` UTC = 00:00 Asia/Dhaka) calls
+  `/api/cron/reset-demo`, authorised with `CRON_SECRET`. It truncates every table — users, sessions, tickets and
+  attachment files (stored in Postgres) — and reloads the demo data from `seed.ts`. Run it by hand with
+  `bun run db:reset`.
+- **Real (non-demo) use**: set `DEMO_MODE=off`, then create the first admin once on the empty database:
 
    ```bash
    vercel env pull .env.production.local --environment=production
    ADMIN_PASSWORD='choose-a-strong-one' bun --env-file=.env.production.local run db:bootstrap
    rm .env.production.local
    ```
-
-   This creates the admin account plus the base lookup lists (no demo data). Then sign in and add teams,
-   members, customers and users under **Configure**.
 
 ## Design
 

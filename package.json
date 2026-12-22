@@ -17,7 +17,8 @@
       "format": "oxfmt",
       "lint:fix": "oxlint --fix",
       "format:check": "oxfmt --check",
-      "db:bootstrap": "bun src/server/db/bootstrap.ts"
+      "db:bootstrap": "bun src/server/db/bootstrap.ts",
+      "db:reset": "bun src/server/db/reset.ts"
    },
    "dependencies": {
       "@base-ui/react": "^1.10.0",

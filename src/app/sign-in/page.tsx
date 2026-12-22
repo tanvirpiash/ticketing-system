@@ -3,6 +3,7 @@ import Image from 'next/image';
 import { redirect } from 'next/navigation';
 import { Suspense } from 'react';
 import { getSession } from '@/lib/session';
+import { demoEnabled } from '@/server/demo';
 import { SignInForm } from './_components/SignInForm';
 
 export const metadata: Metadata = { title: 'Sign in' };
@@ -53,7 +54,7 @@ export default async function SignInPage() {
                   <p className='text-sm text-muted-foreground'>Contact your administrator for an account.</p>
                </div>
                <Suspense>
-                  <SignInForm />
+                  <SignInForm demoEnabled={demoEnabled()} />
                </Suspense>
             </div>
          </div>

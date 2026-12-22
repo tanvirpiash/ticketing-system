@@ -1,10 +1,50 @@
 import { betterAuth } from 'better-auth';
+import { APIError, createAuthMiddleware, getSessionFromCtx } from 'better-auth/api';
 import { drizzleAdapter } from 'better-auth/adapters/drizzle';
 import { nextCookies } from 'better-auth/next-js';
 import { admin, username } from 'better-auth/plugins';
 import { env } from '@/env';
 import { db } from '@/server/db';
+import { eq } from 'drizzle-orm';
 import * as schema from '@/server/db/schema/auth';
+import { demoAccount, demoEnabled } from '@/server/demo';
+
+/** Admin endpoints that would let one demo visitor lock everyone else out of the shared account. */
+const DEMO_PROTECTED_ADMIN_PATHS = new Set([
+   '/admin/set-user-password',
+   '/admin/set-role',
+   '/admin/ban-user',
+   '/admin/remove-user',
+   '/admin/update-user',
+   '/admin/impersonate-user',
+]);
+
+/** In demo mode, block changes to the shared demo account (it is reset nightly anyway). */
+const protectDemoAccount = createAuthMiddleware(async (ctx) => {
+   if (!demoEnabled()) return;
+   const demoUsername = demoAccount().username;
+   const forbidden = () => {
+      throw new APIError('FORBIDDEN', { message: 'The shared demo account can’t be changed.' });
+   };
+
+   if (DEMO_PROTECTED_ADMIN_PATHS.has(ctx.path)) {
+      const userId = (ctx.body as { userId?: unknown } | undefined)?.userId;
+      if (typeof userId !== 'string') return;
+      const [target] = await db
+         .select({ username: schema.user.username })
+         .from(schema.user)
+         .where(eq(schema.user.id, userId))
+         .limit(1);
+      if (target?.username === demoUsername) forbidden();
+      return;
+   }
+
+   if (ctx.path === '/change-password' || ctx.path === '/change-email' || ctx.path === '/update-user') {
+      // Hooks run before the endpoint resolves the session, so load it here.
+      const session = await getSessionFromCtx(ctx);
+      if (session && 'username' in session.user && session.user.username === demoUsername) forbidden();
+   }
+});
 
 const https = (host: string | undefined) => (host ? `https://${host}` : undefined);
 
@@ -41,7 +81,8 @@ export const auth = betterAuth({
    session: {
       expiresIn: 60 * 60 * 24 * 7, // 7 days
       updateAge: 60 * 60 * 24, // refresh daily
-      cookieCache: { enabled: true, maxAge: 5 * 60 },
+      // Short cache: the nightly demo reset deletes sessions, stale cookies must expire quickly.
+      cookieCache: { enabled: true, maxAge: 60 },
    },
    user: {
       additionalFields: {
@@ -51,6 +92,7 @@ export const auth = betterAuth({
          phone: { type: 'string', required: false },
       },
    },
+   hooks: { before: protectDemoAccount },
    plugins: [username(), admin({ defaultRole: 'user', adminRoles: ['admin'] }), nextCookies()],
 });
 

@@ -1,9 +1,9 @@
 'use client';
 
 import { zodResolver } from '@hookform/resolvers/zod';
-import { CircleAlert, Loader2 } from 'lucide-react';
+import { CircleAlert, Loader2, Sparkles } from 'lucide-react';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { useState } from 'react';
+import { useState, useTransition } from 'react';
 import { useForm } from 'react-hook-form';
 import { toast } from 'sonner';
 import { z } from 'zod';
@@ -11,6 +11,7 @@ import { Button } from '@/components/ui/button';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { authClient } from '@/lib/auth-client';
+import { signInAsDemo } from '../actions';
 
 const schema = z.object({
    username: z.string().trim().min(1, 'Username is required'),
@@ -25,12 +26,28 @@ function safeCallbackUrl(raw: string | null) {
    return raw;
 }
 
-export function SignInForm() {
+export function SignInForm({ demoEnabled = false }: { demoEnabled?: boolean }) {
    const router = useRouter();
    const searchParams = useSearchParams();
    const callbackUrl = safeCallbackUrl(searchParams.get('callbackUrl'));
    const [isLoading, setLoading] = useState(false);
    const [formError, setFormError] = useState<string | null>(null);
+   const [isDemoPending, startDemo] = useTransition();
+
+   function onDemo() {
+      setFormError(null);
+      startDemo(async () => {
+         const result = await signInAsDemo();
+         if (!result.ok) {
+            setFormError(result.error);
+            toast.error(result.error);
+            return;
+         }
+         toast.success('Signed in to the demo');
+         router.push(callbackUrl);
+         router.refresh();
+      });
+   }
 
    const form = useForm<SignInValues>({
       resolver: zodResolver(schema),
@@ -105,10 +122,38 @@ export function SignInForm() {
                   <span>{formError}</span>
                </div>
             )}
-            <Button type='submit' disabled={isLoading} className='mt-1 w-full'>
+            <Button type='submit' disabled={isLoading || isDemoPending} className='mt-1 w-full'>
                {isLoading && <Loader2 className='size-4 animate-spin' aria-hidden />}
                Sign in
             </Button>
+            {demoEnabled && (
+               <>
+                  <div className='flex items-center gap-3' aria-hidden>
+                     <span className='h-px flex-1 bg-border' />
+                     <span className='eyebrow'>or</span>
+                     <span className='h-px flex-1 bg-border' />
+                  </div>
+                  <div className='flex flex-col gap-2'>
+                     <Button
+                        type='button'
+                        variant='outline'
+                        className='w-full'
+                        disabled={isLoading || isDemoPending}
+                        onClick={onDemo}
+                     >
+                        {isDemoPending ? (
+                           <Loader2 className='size-4 animate-spin' aria-hidden />
+                        ) : (
+                           <Sparkles className='size-4 text-brand-accent' aria-hidden />
+                        )}
+                        Try the demo
+                     </Button>
+                     <p className='text-center text-xs text-muted-foreground'>
+                        Explore as an admin with sample data. The demo resets every night at 00:00 (Dhaka).
+                     </p>
+                  </div>
+               </>
+            )}
          </form>
       </Form>
    );
