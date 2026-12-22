@@ -1,0 +1,93 @@
+# Ticketing System
+
+Customer complaint & incident ticketing: create tickets for customers, route them to teams,
+assign tasks, keep notes/attachments and track resolution on a dashboard.
+
+## Stack
+
+| Layer     | Tech                                                                 |
+| --------- | -------------------------------------------------------------------- |
+| Runtime   | [Bun](https://bun.sh) (package manager, scripts and Next.js runtime) |
+| Framework | Next.js 16 (App Router, `proxy.ts`), React 19                        |
+| Language  | TypeScript 7 (native `tsc`), strict                                  |
+| API       | tRPC 11 at `/api/trpc` + TanStack Query 5                            |
+| Auth      | Better Auth (username + password, `admin` role) at `/api/auth/*`     |
+| Database  | PostgreSQL via Drizzle ORM — PGlite locally, Neon on Vercel          |
+| UI        | Base UI + Tailwind CSS 4                                             |
+| Tooling   | oxlint, oxfmt                                                        |
+
+## Getting started
+
+```bash
+bun install
+cp .env.example .env.local
+# set BETTER_AUTH_SECRET (openssl rand -base64 32)
+bun run dev
+```
+
+With no `DATABASE_URL`, an embedded **PGlite** database is created in `./.pglite`, migrated and
+seeded automatically on first start (`src/instrumentation.ts`). Demo accounts:
+
+| Username | Password      | Role  | Team             |
+| -------- | ------------- | ----- | ---------------- |
+| `admin`  | `admin12345`  | admin | Customer Support |
+| `agent`  | `password123` | user  | Customer Support |
+| `noc`    | `password123` | user  | NOC              |
+
+Stop the dev server before running `db:*` scripts against PGlite (it is single-process).
+Delete `./.pglite` to start over.
+
+## Scripts
+
+| Script                | What it does                                           |
+| --------------------- | ------------------------------------------------------ |
+| `bun run dev`         | Next.js dev server (Bun runtime)                       |
+| `bun run build/start` | Production build / server                              |
+| `bun run typecheck`   | `next typegen` + `tsc --noEmit` (TypeScript 7)         |
+| `bun run lint`        | oxlint (`lint:fix` to auto-fix)                        |
+| `bun run format`      | oxfmt (`format:check` in CI)                           |
+| `bun run db:generate` | Generate a SQL migration from `src/server/db/schema`   |
+| `bun run db:migrate`  | Apply migrations (Neon if `DATABASE_URL`, else PGlite) |
+| `bun run db:seed`     | Seed demo data into an empty database                  |
+| `bun run db:studio`   | Drizzle Studio                                         |
+
+## Deploying to Vercel + Neon
+
+1. Create a Neon project and copy the **pooled** connection string.
+2. In Vercel set env vars: `DATABASE_URL`, `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL`
+   (the deployment URL), optionally `APP_TIMEZONE`.
+3. `vercel.json` makes Vercel install with Bun, run on the Bun runtime and run
+   `bun run vercel-build` (= `db:migrate` then `next build`).
+4. Seed once if you want the demo data: `DATABASE_URL=... bun run db:seed`, or create the first
+   admin user and promote it.
+
+## Project layout
+
+```
+src/
+  app/                    routes (App Router)
+    api/auth/[...all]     Better Auth handler
+    api/trpc/[trpc]       tRPC handler
+    api/attachments/[id]  authenticated file download
+    (withNav)/            signed-in app (dashboard, tickets, configure, profile)
+    sign-in/
+  components/ui/          Base UI + Tailwind components
+  lib/                    auth (server/client), session helpers, formatting, URLs
+  proxy.ts                optimistic auth redirect (Next 16 "middleware")
+  server/
+    api/                  tRPC init, routers, root router
+    db/                   Drizzle schema, client (PGlite/Neon), migrate, seed
+  trpc/                   React + RSC tRPC clients
+drizzle/                  SQL migrations
+```
+
+## Domain notes
+
+- **Tickets** get a reference like `TKT-001000`, belong to a customer and are assigned to a **team**.
+  Routes: `/tickets/{clientCode}:{branchCode}/{refNo}`.
+- **Tasks** are assigned to members of the ticket's team; only the assignee (or an admin) can
+  reassign/complete them. A ticket can only be **forwarded** or **closed** when it has no open tasks.
+- Every action is written to the ticket **activity log** (also used for public/private notes).
+- **Attachments** (images, PDF, DOC/DOCX, TXT; 5 MB max) are stored in Postgres and served from
+  `/api/attachments/{id}`.
+- **Configure** (admins only): lookup lists, teams, team members, customers and users.
