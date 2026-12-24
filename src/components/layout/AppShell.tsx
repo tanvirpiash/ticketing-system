@@ -136,7 +136,7 @@ export function AppShell({ user, children }: { user: ShellUser; children: React.
    const isAdmin = user.role === 'admin';
 
    return (
-      <div className='flex h-screen flex-col overflow-hidden'>
+      <div className='flex h-dvh flex-col overflow-hidden'>
          <header className='sticky top-0 z-40 flex h-14 shrink-0 items-center gap-3 border-b border-sidebar-border bg-sidebar px-4 text-sidebar-foreground'>
             <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
                <SheetTrigger

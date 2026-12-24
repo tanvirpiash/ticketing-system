@@ -38,11 +38,11 @@ export default async function TicketDetailsLayout({
             <Header />
             <Nav />
          </div>
-         <div className='flex w-full items-start gap-4 pt-4'>
-            <div className='min-w-0 flex-1 overflow-hidden rounded-xl border bg-card text-card-foreground'>
+         <div className='flex w-full flex-col gap-4 pt-4 lg:flex-row lg:items-start'>
+            <div className='w-full min-w-0 flex-1 overflow-hidden rounded-xl border bg-card text-card-foreground'>
                {children}
             </div>
-            <aside className='w-[340px] shrink-0 divide-y divide-border overflow-hidden rounded-xl border bg-card text-card-foreground'>
+            <aside className='w-full shrink-0 lg:w-[340px] divide-y divide-border overflow-hidden rounded-xl border bg-card text-card-foreground'>
                <div>
                   <SectionHeader title='Key Details' />
                   <CustomerInfo />

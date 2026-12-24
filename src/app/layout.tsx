@@ -29,7 +29,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
          </head>
          <body
             className={cn(
-               'bg-background font-sans text-foreground antialiased w-screen h-screen overflow-hidden',
+               'bg-background font-sans text-foreground antialiased w-screen h-dvh overflow-hidden',
                geistSans.variable,
                geistMono.variable,
                fraunces.variable,

@@ -22,6 +22,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
 import { cn } from '@/lib/utils';
+import { useEffect, useRef } from 'react';
 
 type MenuItem = { url: string; text: string; icon: LucideIcon };
 type MenuSection = { title: string; items: MenuItem[] };
@@ -72,10 +73,18 @@ const menuSections: MenuSection[] = [
 
 export default function MenuItems() {
    const pathname = usePathname();
+   const navRef = useRef<HTMLElement>(null);
+   // On phones the menu is a swipeable row: keep the current page's item in view.
+   useEffect(() => {
+      navRef.current
+         ?.querySelector(`a[href="${pathname}"], [aria-current=page]`)
+         ?.scrollIntoView({ inline: 'center', block: 'nearest' });
+   }, [pathname]);
    return (
       <nav
+         ref={navRef}
          aria-label='Configuration'
-         className='@container z-10 rounded-xl border bg-card text-card-foreground xs:max-md:sticky xs:max-md:top-0 xs:max-md:overflow-x-auto'
+         className='@container no-scrollbar z-10 rounded-xl border bg-card text-card-foreground xs:max-md:sticky xs:max-md:top-0 xs:max-md:overflow-x-auto'
       >
          <div className='sticky top-0 flex flex-col gap-4 p-2 xs:max-md:flex-row xs:max-md:gap-1'>
             {menuSections.map((section) => (

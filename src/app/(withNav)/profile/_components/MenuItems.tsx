@@ -20,7 +20,7 @@ export default function MenuItems() {
    return (
       <nav
          aria-label='Profile'
-         className='z-10 shrink-0 rounded-xl border bg-card p-2 text-card-foreground md:w-56 md:max-lg:w-auto max-md:sticky max-md:top-0 max-md:overflow-x-auto'
+         className='no-scrollbar z-10 shrink-0 rounded-xl border bg-card p-2 text-card-foreground md:w-56 md:max-lg:w-auto max-md:sticky max-md:top-0 max-md:overflow-x-auto'
       >
          <ul className='flex flex-col gap-0.5 max-md:flex-row'>
             {MENU_ITEMS.map((item) => {

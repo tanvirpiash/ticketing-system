@@ -27,13 +27,13 @@ export default function Nav() {
 
    return (
       <div className='flex flex-wrap items-center justify-between gap-3 px-5'>
-         <nav aria-label='Ticket sections'>
-            <ul className='flex items-center gap-6'>
+         <nav aria-label='Ticket sections' className='no-scrollbar max-w-full overflow-x-auto'>
+            <ul className='flex items-center gap-5 sm:gap-6'>
                {tabs.map(({ tab, label }) => (
-                  <li key={label}>
+                  <li key={label} className='shrink-0'>
                      <Link
                         className={cn(
-                           'inline-flex h-11 items-center border-b-2 border-transparent text-sm font-medium text-muted-foreground transition-colors hover:border-muted-foreground/40 hover:text-foreground',
+                           'inline-flex h-11 items-center border-b-2 whitespace-nowrap border-transparent text-sm font-medium text-muted-foreground transition-colors hover:border-muted-foreground/40 hover:text-foreground',
                            active === tab &&
                               'border-primary text-primary hover:border-primary hover:text-primary',
                         )}

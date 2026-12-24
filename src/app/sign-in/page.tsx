@@ -12,7 +12,7 @@ export default async function SignInPage() {
    if (await getSession()) redirect('/');
 
    return (
-      <section className='grid min-h-svh grid-cols-1 bg-background lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]'>
+      <section className='grid min-h-dvh grid-cols-1 bg-background lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]'>
          {/* Forest cover of the field journal: wordmark, illustration and a ruled colophon. */}
          <div className='relative hidden flex-col justify-between overflow-hidden bg-sidebar p-12 text-sidebar-foreground lg:flex xl:p-16'>
             <p className='eyebrow text-sidebar-muted-foreground'>Support desk</p>
